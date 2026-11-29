@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maxim Antonovich — Web Designer & Artist</title>
+  <meta name="description" content="Maxim Antonovich designs and builds websites for creatives and small businesses. Every project begins with a 15-minute consultation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo">Maxim Antonovich</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#process">How it works</a>
+      <a href="#experience">Resume</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="nav-cta">Book a call</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Art · Design · Video</p>
+      <h1 aria-label="Websites, artwork, videos and design that feel like you."><span class="flip" aria-hidden="true"><span class="flip-word">Websites</span></span> <span aria-hidden="true">that feel like <em>you</em>.</span></h1>
+      <p class="lede">
+        I'm a multidisciplinary artist working across painting, both on canvas and digital,
+        video editing and videography, character design, logo design and web design.
+        Whatever the medium, I create work with a clear identity and real personality.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a consultation</a>
+        <a href="#work" class="btn btn-ghost">See my work</a>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <!-- EDIT: data-more is where "View more +" goes for each tab -->
+        <div class="filters" role="tablist">
+          <button class="filter active" data-filter="fav" data-more="#">Favourites</button>
+          <button class="filter" data-filter="video" data-more="#">Videos</button>
+          <button class="filter" data-filter="web" data-more="#">Websites</button>
+          <button class="filter" data-filter="art" data-more="#">Artwork</button>
+          <button class="filter" data-filter="design" data-more="#">Design</button>
+        </div>
+      </div>
+
+      <!-- EDIT: 3 cards per category. data-type is the category; add "fav" to
+           show a card in Favourites too (keep it to 3 favourites).
+           For images, swap <div class="thumb ..."> for
+           <img src="images/your-file.jpg" alt="..."> -->
+      <div class="grid">
+
+        <!-- VIDEOS -->
+        <article class="card" data-type="video fav">
+          <div class="thumb t7"></div>
+          <p class="card-desc">A fast-paced reel of my favourite shots and edits from the past year, covering events, brands and personal projects. Everything here was filmed, cut and colour-graded by me.</p>
+          <div class="card-body">
+            <h3>Showreel 2026</h3>
+            <p>Videography and editing.</p>
+          </div>
+        </article>
+        <article class="card" data-type="video">
+          <div class="thumb t8"></div>
+          <p class="card-desc">Planned, shot and edited around the rhythm of the track. I worked with the artist from concept to final cut, including location scouting and colour grading.</p>
+          <div class="card-body">
+            <h3>Music video</h3>
+            <p>Direction, filming and edit.</p>
+          </div>
+        </article>
+        <article class="card" data-type="video">
+          <div class="thumb t9"></div>
+          <p class="card-desc">A short recap film capturing the energy of a live event, delivered within days so the organisers could share it while people were still talking about it.</p>
+          <div class="card-body">
+            <h3>Event recap</h3>
+            <p>Filming and editing.</p>
+          </div>
+        </article>
+
+        <!-- WEBSITES -->
+        <article class="card" data-type="web fav">
+          <div class="thumb t1"></div>
+          <p class="card-desc">A warm, welcoming site for a private art studio, with class schedules, a gallery of student work and simple enrolment info. Designed to feel as inviting as the studio itself.</p>
+          <div class="card-body">
+            <h3>Art Class London</h3>
+            <p>Website for Elena Antanovich's private art class studio, 2026.</p>
+            <a href="https://artclasslondon.ca" class="card-link" target="_blank" rel="noopener">Visit site →</a>
+          </div>
+        </article>
+        <article class="card" data-type="web">
+          <div class="thumb t3"></div>
+          <p class="card-desc">A minimal, image-first layout that lets the photography speak for itself. Large galleries, fast loading and a simple booking page for new clients.</p>
+          <div class="card-body">
+            <h3>Project name</h3>
+            <p>Portfolio site for a photographer.</p>
+            <a href="#" class="card-link">Visit site →</a>
+          </div>
+        </article>
+        <article class="card" data-type="web">
+          <div class="thumb t6"></div>
+          <p class="card-desc">A single-page launch site built around a new release, with an embedded player, streaming links and tour dates. Styled to match the album artwork.</p>
+          <div class="card-body">
+            <h3>Project name</h3>
+            <p>Landing page for a musician's new release.</p>
+            <a href="#" class="card-link">Visit site →</a>
+          </div>
+        </article>
+
+        <!-- ARTWORK -->
+        <article class="card" data-type="art fav">
+          <div class="thumb t2"></div>
+          <p class="card-desc">An exploration of colour and texture through layered acrylic on canvas, built up over several weeks with palette knife and brush.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Acrylic on canvas, 2026.</p>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb t4"></div>
+          <p class="card-desc">A series of digital illustrations built around bold colour and simple shapes, made to work as prints, posters and social media posts.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Digital illustration series.</p>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb t5"></div>
+          <p class="card-desc">Loose, expressive ink studies drawn from life: people, places and everyday moments, captured quickly with brush pen and ink.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Ink on paper, 2025.</p>
+          </div>
+        </article>
+
+        <!-- DESIGN -->
+        <article class="card" data-type="design">
+          <div class="thumb t10"></div>
+          <p class="card-desc">A clean, memorable mark designed to work at any size, from a storefront sign to a social media icon. Delivered with colour and mono versions.</p>
+          <div class="card-body">
+            <h3>Logo design</h3>
+            <p>Brand mark for a local business.</p>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <div class="thumb t11"></div>
+          <p class="card-desc">Turnarounds, expressions and colour studies for an original character, ready to be used in animation, merch or a brand mascot.</p>
+          <div class="card-body">
+            <h3>Character design</h3>
+            <p>Character sheet and concept art.</p>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <div class="thumb t12"></div>
+          <p class="card-desc">Logo, colours and typography brought together into one consistent look, with a simple guide so the brand stays recognisable everywhere it appears.</p>
+          <div class="card-body">
+            <h3>Brand identity</h3>
+            <p>Visual identity system.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="more-wrap">
+        <a href="#" class="view-more">View more <span aria-hidden="true">+</span></a>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>15-minute consultation</h3>
+          <p>We discuss who you are, what you do, and what you want your site to achieve. No technical knowledge required.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>I design & build</h3>
+          <p>I turn that conversation into a design, share it for your feedback, and refine it until it's right.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>You go live</h3>
+          <p>Your site launches. I show you how to manage it and remain available for ongoing support.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + EXPERIENCE (resume) -->
+    <section id="experience" class="section split">
+      <div>
+        <h2>About me</h2>
+        <p>
+          My background is in visual art, and I bring that same eye to web design: considered colour,
+          clear typography, and a strong first impression in the first few seconds.
+        </p>
+        <p>
+          I work efficiently, communicate clearly, and build around your goals. That's why every
+          project starts with a conversation.
+        </p>
+      </div>
+      <div>
+        <h2>Experience</h2>
+        <!-- EDIT: your real experience, newest first -->
+        <ol class="timeline">
+          <li>
+            <span class="when">2025 — now</span>
+            <strong>Freelance web designer</strong>
+            <span>Websites for creatives and small businesses.</span>
+          </li>
+          <li>
+            <span class="when">2024</span>
+            <strong>Role / company</strong>
+            <span>What you did there, in one line.</span>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <strong>Exhibition or project</strong>
+            <span>Where your art was shown, or what you made.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SERVICES / BENEFITS -->
+    <section id="services" class="section services">
+      <h2>What I can do for your business</h2>
+      <p class="services-intro">
+        Whether you run a café, a dental clinic, a construction company or an online store, the way
+        your business looks is often the first thing people judge. Here's how I can help you make
+        that first impression count.
+      </p>
+
+      <div class="services-grid">
+        <article class="service art">
+          <span class="tag">Artwork</span>
+          <h3>Original art & illustration</h3>
+          <p>Original art gives your space and brand something no template can: a look that's entirely yours, and one people remember.</p>
+          <ul class="benefits">
+            <li>Custom canvases, prints and murals that make a physical space memorable</li>
+            <li>Illustrations for menus, packaging, merch and social media</li>
+            <li>Commissioned pieces for offices, lobbies, restaurants and events</li>
+            <li>Digital artwork delivered print-ready or screen-ready, in any size</li>
+          </ul>
+          <p class="ideal">Ideal for</p>
+          <ul class="chips">
+            <li>Restaurants & cafés</li><li>Retail shops</li><li>Offices & lobbies</li>
+            <li>Salons & spas</li><li>Breweries</li><li>Event venues</li>
+          </ul>
+        </article>
+
+        <article class="service web">
+          <span class="tag">Web design</span>
+          <h3>Websites that bring in customers</h3>
+          <p>Your website works for you around the clock. I build sites that load fast, look great on phones, and make it easy for customers to call, book or buy.</p>
+          <ul class="benefits">
+            <li>Mobile-friendly design that looks professional on every screen</li>
+            <li>Clear structure that turns visitors into enquiries, bookings and sales</li>
+            <li>Search-friendly setup so local customers can find you on Google</li>
+            <li>Easy to update yourself, with support after launch</li>
+          </ul>
+          <p class="ideal">Ideal for</p>
+          <ul class="chips">
+            <li>Trades & contractors</li><li>Clinics & practices</li><li>Real estate</li>
+            <li>Online stores</li><li>Fitness studios</li><li>Non-profits</li>
+          </ul>
+        </article>
+
+        <article class="service video">
+          <span class="tag">Videography</span>
+          <h3>Video that shows what you do</h3>
+          <p>Video is the fastest way to earn someone's trust. I handle filming and editing from start to finish, so you get content that's ready to post.</p>
+          <ul class="benefits">
+            <li>Promo videos and brand stories that build trust before the first call</li>
+            <li>Short-form clips made for Instagram, TikTok and YouTube</li>
+            <li>Event, product and behind-the-scenes coverage</li>
+            <li>Professional editing, colour grading and captions included</li>
+          </ul>
+          <p class="ideal">Ideal for</p>
+          <ul class="chips">
+            <li>Hospitality</li><li>Product brands</li><li>Events & weddings</li>
+            <li>Musicians & artists</li><li>Gyms & coaches</li><li>Local services</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="services-cta">Not sure what you need? <a href="#contact">Book a free consultation</a> and we'll figure it out together.</p>
+    </section>
+
+    <!-- CONTACT / BOOKING -->
+    <section id="contact" class="section contact">
+      <div class="contact-intro">
+        <h2>Let's discuss your project.</h2>
+        <p>Complete the form below and I'll respond within 48 hours to schedule your consultation.</p>
+        <p class="alt">Prefer email? Contact me at<br>
+          <a href="mailto:maxim.antonovich@icloud.com" class="email">maxim.antonovich@icloud.com</a>
+        </p>
+      </div>
+
+      <!-- EDIT: replace YOUR_FORM_ID with your Formspree ID (see README) -->
+      <form id="booking" class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="row">
+          <label>Your name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+        </div>
+        <label>Tell me about yourself or your business
+          <textarea name="about" rows="3" required></textarea>
+        </label>
+        <div class="row">
+          <label>What kind of website?
+            <select name="type">
+              <option>Portfolio</option>
+              <option>Business / services</option>
+              <option>Online shop</option>
+              <option>Event or launch page</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Rough budget (optional)
+            <select name="budget">
+              <option>Not sure</option>
+              <option>Under $300</option>
+              <option>$300 – $800</option>
+              <option>$800 – $1,500</option>
+              <option>$1,500+</option>
+            </select>
+          </label>
+        </div>
+        <label>Your availability for a 15-minute call
+          <input name="availability" placeholder="e.g. weekday evenings, Saturday mornings">
+        </label>
+        <label>Relevant links (current site, social media, inspiration)
+          <input name="links" placeholder="Links, handles…">
+        </label>
+        <button type="submit" class="btn btn-primary">Request a consultation</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Maxim Antonovich</span>
+    <!-- EDIT: your socials -->
+    <span><a href="#">Instagram</a> · <a href="#">TikTok</a> · <a href="mailto:maxim.antonovich@icloud.com">Email</a></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
