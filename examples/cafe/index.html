@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Bean — a tiny neighbourhood café</title>
+  <meta name="description" content="Concept homepage for a made-up tiny, quirky neighbourhood café. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: every polaroid names a file (for example images/hero-1.jpg).
+    Save a photo in the images folder with that name and it appears automatically.
+  -->
+  <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+
+  <header class="top">
+    <a class="logo" href="#top" aria-label="Little Bean, home">
+      <svg class="logo-bean" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6c14 0 24 11 22 27-2 15-12 25-25 25S7 47 9 31C11 16 19 6 32 6z" fill="#3b2a20"/>
+        <path d="M34 10c-6 8-8 16-4 24s3 15-3 21" fill="none" stroke="#fff8ec" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="22" cy="30" r="2.6" fill="#fff8ec"/><circle cx="42" cy="30" r="2.6" fill="#fff8ec"/>
+        <path d="M24 39c4 4 12 4 16 0" fill="none" stroke="#fff8ec" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>Little Bean</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#stickers">Stickers</a>
+      <a href="#punch">Punch card</a>
+      <a href="#hang">Hang out</a>
+    </nav>
+    <span class="open-badge">open<br>now!</span>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-words">
+        <p class="hand hello">hi neighbour ☺</p>
+        <h1>Coffee <span class="mark">first.
+          <svg class="scribble" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18c40-10 90-14 140-9s100 6 152-6M14 26c60-8 130-10 270-12"/></svg></span>
+          <span class="soft">Everything else later.</span>
+        </h1>
+        <p class="hero-sub">A tiny café with big opinions about espresso. We open early and close when the cinnamon buns run out (it's usually 2 pm, sorry).</p>
+        <div class="hero-btns">
+          <a class="btn" href="#menu">See the menu</a>
+          <a class="btn btn-line" href="#hang">Find the blue door</a>
+        </div>
+        <p class="hand arrow-note">the buns are not a myth
+          <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 50C30 52 70 40 100 14M84 10l18 2-4 18"/></svg>
+        </p>
+      </div>
+
+      <div class="polaroids">
+        <figure class="polaroid p1">
+          <span class="tape"></span>
+          <div class="ph" style="--img: url('images/hero-1.jpg')" role="img" aria-label="Latte art in a ceramic cup">
+            <span class="ph-what">Latte art, top-down</span><span class="ph-find">Search: “latte art heart top view”</span><code>images/hero-1.jpg</code>
+          </div>
+          <figcaption>latte art (we practiced)</figcaption>
+        </figure>
+        <figure class="polaroid p2">
+          <span class="tape"></span>
+          <div class="ph" style="--img: url('images/hero-2.jpg')" role="img" aria-label="A gooey cinnamon bun">
+            <span class="ph-what">Gooey cinnamon bun, close up</span><span class="ph-find">Search: “cinnamon bun icing close up”</span><code>images/hero-2.jpg</code>
+          </div>
+          <figcaption>the famous bun</figcaption>
+        </figure>
+        <figure class="polaroid p3">
+          <span class="tape blue"></span>
+          <div class="ph" style="--img: url('images/hero-3.jpg')" role="img" aria-label="A cozy window seat in a café">
+            <span class="ph-what">Cozy café window seat</span><span class="ph-find">Search: “cozy cafe window seat”</span><code>images/hero-3.jpg</code>
+          </div>
+          <figcaption>best seat in the house</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CHALKBOARD MENU -->
+    <section class="menu" id="menu">
+      <div class="board">
+        <div class="board-head">
+          <h2 class="hand">today's board</h2>
+          <p class="board-sub">prices in CAD · tax not included · smiles free</p>
+        </div>
+        <div class="board-cols">
+          <div class="col">
+            <h3><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h20v10a10 10 0 0 1-20 0zM28 17h3a4 4 0 0 1 0 8h-3M14 4c-2 3 2 5 0 8M20 4c-2 3 2 5 0 8"/></svg>Coffee</h3>
+            <ul>
+              <li><span>Espresso</span><b>3.25</b></li>
+              <li><span>Cortado</span><b>4.25</b><em class="note">← staff fave</em></li>
+              <li><span>Flat white</span><b>4.75</b></li>
+              <li><span>Latte</span><b>5.25</b></li>
+              <li><span>Maple oat latte</span><b>5.95</b><em class="note">seasonal!!</em></li>
+              <li><span>Drip, bottomless</span><b>3.50</b></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 10h20l-3 24H13zM9 10h22M20 4v6M14 18h12"/></svg>Not coffee</h3>
+            <ul>
+              <li><span>House chai</span><b>5.25</b><em class="note">spicy-ish</em></li>
+              <li><span>Matcha latte</span><b>5.75</b></li>
+              <li><span>Hot chocolate, the real stuff</span><b>4.50</b></li>
+              <li><span>London fog</span><b>5.00</b></li>
+              <li><span>Kid's steamer</span><b>2.75</b></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26c0-8 6-14 14-14s14 6 14 14zM6 26h28M13 18c2 2 2 5 1 8M20 14c2 3 2 8 0 12M27 18c-2 2-2 5-1 8"/></svg>Baked stuff</h3>
+            <ul>
+              <li><span>Cinnamon bun</span><b>4.75</b><em class="note">gone by 11 am</em></li>
+              <li><span>Almond croissant</span><b>4.95</b></li>
+              <li><span>Banana bread, thick slice</span><b>3.95</b></li>
+              <li><span>Cookie the size of your face</span><b>3.50</b></li>
+              <li><span>Savoury scone of the day</span><b>4.25</b><em class="note">ask!</em></li>
+            </ul>
+          </div>
+        </div>
+        <p class="board-foot hand">Yes, we have oat milk. Obviously.</p>
+        <figure class="polaroid p-board">
+          <span class="tape"></span>
+          <div class="ph" style="--img: url('images/pastries.jpg')" role="img" aria-label="A glass pastry case full of baked goods">
+            <span class="ph-what">Pastry case, full</span><span class="ph-find">Search: “bakery pastry case”</span><code>images/pastries.jpg</code>
+          </div>
+          <figcaption>the case at 7 am</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- STICKER WALL -->
+    <section class="stickers" id="stickers">
+      <div class="sec-head">
+        <h2>The sticker wall</h2>
+        <p class="hand">drag them around. rearrange our feelings. →</p>
+      </div>
+      <div class="wall" aria-label="Sticker wall. Drag the stickers around.">
+        <button class="sticker s-oat" style="--x: 6%; --y: 10%; --r: -8deg" type="button">OAT MILK<br><small>obviously</small></button>
+        <button class="sticker s-star" style="--x: 30%; --y: 4%; --r: 10deg" type="button"><span>BEST BUN<br>IN TOWN*</span><small>*says my mom</small></button>
+        <button class="sticker s-decaf" style="--x: 58%; --y: 12%; --r: -4deg" type="button">decaf is valid<small>(we're still deciding)</small></button>
+        <button class="sticker s-heart" style="--x: 82%; --y: 8%; --r: 12deg" type="button">♥<small>local</small></button>
+        <button class="sticker s-cup" style="--x: 10%; --y: 55%; --r: 6deg" type="button">ONE MORE CUP</button>
+        <button class="sticker s-nice" style="--x: 36%; --y: 52%; --r: -12deg" type="button">be nice to<br>your barista</button>
+        <button class="sticker s-est" style="--x: 62%; --y: 58%; --r: 8deg" type="button">est.<br>2021</button>
+        <button class="sticker s-batch" style="--x: 76%; --y: 46%; --r: -6deg" type="button">small batch<br>BIG LOVE</button>
+        <button class="sticker s-wifi" style="--x: 46%; --y: 30%; --r: 3deg" type="button">wifi password?<small>ask nicely</small></button>
+      </div>
+      <button class="tidy hand" type="button">tidy up ↺</button>
+    </section>
+
+    <!-- PUNCH CARD -->
+    <section class="punch" id="punch">
+      <div class="punch-copy">
+        <h2>Loyalty, but cute.</h2>
+        <p>Click a circle to stamp it. Every coffee gets a bean. Collect ten and the next one's on us. (This one's a demo. The real card lives by the register, next to the jar of dog treats.)</p>
+      </div>
+      <div class="punch-card">
+        <span class="tape"></span>
+        <div class="card-top">
+          <span class="card-name">Little Bean</span>
+          <span class="hand card-count"><b class="count">0</b>/10</span>
+        </div>
+        <p class="hand card-promise">10th one's on us!</p>
+        <ol class="holes" aria-label="Punch card stamps"></ol>
+        <p class="hand card-done" role="status" aria-live="polite"></p>
+        <button class="hand reset" type="button">start over</button>
+      </div>
+    </section>
+
+    <!-- COME HANG OUT -->
+    <section class="hang" id="hang">
+      <h2>Come hang out</h2>
+      <div class="hang-grid">
+        <div class="sticky">
+          <span class="tape"></span>
+          <p class="hand sticky-title">hours (ish)</p>
+          <ul class="hand">
+            <li><span>mon – fri</span>7 am – 4 pm</li>
+            <li><span>saturday</span>8 am – 4 pm</li>
+            <li><span>sunday</span>8 am – 2 pm</li>
+            <li><span>holidays</span>we'll post it on the door</li>
+          </ul>
+        </div>
+        <div class="address">
+          <p class="addr-big">27 Maple Lane</p>
+          <p>The blue door between the bookshop and the florist. If you smell cinnamon, you're close.</p>
+          <p class="hand">(905) 555-0163 · call us, we like phones</p>
+          <figure class="polaroid p-barista">
+            <span class="tape blue"></span>
+            <div class="ph" style="--img: url('images/barista.jpg')" role="img" aria-label="A barista laughing behind the counter">
+              <span class="ph-what">Barista laughing behind the counter</span><span class="ph-find">Search: “barista laughing cafe counter”</span><code>images/barista.jpg</code>
+            </div>
+            <figcaption>Sam. laughs at all your jokes.</figcaption>
+          </figure>
+        </div>
+        <div class="map" role="img" aria-label="Map placeholder">
+          <svg viewBox="0 0 400 260" aria-hidden="true">
+            <path class="road" d="M-10 80C80 70 160 90 410 60M-10 190c120-14 260 4 420-10M120-10c-6 90 8 180-4 280M290-10c10 80-6 190 6 280"/>
+            <path class="x" d="M190 116l32 32M222 116l-32 32"/>
+            <circle class="ring" cx="206" cy="132" r="34"/>
+          </svg>
+          <p class="hand map-pin">we're here!</p>
+          <p class="map-note">Map placeholder · embed a Google Map of your address here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg class="cup" viewBox="0 0 120 120" aria-hidden="true">
+      <path class="steam" d="M46 40c-6-8 6-12 0-22M62 40c-6-8 6-12 0-22M78 40c-6-8 6-12 0-22"/>
+      <path class="cup-body" d="M26 50h66l-6 44c-1 8-7 12-14 12H46c-7 0-13-4-14-12z"/>
+      <path class="cup-body" d="M92 58h6c8 0 12 6 12 12s-5 12-13 12h-7"/>
+      <path class="cup-body" d="M20 112h82"/>
+    </svg>
+    <p class="foot-big">see you tomorrow?</p>
+    <nav class="socials" aria-label="Social">
+      <a href="#" aria-label="Instagram (example link)">instagram</a>
+      <a href="#" aria-label="TikTok (example link)">tiktok</a>
+      <a href="#" aria-label="Email (example link)">say hello</a>
+    </nav>
+    <p class="foot-small">© 2026 Little Bean · made with too much espresso · a concept site by Maxim Antonovich · not a real café (yet)</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

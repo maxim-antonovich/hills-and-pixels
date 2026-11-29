@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLOSSBOSS — Mobile car detailing in Halton Hills, Milton, Oakville &amp; Brampton</title>
+  <meta name="description" content="Concept homepage for a made-up mobile car detailing crew. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: every placeholder box shows a file name (for example images/hero.jpg).
+    Save a photo in the images folder with that name and it appears automatically.
+  -->
+  <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+
+  <header class="pill-nav">
+    <a class="logo" href="#top" aria-label="GLOSSBOSS home"><span class="logo-orb">GB</span><span class="logo-word">GLOSSBOSS</span></a>
+    <nav class="pill-links" aria-label="Main">
+      <a href="#wipe">The wipe</a>
+      <a href="#packages">Packages</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+    <a class="btn-iri small" href="#book">Book a shine</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <figure class="ph hero-ph" style="--img: url('images/hero.jpg')" role="img" aria-label="Water beading on glossy black car paint">
+        <figcaption><span class="ph-what">Water beads on glossy black paint, super close up</span><span class="ph-find">Search: “water beading black car paint macro”</span><code>images/hero.jpg</code></figcaption>
+      </figure>
+      <div class="hero-inner">
+        <p class="hero-tag"><span class="dot"></span> Mobile detailing · We roll to you</p>
+        <h1 class="chrome" data-text="GLOSSBOSS">GLOSSBOSS</h1>
+        <p class="hero-line">Your car called. It wants to feel brand new.</p>
+        <div class="hero-cta">
+          <a class="btn-iri" href="#book">Book a shine</a>
+          <a class="btn-glass" href="#wipe">Watch the wipe ↓</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>4.9</b> star average <span class="sample">Sample</span></li>
+          <li><b>2,300+</b> cars shined <span class="sample">Sample</span></li>
+          <li><b>0</b> excuses</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER WIPE -->
+    <section class="wipe-sec" id="wipe">
+      <div class="sec-top">
+        <p class="eyebrow">The wipe test</p>
+        <h2>Dirt? <span class="iri-text">Never heard of her.</span></h2>
+        <p class="sec-copy">Grab the glowing line and drag it across. That's one of our actual Tuesdays. Well, it would be, if this car were real.</p>
+      </div>
+      <div class="wipe" style="--x: 50%">
+        <figure class="ph wipe-after" style="--img: url('images/after.jpg')" role="img" aria-label="The same car, spotless and glossy">
+          <figcaption><span class="ph-what">AFTER: same car, spotless and shining</span><span class="ph-find">Search: “clean glossy car detailing after”</span><code>images/after.jpg</code></figcaption>
+        </figure>
+        <figure class="ph wipe-before" style="--img: url('images/before.jpg')" role="img" aria-label="A dirty, dusty car before detailing">
+          <figcaption><span class="ph-what">BEFORE: same car, dusty and muddy</span><span class="ph-find">Search: “dirty muddy car before detailing”</span><code>images/before.jpg</code></figcaption>
+        </figure>
+        <span class="chip chip-before">Before</span>
+        <span class="chip chip-after">After</span>
+        <div class="squeegee" aria-hidden="true"><span class="squeegee-grip">⟷ drag</span></div>
+        <input class="wipe-range" type="range" min="0" max="100" value="50" aria-label="Wipe between before and after">
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="packages" id="packages">
+      <div class="sec-top">
+        <p class="eyebrow">Packages · prices in CAD</p>
+        <h2>Pick your <span class="iri-text">level of shine.</span></h2>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg">
+          <div class="pkg-in">
+            <h3>Quick Rinse</h3>
+            <p class="price"><span>$</span>60</p>
+            <p class="pkg-time">~45 min · in your driveway</p>
+            <ul>
+              <li>Foam bath + hand wash</li>
+              <li>Wheels, tires and wells</li>
+              <li>Windows, inside and out</li>
+              <li>Tire shine that actually lasts</li>
+            </ul>
+            <a class="btn-glass block" href="#book" data-pkg="Quick Rinse">Book it</a>
+          </div>
+        </article>
+        <article class="pkg">
+          <div class="pkg-in">
+            <h3>Inside Out</h3>
+            <p class="price"><span>$</span>150</p>
+            <p class="pkg-time">~2 hrs · crumbs evicted</p>
+            <ul>
+              <li>Everything in Quick Rinse</li>
+              <li>Full vacuum, trunk included</li>
+              <li>Steam-cleaned seats and mats</li>
+              <li>Dash, vents and cupholders reset</li>
+            </ul>
+            <a class="btn-glass block" href="#book" data-pkg="Inside Out">Book it</a>
+          </div>
+        </article>
+        <article class="pkg pkg-hot">
+          <span class="badge">★ Fan favourite</span>
+          <div class="pkg-in">
+            <h3>The Full Boss</h3>
+            <p class="price"><span>$</span>250</p>
+            <p class="pkg-time">~4 hrs · main character energy</p>
+            <ul>
+              <li>Everything in Inside Out</li>
+              <li>Clay bar decontamination</li>
+              <li>One-step machine polish</li>
+              <li>Spray sealant, 3 months of beading</li>
+            </ul>
+            <a class="btn-iri block" href="#book" data-pkg="The Full Boss">Book the boss</a>
+          </div>
+        </article>
+        <article class="pkg">
+          <div class="pkg-in">
+            <h3>Ceramic Armor</h3>
+            <p class="price"><small>from</small><span>$</span>800</p>
+            <p class="pkg-time">1–2 days · basically bulletproof</p>
+            <ul>
+              <li>Full paint correction</li>
+              <li>5-year ceramic coating</li>
+              <li>Wheels and glass coated too</li>
+              <li>Rain slides off. Dirt gives up.</li>
+            </ul>
+            <a class="btn-glass block" href="#book" data-pkg="Ceramic Armor">Get armored</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW WE ROLL -->
+    <section class="roll" id="how">
+      <div class="sec-top">
+        <p class="eyebrow">How we roll</p>
+        <h2>Three steps. <span class="iri-text">Zero effort.</span></h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n">01</span>
+          <h3>Tap book</h3>
+          <p>Pick a package and a time. Takes less time than finding your keys.</p>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <h3>We pull up</h3>
+          <p>Our van brings its own water and power. You don't even have to put pants on. We won't ask.</p>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <h3>You flex</h3>
+          <p>Walk out to a car so shiny the neighbours start asking questions. Accept compliments gracefully.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="sec-top row">
+        <div>
+          <p class="eyebrow">Gallery · hover to play</p>
+          <h2>Fresh off <span class="iri-text">the foam.</span></h2>
+        </div>
+        <p class="sec-copy">Six clips from the crew's camera roll. Okay, six placeholders. Squint and you'll see the shine.</p>
+      </div>
+      <div class="reels">
+        <figure class="reel r-tall">
+          <div class="ph" style="--img: url('images/foam.jpg')" role="img" aria-label="Car covered in thick white snow foam">
+            <div class="ph-cap"><span class="ph-what">Car covered in thick snow foam</span><span class="ph-find">Search: “snow foam car wash”</span><code>images/foam.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Foam party<time>0:14</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+        <figure class="reel">
+          <div class="ph" style="--img: url('images/polish.jpg')" role="img" aria-label="Detailer machine-polishing a car's paint">
+            <div class="ph-cap"><span class="ph-what">Machine polisher on glossy paint</span><span class="ph-find">Search: “car paint polishing machine”</span><code>images/polish.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Swirl removal<time>0:22</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+        <figure class="reel">
+          <div class="ph" style="--img: url('images/wheel.jpg')" role="img" aria-label="Clean alloy wheel with shiny tire">
+            <div class="ph-cap"><span class="ph-what">Alloy wheel being cleaned, shiny tire</span><span class="ph-find">Search: “alloy wheel cleaning detailing”</span><code>images/wheel.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Wheel glow-up<time>0:09</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+        <figure class="reel r-wide">
+          <div class="ph" style="--img: url('images/interior.jpg')" role="img" aria-label="Spotless car interior with leather seats">
+            <div class="ph-cap"><span class="ph-what">Spotless interior, leather seats, clean dash</span><span class="ph-find">Search: “clean car interior detailing leather”</span><code>images/interior.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Interior reset<time>0:31</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+        <figure class="reel">
+          <div class="ph" style="--img: url('images/headlight.jpg')" role="img" aria-label="Restored, crystal-clear car headlight">
+            <div class="ph-cap"><span class="ph-what">Foggy headlight restored to crystal clear</span><span class="ph-find">Search: “headlight restoration before after”</span><code>images/headlight.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Headlight resto<time>0:18</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+        <figure class="reel r-wide">
+          <div class="ph" style="--img: url('images/rinse.jpg')" role="img" aria-label="Water sheeting off a freshly coated car">
+            <div class="ph-cap"><span class="ph-what">Water sheeting off a ceramic-coated car</span><span class="ph-find">Search: “ceramic coating water sheeting”</span><code>images/rinse.jpg</code></div>
+          </div>
+          <figcaption><span class="rec"></span>Final rinse<time>0:11</time></figcaption>
+          <span class="reel-bar"></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="book" id="book">
+      <div class="glass-panel">
+        <div class="book-copy">
+          <p class="eyebrow">Booking</p>
+          <h2>Book the <span class="iri-text">glow-up.</span></h2>
+          <p class="sec-copy">Driveway, parking lot, office garage. If your car's there, we can get to it.</p>
+          <ul class="contact">
+            <li><span>Text us</span>(905) 555-0177</li>
+            <li><span>Hours</span>Every day, 8 am – 8 pm</li>
+          </ul>
+        </div>
+        <form class="book-form" data-thanks="Booked. Your car's about to be the main character. We'll text you a time window tonight. 💅">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="Jordan"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="(905) 555-0100"></label>
+          <label>Town
+            <select name="town"><option>Halton Hills</option><option>Milton</option><option>Oakville</option><option>Brampton</option></select>
+          </label>
+          <label>Package
+            <select name="package" id="pkg-select"><option>Quick Rinse — $60</option><option>Inside Out — $150</option><option selected>The Full Boss — $250</option><option>Ceramic Armor — from $800</option></select>
+          </label>
+          <fieldset class="ride">
+            <legend>Your ride</legend>
+            <label><input type="radio" name="ride" value="Car" checked><span>Car</span></label>
+            <label><input type="radio" name="ride" value="SUV"><span>SUV</span></label>
+            <label><input type="radio" name="ride" value="Truck"><span>Truck</span></label>
+          </fieldset>
+          <label>Day<input name="day" type="date" required></label>
+          <button class="btn-iri block" type="submit">Lock it in</button>
+          <p class="done" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="marquee" aria-label="Serving Halton Hills, Milton, Oakville and Brampton">
+      <div class="marquee-track" aria-hidden="true">
+        <span>HALTON HILLS</span><i>✦</i><span>MILTON</span><i>✦</i><span>OAKVILLE</span><i>✦</i><span>BRAMPTON</span><i>✦</i>
+        <span>HALTON HILLS</span><i>✦</i><span>MILTON</span><i>✦</i><span>OAKVILLE</span><i>✦</i><span>BRAMPTON</span><i>✦</i>
+      </div>
+    </div>
+    <div class="foot-row">
+      <span class="logo-word">GLOSSBOSS</span>
+      <span>Mobile detailing · (905) 555-0177</span>
+      <span>© 2026 · A concept site by Maxim Antonovich · Not a real business</span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

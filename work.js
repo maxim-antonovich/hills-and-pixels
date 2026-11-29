@@ -7,7 +7,7 @@ const PATTERNS = {
   // cinematic: a wide screen on top, a tall clip either side below
   video:  [[0,0,12,5], [0,5,7,4], [7,5,5,4], [0,9,3,5], [3,9,6,5], [9,9,3,5]],
   // browser windows: one big landscape with a stepped column beside it
-  web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4]],
+  web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
   // gallery wall: staggered portraits and canvases
   art:    [[0,0,4,6], [4,0,5,4], [9,0,3,3], [9,3,3,5], [4,4,5,7], [0,6,4,3], [0,9,4,4], [9,8,3,5], [4,11,5,2]],
   // design board: a big centrepiece framed by small squares
@@ -87,8 +87,10 @@ tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.topic)));
 window.addEventListener("resize", () => layout(current()));
 show(new URLSearchParams(location.search).get("tab"));
 
-// Every few seconds three tiles trade places, growing or shrinking to fit.
+// Every few seconds three tiles trade places. They fade out completely, jump to
+// their new spots and fade back in, so no card is ever seen sliding behind another.
 // Pauses while someone is looking at a tile (mouse over it or focused).
+const FADE = 450; // ms for the fade out (and again for the fade in)
 let wallOnScreen = true;
 new IntersectionObserver(([e]) => { wallOnScreen = e.isIntersecting; }).observe(document.querySelector(".work-page"));
 if (SHIFT_EVERY && !reduceMotion) {
@@ -99,9 +101,19 @@ if (SHIFT_EVERY && !reduceMotion) {
     const pick = new Set();
     while (pick.size < Math.min(3, slots.length)) pick.add(Math.floor(Math.random() * slots.length));
     const ids = [...pick];
-    const values = ids.map((i) => slots[i]);
-    ids.forEach((id, k) => { slots[id] = values[(k + 1) % ids.length]; });
-    layout(wall);
+    const tiles = [...wall.querySelectorAll(".tile")];
+    ids.forEach((id) => tiles[id].classList.add("swap-out"));
+    setTimeout(() => {
+      if (wall !== current()) { ids.forEach((id) => tiles[id].classList.remove("swap-out")); return; }
+      const values = ids.map((i) => slots[i]);
+      ids.forEach((id, k) => { slots[id] = values[(k + 1) % ids.length]; });
+      ids.forEach((id) => tiles[id].classList.add("swap-jump")); // move without gliding
+      layout(wall);
+      void wall.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        ids.forEach((id) => tiles[id].classList.remove("swap-out", "swap-jump"));
+      }));
+    }, FADE);
   }, SHIFT_EVERY);
 }
 

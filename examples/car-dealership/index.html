@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apex Auto House — Premium pre-owned in Halton Hills</title>
+  <meta name="description" content="Concept homepage for a made-up premium pre-owned dealership in Halton Hills, Ontario. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@200;300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: every grey box is a placeholder. Save a photo in the images folder with the
+    file name shown in the box (for example images/hero.jpg) and it appears automatically.
+  -->
+  <!-- draws a clean outline around the giant "APEX" lettering -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="outline" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="grown"/>
+      <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring"/>
+      <feFlood flood-color="#c9ccd1"/>
+      <feComposite in2="ring" operator="in"/>
+    </filter>
+  </svg>
+
+  <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+
+  <header class="hdr">
+    <a class="brand" href="#top" aria-label="Apex Auto House, back to top">
+      <span class="brand-mark">APEX</span><span class="brand-sub">Auto House</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay">
+      <span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <nav class="overlay" id="overlay" aria-label="Main menu" aria-hidden="true">
+    <ol class="overlay-links">
+      <li><a href="#inventory"><span>01</span>Inventory</a></li>
+      <li><a href="#spec-sheet"><span>02</span>The spec sheet</a></li>
+      <li><a href="#finance"><span>03</span>Finance</a></li>
+      <li><a href="#test-drive"><span>04</span>Test drive</a></li>
+      <li><a href="#trade-in"><span>05</span>Trade-in</a></li>
+      <li><a href="#visit"><span>06</span>Visit</a></li>
+    </ol>
+    <div class="overlay-side">
+      <p>Steeles Ave &amp; Trafalgar Rd<br>Halton Hills, Ontario</p>
+      <p>(905) 555-0142</p>
+      <p>Open today until 8 pm</p>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-word" aria-hidden="true">APEX</div>
+      <figure class="ph hero-car" style="--img: url('images/hero.jpg')" role="img" aria-label="Sports sedan in a dark studio with dramatic side lighting">
+        <figcaption>
+          <span class="ph-what">Sports sedan in a dark studio, lit hard from one side</span>
+          <span class="ph-find">Search: “black sports sedan dark studio side lighting”</span>
+          <code>images/hero.jpg</code>
+        </figcaption>
+      </figure>
+      <div class="hero-copy">
+        <p class="kicker">Premium pre-owned <span>·</span> Halton Hills, Ontario</p>
+        <h1><span class="line">Drive something</span> <span class="line">worth talking about.</span></h1>
+      </div>
+      <div class="hero-foot">
+        <a class="btn-line" href="#inventory">See the lineup <span aria-hidden="true">→</span></a>
+        <span class="scroll-cue" aria-hidden="true"><i></i>Scroll</span>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="lineup" id="inventory">
+      <div class="sec-head" data-reveal>
+        <p class="idx">01 <i></i> Inventory <span class="sample">Sample</span></p>
+        <h2>The lineup.</h2>
+        <p class="sec-note">Six cars. Every one hand-picked, none of them ordinary. Drag to browse.</p>
+        <div class="track-ctrl">
+          <button type="button" class="arrow" data-dir="-1" aria-label="Previous car">←</button>
+          <button type="button" class="arrow" data-dir="1" aria-label="Next car">→</button>
+        </div>
+      </div>
+
+      <div class="track" tabindex="0" aria-label="Inventory. Scroll sideways to see all six cars.">
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-1.jpg')" role="img" aria-label="Dark blue sports sedan, three-quarter view on a black background">
+            <figcaption><span class="ph-what">Sports sedan, three-quarter view, black backdrop</span><span class="ph-find">Search: “BMW M340i black background”</span><code>images/car-1.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Engine</dt><dd>3.0L turbo inline-6</dd></div>
+            <div><dt>Power</dt><dd>382 hp</dd></div>
+            <div><dt>Drive</dt><dd>All-wheel</dd></div>
+            <div><dt>0–100</dt><dd>4.4 s</dd></div>
+            <div><dt>Colour</dt><dd>Black Sapphire</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2022</p>
+            <h3>BMW M340i xDrive</h3>
+            <p class="car-nums"><span>$54,900</span><span>38,200 km</span></p>
+          </div>
+          <span class="car-n">01 / 06</span>
+        </article>
+
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-2.jpg')" role="img" aria-label="Grey luxury SUV, side view on a dark background">
+            <figcaption><span class="ph-what">Compact luxury SUV, side profile, dark studio</span><span class="ph-find">Search: “Porsche Macan side view dark studio”</span><code>images/car-2.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Engine</dt><dd>2.9L twin-turbo V6</dd></div>
+            <div><dt>Power</dt><dd>375 hp</dd></div>
+            <div><dt>Drive</dt><dd>All-wheel</dd></div>
+            <div><dt>0–100</dt><dd>4.8 s</dd></div>
+            <div><dt>Colour</dt><dd>Volcano Grey</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2021</p>
+            <h3>Porsche Macan S</h3>
+            <p class="car-nums"><span>$68,500</span><span>41,000 km</span></p>
+          </div>
+          <span class="car-n">02 / 06</span>
+        </article>
+
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-3.jpg')" role="img" aria-label="Green performance hatchback coupe, three-quarter view on black">
+            <figcaption><span class="ph-what">Performance sportback, front three-quarter, black backdrop</span><span class="ph-find">Search: “Audi RS5 Sportback black background”</span><code>images/car-3.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Engine</dt><dd>2.9L twin-turbo V6</dd></div>
+            <div><dt>Power</dt><dd>444 hp</dd></div>
+            <div><dt>Drive</dt><dd>quattro AWD</dd></div>
+            <div><dt>0–100</dt><dd>3.9 s</dd></div>
+            <div><dt>Colour</dt><dd>District Green</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2023</p>
+            <h3>Audi RS 5 Sportback</h3>
+            <p class="car-nums"><span>$82,900</span><span>18,600 km</span></p>
+          </div>
+          <span class="car-n">03 / 06</span>
+        </article>
+
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-4.jpg')" role="img" aria-label="White coupe, side view on a dark background">
+            <figcaption><span class="ph-what">Two-door coupe, clean side view, dark backdrop</span><span class="ph-find">Search: “Mercedes AMG C43 coupe dark studio”</span><code>images/car-4.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Engine</dt><dd>3.0L biturbo V6</dd></div>
+            <div><dt>Power</dt><dd>385 hp</dd></div>
+            <div><dt>Drive</dt><dd>4MATIC AWD</dd></div>
+            <div><dt>0–100</dt><dd>4.7 s</dd></div>
+            <div><dt>Colour</dt><dd>Polar White</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2020</p>
+            <h3>Mercedes-AMG C 43 Coupé</h3>
+            <p class="car-nums"><span>$46,800</span><span>52,300 km</span></p>
+          </div>
+          <span class="car-n">04 / 06</span>
+        </article>
+
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-5.jpg')" role="img" aria-label="Red electric sedan, three-quarter view on black">
+            <figcaption><span class="ph-what">Electric sedan, three-quarter view, black backdrop</span><span class="ph-find">Search: “Tesla Model 3 Performance red black background”</span><code>images/car-5.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Motor</dt><dd>Dual motor electric</dd></div>
+            <div><dt>Range</dt><dd>507 km</dd></div>
+            <div><dt>Drive</dt><dd>All-wheel</dd></div>
+            <div><dt>0–100</dt><dd>3.3 s</dd></div>
+            <div><dt>Colour</dt><dd>Ultra Red</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2022</p>
+            <h3>Tesla Model 3 Performance</h3>
+            <p class="car-nums"><span>$41,900</span><span>33,100 km</span></p>
+          </div>
+          <span class="car-n">05 / 06</span>
+        </article>
+
+        <article class="car" tabindex="0">
+          <figure class="ph car-ph" style="--img: url('images/car-6.jpg')" role="img" aria-label="Dark grand touring coupe, side view on a black background">
+            <figcaption><span class="ph-what">Grand touring coupe, long side profile, dark studio</span><span class="ph-find">Search: “Lexus LC 500 side view black background”</span><code>images/car-6.jpg</code></figcaption>
+          </figure>
+          <dl class="car-specs">
+            <div><dt>Engine</dt><dd>5.0L naturally aspirated V8</dd></div>
+            <div><dt>Power</dt><dd>471 hp</dd></div>
+            <div><dt>Drive</dt><dd>Rear-wheel</dd></div>
+            <div><dt>0–100</dt><dd>4.6 s</dd></div>
+            <div><dt>Colour</dt><dd>Caviar</dd></div>
+          </dl>
+          <div class="car-meta">
+            <p class="car-year">2021</p>
+            <h3>Lexus LC 500</h3>
+            <p class="car-nums"><span>$96,500</span><span>24,700 km</span></p>
+          </div>
+          <span class="car-n">06 / 06</span>
+        </article>
+      </div>
+      <div class="track-bar" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- SPEC SHEET -->
+    <section class="specs" id="spec-sheet">
+      <figure class="ph detail" style="--img: url('images/detail.jpg')" role="img" aria-label="Close-up of a car headlight glowing in the dark" data-reveal>
+        <figcaption><span class="ph-what">Headlight or wheel close-up, glowing in the dark</span><span class="ph-find">Search: “LED headlight close up dark”</span><code>images/detail.jpg</code></figcaption>
+      </figure>
+      <div class="specs-body">
+        <div data-reveal>
+          <p class="idx">02 <i></i> The spec sheet</p>
+          <h2>Inspected. Certified. Ready.</h2>
+          <p class="sec-note">No mystery history. No surprises on the drive home. Here's what every car goes through before it earns a spot on our floor.</p>
+        </div>
+        <ul class="stats">
+          <li data-reveal>
+            <span class="stat"><b data-count="150">150</b></span>
+            <span class="stat-l"><strong>Point inspection</strong>Brakes to Bluetooth. If it moves, lights up or clicks, we check it.</span>
+            <span class="sample">Sample</span>
+          </li>
+          <li data-reveal>
+            <span class="stat"><b data-count="30">30</b></span>
+            <span class="stat-l"><strong>Day warranty</strong>Included on every car. Drive it hard, we've got you.</span>
+            <span class="sample">Sample</span>
+          </li>
+          <li data-reveal>
+            <span class="stat"><b data-count="24">24</b></span>
+            <span class="stat-l"><strong>Hour trade-in quote</strong>Send the details tonight. Have a real number tomorrow.</span>
+            <span class="sample">Sample</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINANCE -->
+    <section class="finance" id="finance">
+      <div class="fin-head" data-reveal>
+        <p class="idx">03 <i></i> Finance</p>
+        <h2>Know the number before you sit in.</h2>
+      </div>
+      <div class="dash" data-reveal>
+        <div class="gauge">
+          <svg viewBox="0 0 320 320" aria-hidden="true">
+            <g class="ticks"></g>
+            <circle class="g-track" cx="160" cy="160" r="122"/>
+            <circle class="g-value" cx="160" cy="160" r="122"/>
+            <g class="needle"><line x1="160" y1="160" x2="160" y2="58"/><circle cx="160" cy="160" r="7"/></g>
+            <text x="74" y="262">0</text><text x="226" y="262" text-anchor="end">$3k</text>
+          </svg>
+          <div class="gauge-read" aria-live="polite">
+            <span class="g-label">Per month</span>
+            <output class="g-pay" id="pay">$0</output>
+            <span class="g-sub">over <b id="term-read">72</b> months</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="ctl">
+            <span class="ctl-top">Vehicle price <output id="price-out">$54,900</output></span>
+            <input type="range" id="price" min="15000" max="150000" step="100" value="54900">
+          </label>
+          <label class="ctl">
+            <span class="ctl-top">Down payment <output id="down-out">$8,000</output></span>
+            <input type="range" id="down" min="0" max="50000" step="500" value="8000">
+          </label>
+          <label class="ctl">
+            <span class="ctl-top">Term <output id="term-out">72 months</output></span>
+            <input type="range" id="term" min="24" max="96" step="12" value="72">
+          </label>
+          <dl class="readouts">
+            <div><dt>Financed</dt><dd id="financed">$46,900</dd></div>
+            <div><dt>Rate <span class="sample">Sample</span></dt><dd>6.49% APR</dd></div>
+            <div><dt>Total interest</dt><dd id="interest">$0</dd></div>
+          </dl>
+          <p class="fine">Estimate only. Taxes, licensing and fees are extra. The rate is a sample, not an offer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST DRIVE / TRADE-IN -->
+    <section class="split" id="test-drive">
+      <form class="pane pane-drive" data-thanks="Locked in. The car will be washed, fuelled and waiting. We'll text you to confirm.">
+        <p class="idx">04 <i></i> Test drive</p>
+        <h2>Feel it first.</h2>
+        <div class="fields">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label class="wide">The car
+            <select name="car">
+              <option>2023 Audi RS 5 Sportback</option>
+              <option>2022 BMW M340i xDrive</option>
+              <option>2021 Lexus LC 500</option>
+              <option>2021 Porsche Macan S</option>
+              <option>2022 Tesla Model 3 Performance</option>
+              <option>2020 Mercedes-AMG C 43 Coupé</option>
+            </select>
+          </label>
+          <label>Day<input name="day" type="date" required></label>
+          <label>Time
+            <select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+          </label>
+        </div>
+        <button class="btn-solid" type="submit">Book the drive</button>
+        <p class="done" role="status" aria-live="polite"></p>
+      </form>
+
+      <form class="pane pane-trade" id="trade-in" data-thanks="Got it. A real number lands in your inbox within 24 hours. No haggling, no games.">
+        <p class="idx">05 <i></i> Trade-in</p>
+        <h2>Your car is worth something. Let's find out what.</h2>
+        <div class="fields">
+          <label>Year<input name="year" inputmode="numeric" placeholder="2018" required></label>
+          <label>Kilometres<input name="km" inputmode="numeric" placeholder="96,000" required></label>
+          <label class="wide">Make and model<input name="model" placeholder="Honda Civic Touring" required></label>
+          <fieldset class="wide cond">
+            <legend>Condition</legend>
+            <label><input type="radio" name="cond" value="Rough"><span>Rough</span></label>
+            <label><input type="radio" name="cond" value="Fair"><span>Fair</span></label>
+            <label><input type="radio" name="cond" value="Clean" checked><span>Clean</span></label>
+            <label><input type="radio" name="cond" value="Mint"><span>Mint</span></label>
+          </fieldset>
+          <label class="wide">Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <button class="btn-dark" type="submit">Get my number</button>
+        <p class="done" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot" id="visit">
+    <div class="foot-grid">
+      <div>
+        <p class="idx">06 <i></i> Visit</p>
+        <p class="foot-big">Come see them under the lights.</p>
+      </div>
+      <div>
+        <h3>Showroom</h3>
+        <p>Steeles Ave &amp; Trafalgar Rd<br>Halton Hills, Ontario</p>
+        <p>(905) 555-0142</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <dl class="hours">
+          <div><dt>Mon – Thu</dt><dd>9 am – 8 pm</dd></div>
+          <div><dt>Friday</dt><dd>9 am – 6 pm</dd></div>
+          <div><dt>Saturday</dt><dd>10 am – 5 pm</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">APEX</div>
+    <p class="foot-legal">© 2026 Apex Auto House. A concept website by Maxim Antonovich. Apex Auto House is not a real business.</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

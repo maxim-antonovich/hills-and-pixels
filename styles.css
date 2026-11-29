@@ -41,10 +41,8 @@
   --rim-hover: rgb(255 255 255 / .24);
   --spec-base: .04; --spec-gain: .09;
 
-  /* film grain strength: on dark pixels / on light pixels */
   /* background: gradient, slice edge strength, accent glow */
   --bg-from: #1b1b1d; --bg-to: #0c0c0d; --slice: rgb(255 255 255 / .045); --glow-a: .08;
-  --grain: url("images/grain-dark.png"); /* ready-made grain texture, one per theme */
   --edge: rgb(255 255 255 / .2);        /* panel, deck and image borders: lighter on dark */
   --edge-hover: rgb(255 255 255 / .36);
 
@@ -85,7 +83,6 @@
   --spec-base: .25; --spec-gain: .45;
 
   --bg-from: #f6f6f8; --bg-to: #dcdce0; --slice: rgb(0 0 0 / .04); --glow-a: .07;
-  --grain: url("images/grain-light.png");
   --edge: rgb(0 0 0 / .22);             /* darker on light */
   --edge-hover: rgb(0 0 0 / .38);
 }
@@ -559,18 +556,28 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 
 /* ---------- TEXTURE ---------- */
 
-/* background: film grain over a diagonal gradient cut into 10 parallel slices. Each slice
-   starts a touch lighter (darker in light mode) and fades out, so every cut
-   reads as a clean diagonal line. Drawn once and never animated, so it costs
-   nothing while scrolling. */
+/* background: a diagonal gradient cut into parallel slices, with a soft accent glow
+   that drifts very slowly. Each slice starts a touch lighter (darker in light mode)
+   and fades out, so every cut reads as a clean diagonal line. */
 .bg {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict;
-  background:
-    var(--grain) 0 0 / 200px 200px,
-    repeating-linear-gradient(135deg, var(--slice) 0, transparent 10%),
-    radial-gradient(60% 60% at 85% 10%, rgb(var(--accent-rgb) / var(--glow-a)), transparent 70%),
-    linear-gradient(135deg, var(--bg-from), var(--bg-to));
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict; overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
 }
+/* the accent glow, drifting slowly */
+.bg::before {
+  content: ""; position: absolute; inset: -20%;
+  background: radial-gradient(60% 60% at 85% 10%, rgb(var(--accent-rgb) / var(--glow-a)), transparent 70%);
+  animation: bg-drift 40s ease-in-out infinite alternate;
+}
+/* the diagonal slices, breathing: they sway slightly back and forth */
+.bg::after {
+  content: ""; position: absolute; inset: -10%;
+  background: repeating-linear-gradient(135deg, var(--slice) 0, transparent 10%);
+  animation: slice-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes slice-breathe { from { translate: -10px -6px; } to { translate: 10px 6px; } }
+@media (prefers-reduced-motion: reduce) { .bg::before, .bg::after { animation: none; } }
+@keyframes bg-drift { from { translate: 0 0; } to { translate: -6% 8%; } }
 
 /* ---------- MOTION ---------- */
 
@@ -607,9 +614,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 }
 
 /* ---------- WORK PAGE (work.html) ---------- */
-.work-page { padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem); }
-.work-page > h1 { font-size: clamp(3rem, 9vw, 6rem); color: var(--strong); }
-.work-page > h1::after { content: "."; color: var(--accent); }
+.work-page { padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem); scroll-margin-top: 2.5rem; }
+.work-page > h2 { font-size: clamp(3rem, 9vw, 6rem); color: var(--strong); }
+.work-page > h2::after { content: "."; color: var(--accent); font-size: 1em; vertical-align: baseline; margin: 0; }
 .work-page .section-head { align-items: center; margin-bottom: .5rem; }
 .work-page .filters { flex-wrap: wrap; }
 .view-back { text-decoration: none; color: var(--muted); font-size: .9rem; margin-bottom: 1.5rem; transition: color .25s; }
@@ -658,6 +665,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   box-shadow:
     0 40px 70px -22px var(--sh), 0 18px 50px -20px rgb(var(--accent-rgb) / .35);
 }
+/* tiles trading places fade out fully, jump, then fade back in (work.js) */
+.mosaic.live .tile.swap-out { opacity: 0; scale: .94; pointer-events: none; transition: opacity .45s var(--ease), scale .45s var(--ease); }
+.mosaic.live .tile.swap-jump { transition: none; }
 /* the image sits slightly larger and slides against the cursor */
 .tile .thumb, .tile img { transition: scale .7s var(--ease); }
 .tile.active .thumb, .tile.active img { scale: 1.16; }
@@ -849,6 +859,11 @@ body::before {
 .page-head h1::after { content: "."; color: var(--accent); }
 .page-block { padding: 0 0 clamp(3rem, 6vw, 5rem); }
 
+/* Portfolio page: portrait on the left, intro text beside it; stacks on phones */
+.about-hero { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.about-hero .picbox { margin: 0; }
+@media (max-width: 760px) { .about-hero { grid-template-columns: 1fr; } }
+
 /* what to write: every editable spot has a note saying what goes there */
 .guide {
   display: block; margin: .6rem 0 0; padding: .55rem .75rem;
@@ -896,3 +911,107 @@ body::before {
 .faq p { margin: .7rem 0 0; color: var(--muted); }
 .faq[open] p { animation: faq-in .45s var(--ease); }
 @keyframes faq-in { from { opacity: 0; translate: 0 -6px; } }
+
+/* ---------- WEBSITE EXAMPLES PAGE ---------- */
+
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+.ex-card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  border-radius: 18px; overflow: hidden;
+  background: linear-gradient(160deg, var(--glass-1), var(--glass-2) 45%, var(--glass-3));
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--rim), 0 18px 36px -24px var(--sh-soft);
+  transition: transform .5s var(--ease), border-color .3s, box-shadow .5s var(--ease);
+}
+.ex-card:hover, .ex-card:focus-visible {
+  transform: translateY(-6px); border-color: var(--glass-edge-hover);
+  box-shadow: inset 0 1px 0 var(--rim), 0 34px 60px -28px var(--sh);
+}
+.ex-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ex-body { position: relative; padding: 1.1rem 1.3rem 1.3rem; }
+.ex-num { position: absolute; top: 1.15rem; right: 1.3rem; font-size: .8rem; color: var(--muted); letter-spacing: .1em; }
+.ex-type { margin: 0 0 .2rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ex-body h3 { font-size: 1.25rem; letter-spacing: -.02em; color: var(--strong); margin-bottom: .8rem; }
+.ex-link { font-weight: 500; font-size: .95rem; color: var(--strong); transition: color .25s, letter-spacing .3s var(--ease); }
+.ex-card:hover .ex-link { color: var(--accent); letter-spacing: .02em; }
+
+/* the preview: a tiny poster in the example's own style. A screenshot saved at
+   images/examples/<folder>.jpg covers it automatically (the ::after layer). */
+.ex-preview {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center;
+  container-type: size; /* lettering sizes below follow the box, so tiles of any shape look right */
+}
+.ex-preview::after {
+  content: ""; position: absolute; inset: 0; z-index: 5;
+  background: var(--shot) center / cover no-repeat;
+  transition: scale .8s var(--ease);
+}
+.ex-card:hover .ex-preview::after { scale: 1.05; }
+.ex-preview > * { transition: transform .9s var(--ease); }
+.ex-card:hover .ex-mark { transform: scale(1.06); }
+.ex-mark { position: relative; z-index: 2; white-space: nowrap; line-height: 1; }
+
+.ex-car { background: radial-gradient(60% 80% at 0% 50%, #3a3b3e, transparent 70%), #121212; }
+.ex-car .ex-mark { font: 800 min(16.8cqw, 26.9cqh) "Unbounded", sans-serif; color: #c9ccd1; filter: url(#outline); letter-spacing: .02em; }
+.ex-car .ex-line { position: absolute; left: 12%; right: 12%; bottom: 22%; height: 2px; background: linear-gradient(90deg, transparent, #ff5a1f, transparent); }
+
+.ex-gloss { background: radial-gradient(70% 90% at 50% 120%, #8a5cff55, transparent 60%), #050505; }
+.ex-gloss .ex-mark {
+  font: 400 min(8.9cqw, 14.2cqh) "Michroma", sans-serif; letter-spacing: .04em;
+  background: linear-gradient(100deg, #00e5ff, #8a5cff 50%, #ff4fd8); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ex-gloss .ex-pill { position: absolute; top: 12%; width: 46%; height: 12%; border-radius: 99px; border: 1px solid #ffffff33; background: #ffffff12; }
+
+.ex-vela { background: #f4efe6; color: #1b1b1b; place-items: start; padding: 1.4rem 1.6rem; }
+.ex-vela .ex-mark { font: italic 500 min(20.5cqw, 32.9cqh) "Fraunces", serif; letter-spacing: -.03em; }
+.ex-vela .ex-rule { position: absolute; left: 1.6rem; right: 1.6rem; bottom: 28%; height: 1px; background: #1b1b1b; }
+.ex-vela .ex-col { position: absolute; right: 1.6rem; bottom: 9%; width: 30%; height: 12%; background: #c8381e; }
+
+.ex-bean { background: #fff8ec; }
+.ex-bean .ex-mark { font: 800 min(12.1cqw, 19.4cqh) "Bricolage Grotesque", sans-serif; color: #2b4eff; rotate: -4deg; letter-spacing: -.03em; }
+.ex-bean .ex-polaroid { position: absolute; right: 9%; top: 12%; width: 26%; aspect-ratio: 4 / 5; background: #ffe8a3; border: 6px solid #fff; border-bottom-width: 18px; box-shadow: 0 6px 14px -6px #3b2a2066; rotate: 8deg; }
+.ex-bean .ex-tape { position: absolute; right: 15%; top: 8%; width: 16%; height: 9%; background: #2b4eff33; rotate: -12deg; }
+
+.ex-clear { background: #fff; grid-template-columns: 22% 1fr; place-items: stretch; }
+.ex-clear .ex-side { background: #f2f4f7; border-right: 1px solid #e3e6eb; }
+.ex-clear .ex-mark { align-self: center; padding-left: 1.2rem; font: 700 min(10.3cqw, 16.4cqh) "Inter Tight", sans-serif; color: #111; letter-spacing: -.04em; }
+.ex-clear .ex-blocks { position: absolute; left: calc(22% + 1.2rem); right: 1.2rem; bottom: 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ex-clear .ex-blocks i { height: 26px; background: #f2f4f7; }
+.ex-clear .ex-blocks i:first-child { background: #0057ff; }
+
+.ex-smile { background: #fff6ef; }
+.ex-smile .ex-mark { font: 600 min(12.1cqw, 19.4cqh) "Fredoka", sans-serif; color: #2d1e40; }
+.ex-smile .ex-blob { position: absolute; border-radius: 50%; box-shadow: inset -8px -10px 18px #0000001a, inset 8px 8px 16px #ffffff99; }
+.ex-smile .b1 { width: 34%; aspect-ratio: 1; left: -6%; top: -10%; background: #cdb4ff; }
+.ex-smile .b2 { width: 22%; aspect-ratio: 1; right: 8%; bottom: -6%; background: #ffc8a2; }
+.ex-smile .b3 { width: 14%; aspect-ratio: 1; right: 18%; top: 10%; background: #b8f2e6; }
+
+.ex-law { background: #faf7f0; color: #0d0d0d; align-content: center; gap: .7rem; }
+.ex-law .ex-mark { font: 500 min(7.5cqw, 12cqh) "Bodoni Moda", serif; font-variant: small-caps; letter-spacing: .12em; }
+.ex-law .ex-gold { width: 46%; height: 1px; background: #b89b5e; }
+.ex-law .ex-sub { font: 500 min(4.2cqw, 6.7cqh) "Bodoni Moda", serif; color: #1f3b2d; letter-spacing: .3em; }
+
+.ex-vire { background: #000; place-items: center start; }
+.ex-vire .ex-mark { font: 400 min(25.2cqw, 40.4cqh) "Archivo Black", sans-serif; color: #fff; letter-spacing: -.04em; margin-left: -8%; }
+.tile .ex-vela .ex-mark, .card .ex-vela .ex-mark { font-size: min(15cqw, 24cqh); }
+.tile .ex-vela, .card .ex-vela { padding: 7% 8%; }
+.tile .ex-vire .ex-mark, .card .ex-vire .ex-mark { font-size: min(18cqw, 29cqh); margin-left: -4%; }
+/* home deck and Selected work cards: SAINT VIRE about 25% smaller, so the whole name fits */
+.stack-card .ex-vire .ex-mark, .card .ex-vire .ex-mark { font-size: min(13.5cqw, 21.8cqh); margin-left: 0; justify-self: center; }
+.card .ex-preview { aspect-ratio: 4 / 3; }
+.ex-vire .ex-band { position: absolute; left: 0; right: 0; top: 58%; height: 14%; background: #ff1e1e; z-index: 3; mix-blend-mode: difference; }
+
+.ex-iron {
+  background:
+    linear-gradient(#ffffff14 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, #ffffff14 1px, transparent 1px) 0 0 / 22px 22px,
+    #0f2a44;
+}
+.ex-iron .ex-mark { font: 800 min(15.9cqw, 25.4cqh) "Big Shoulders Display", sans-serif; color: #ffc400; letter-spacing: .04em; }
+.ex-iron .ex-dim { position: absolute; left: 14%; right: 14%; bottom: 18%; height: 1px; background: #bfc5cc; }
+.ex-iron .ex-dim::before, .ex-iron .ex-dim::after { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: #bfc5cc; }
+.ex-iron .ex-dim::before { left: 0; } .ex-iron .ex-dim::after { right: 0; }
+.ex-iron .ex-dim b { position: absolute; left: 50%; top: -.75rem; translate: -50% 0; padding: 0 .4rem; background: #0f2a44; color: #bfc5cc; font: 400 .7rem ui-monospace, monospace; }
+
+

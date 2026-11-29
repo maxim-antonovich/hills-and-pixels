@@ -1,123 +1,15 @@
 <!doctype html>
-<html lang="en" data-accent="blue">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — Maxim Antonovich</title>
-  <meta name="description" content="About Maxim Antonovich: an artist and web designer working across painting, video, design and websites.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <!-- apply the saved light/dark choice before the page paints (no flash) -->
-  <script>
-    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
-  </script>
-  <style>
-    /* portrait on the left, intro text beside it; stacks on phones */
-    .about-hero { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-    .about-hero .picbox { margin: 0; }
-    @media (max-width: 760px) { .about-hero { grid-template-columns: 1fr; } }
-  </style>
+  <title>Portfolio — Maxim Antonovich</title>
+  <!-- the About page is now part of the Portfolio page (work.html) -->
+  <meta http-equiv="refresh" content="0; url=work.html">
+  <link rel="canonical" href="work.html">
+  <script>location.replace("work.html");</script>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-
-  <header class="nav">
-    <a href="index.html" class="logo">Maxim Antonovich</a>
-    <nav>
-      <a href="work.html">Work</a>
-      <a href="index.html?go=process">How it works</a>
-      <a href="about.html" aria-current="page">Resume</a>
-      <a href="services.html">Services</a>
-      <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <a href="index.html?go=contact" class="nav-cta">Book a call</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="page-head about-hero">
-      <figure class="picbox tall">
-        <div class="thumb t7"></div>
-        <figcaption class="guide"><b>Swap</b>Your portrait. Replace this box with <code>&lt;img src="images/about-portrait.jpg" alt="Describe the photo"&gt;</code></figcaption>
-      </figure>
-      <div>
-        <p class="eyebrow">About<span class="sym" aria-hidden="true">✦</span>The person behind the work</p>
-        <h1>About me</h1>
-        <p>I'm Maxim, a 19-year-old artist and designer based in Halton Hills, Ontario. I work across websites, drawing, painting, digital art, photography and video. I'm independent and confident in my work, but I care about the people I work with, and I make things that look and feel like them.</p>
-      </div>
-    </section>
-
-    <section class="page-block">
-      <div class="photo-row">
-          <figure class="picbox ">
-            <div class="thumb t9"></div>
-            <figcaption class="guide"><b>Swap</b>My tools and sketchbook. Use <code>images/about-tools.jpg</code></figcaption>
-          </figure>
-          <figure class="picbox ">
-            <div class="thumb t2"></div>
-            <figcaption class="guide"><b>Swap</b>A piece in progress. Use <code>images/about-process.jpg</code></figcaption>
-          </figure>
-      </div>
-    </section>
-
-    <section class="section split">
-      <div>
-        <h2>My story</h2>
-        <p>I started drawing and painting when I was eight, taught by my mother, Elena Antanovich, an artist and art teacher who is still my mentor today. From there I grew into digital art, photography, videography, photo and video editing, design and character design.</p>
-        <p>Building my own website showed me how much good design can do for a business. I love helping local business owners look as good as what they offer, and feel more confident about it. Most of my inspiration comes from my own past work: I look at what didn't work and make the next piece better. Music and film inspire me too.</p>
-        <p>I'm starting Media and Arts at Sheridan College soon. My goal is to keep growing as an artist, run my own freelance business, and one day help make films and TV shows.</p>
-      </div>
-      <div>
-        <h2>Quick facts</h2>
-        <ul class="facts">
-          <li>Based in: Halton Hills, Ontario, Canada</li>
-          <li>Available for: freelance projects, commissions, collaborations and job opportunities</li>
-          <li>Languages: English, Russian</li>
-          <li>Studying: Media and Arts, Sheridan College 2027</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Experience</h2>
-      <ol class="timeline">
-        <li><span class="when">2026 — now</span><strong>Freelance artist &amp; designer</strong><span>Artwork, video, logos and websites for clients and personal projects.</span></li>
-        <li><span class="when">2026</span><strong>Art Class London</strong><span>Designed and built the website for my mother's private art studio.</span></li>
-        <li><span class="when">2026</span><strong>Dexign Matter Studios</strong><span>Videographer and video editor for an interior design studio.</span></li>
-        <li><span class="when">Since age 8</span><strong>Drawing &amp; painting</strong><span>Trained by artist and teacher Elena Antanovich.</span></li>
-      </ol>
-    </section>
-
-    <section class="section">
-      <h2>What I value</h2>
-      <div class="steps">
-        <div class="step"><span class="num">01</span><h3>Clear identity</h3><p>Every piece of work should look and sound like the person or business behind it.</p></div>
-        <div class="step"><span class="num">02</span><h3>Honest process</h3><p>You'll know the price, the timeline and what happens next before we start.</p></div>
-        <div class="step"><span class="num">03</span><h3>Work that lasts</h3><p>I make things to hold up over time, so they still look good years from now.</p></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Tools &amp; mediums</h2>
-      <ul class="chips" style="margin-top:1rem">
-        <li>Pencil, pen &amp; paper</li><li>Acrylic painting</li><li>Procreate</li><li>Adobe Photoshop</li><li>Adobe After Effects</li><li>Blender 3D</li><li>Visual Studio Code</li><li>iPhone 17 (photo &amp; video)</li><li>Video editing</li><li>Colour grading</li><li>Web design</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <p class="services-cta">Want to work together? <a href="index.html?go=contact">Book a free consultation</a>.</p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> Maxim Antonovich<span class="sym" aria-hidden="true">✦</span>Art, design &amp; video</span>
-    <span><a href="mailto:maxim.antonovich@icloud.com">Email</a></span>
-  </footer>
-
-  <script src="script.js"></script>
+  <p>This page has moved to the <a href="work.html">Portfolio</a> page.</p>
 </body>
 </html>

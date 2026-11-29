@@ -2,9 +2,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // Always open at the top on load/refresh, even if the URL ends in #work etc.
 // The exception: links from other pages use ?go=section (e.g. ?go=contact)
-const goTo = new URLSearchParams(location.search).get("go");
+const params = new URLSearchParams(location.search);
+const goTo = params.get("go");
+params.delete("go"); // keep anything else, like ?tab=web for the Portfolio page
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-if (location.hash || goTo) history.replaceState(null, "", location.pathname + (goTo ? "" : location.search));
+if (location.hash || goTo) history.replaceState(null, "", location.pathname + (params.toString() ? `?${params}` : ""));
 window.scrollTo(0, 0);
 window.addEventListener("load", () => {
   const target = goTo && document.getElementById(goTo);
@@ -417,6 +419,7 @@ const buildStack = async () => {
   // a tile on the Work page
   const fromTile = (t) => ({
     thumb: thumbOf(t.querySelector(".thumb")),
+    poster: t.querySelector(".ex-preview")?.outerHTML, // website examples use a mini poster
     img: t.querySelector(".tile-media img")?.getAttribute("src"),
     alt: t.querySelector(".tile-media img")?.getAttribute("alt"),
     title: text(t.querySelector(".tile-label h3")),
@@ -427,6 +430,7 @@ const buildStack = async () => {
   // a card in "Selected work" on this page (used if the Work page can't be read)
   const fromCard = (c) => ({
     thumb: thumbOf(c.querySelector(".thumb")),
+    poster: c.querySelector(".ex-preview")?.outerHTML,
     img: c.querySelector(":scope > img")?.getAttribute("src"),
     alt: c.querySelector(":scope > img")?.getAttribute("alt"),
     title: text(c.querySelector(".card-body h3")),
@@ -458,7 +462,7 @@ const buildStack = async () => {
   }
   const picks = [], seen = new Set();
   for (const p of pool) {
-    const key = p.img || p.thumb;
+    const key = p.img || p.poster || p.thumb;
     if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
   }
   for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
@@ -473,6 +477,7 @@ const buildStack = async () => {
     const card = el("article", "tile stack-card");
     const media = el("div", "tile-media");
     if (p.img) { const img = el("img"); img.src = p.img; img.alt = p.alt || ""; media.append(img); }
+    else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("h3", null, p.title), el("p", "tile-meta", p.meta));

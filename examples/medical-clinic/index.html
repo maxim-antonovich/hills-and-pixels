@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearview Health — Family practice &amp; walk-in clinic</title>
+  <meta name="description" content="Concept homepage for a made-up family practice and walk-in clinic in Ontario. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: each grey box names a file (for example images/clinic.jpg).
+    Save a photo in the images folder with that name and it appears automatically.
+  -->
+  <aside class="side">
+    <div class="side-top">
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Clearview <br>Health</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="side-nav">Menu</button>
+    </div>
+    <div class="side-body" id="side-nav">
+      <nav aria-label="Main">
+        <a href="#book">Book an appointment</a>
+        <a href="#services">Services</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#new-patients">New patients</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="side-block">
+        <p class="label">Phone</p>
+        <p class="big">(905) 555-0119</p>
+      </div>
+      <div class="side-block">
+        <p class="label">Hours</p>
+        <dl class="hours">
+          <div><dt>Mon – Fri</dt><dd>8 am – 8 pm</dd></div>
+          <div><dt>Saturday</dt><dd>9 am – 3 pm</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+      <p class="accepting"><span aria-hidden="true"></span>Accepting new patients</p>
+      <a class="btn btn-blue full" href="#book">Book now</a>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+
+    <!-- HERO + LIVE INFO -->
+    <section class="hero">
+      <p class="eyebrow">Family practice and walk-in clinic · Ontario</p>
+      <h1>See a doctor today.</h1>
+      <p class="lead">Walk in, or book in under a minute. Same-day appointments for the whole family, with or without a family doctor of your own.</p>
+      <div class="info">
+        <div class="info-cell">
+          <p class="label"><span class="live" aria-hidden="true"></span>Walk-in wait <span class="sample">Sample</span></p>
+          <p class="info-big">20 min</p>
+          <p class="info-small">Updated 2 minutes ago</p>
+        </div>
+        <div class="info-cell">
+          <p class="label">Today</p>
+          <p class="info-big" id="open-status">Open until 8 pm</p>
+          <p class="info-small" id="open-sub">Walk-in closes 30 min earlier</p>
+        </div>
+        <div class="info-cell">
+          <p class="label">Next appointment <span class="sample">Sample</span></p>
+          <p class="info-big" id="next-slot">2:30 pm</p>
+          <p class="info-small"><a href="#book">Book this time →</a></p>
+        </div>
+      </div>
+      <div class="ph wide" style="--img: url('images/clinic.jpg')" role="img" aria-label="Bright, minimal clinic waiting room">
+        <span class="ph-what">Bright, minimal waiting room</span>
+        <span class="ph-find">Search: “modern clinic waiting room bright”</span>
+        <code>images/clinic.jpg</code>
+      </div>
+    </section>
+
+    <!-- BOOKING FLOW -->
+    <section class="sec" id="book">
+      <header class="sec-head">
+        <p class="sec-num">01</p>
+        <h2>Book an appointment</h2>
+        <p class="sec-intro">Three steps. Most people finish in under a minute.</p>
+      </header>
+
+      <div class="booking">
+        <ol class="progress" aria-label="Booking progress">
+          <li class="on" data-step="1"><span>1</span>Reason</li>
+          <li data-step="2"><span>2</span>Time</li>
+          <li data-step="3"><span>3</span>Your details</li>
+        </ol>
+        <div class="bar" aria-hidden="true"><i></i></div>
+
+        <form class="flow" novalidate>
+          <fieldset class="step" data-step="1">
+            <legend>What is the visit for?</legend>
+            <div class="choices">
+              <label><input type="radio" name="reason" value="Check-up"><span><b>Check-up</b>Annual physical or routine visit</span></label>
+              <label><input type="radio" name="reason" value="Illness or injury"><span><b>Illness or injury</b>Cold, infection, sprain, rash</span></label>
+              <label><input type="radio" name="reason" value="Prescription renewal"><span><b>Prescription renewal</b>Refill an existing medication</span></label>
+              <label><input type="radio" name="reason" value="Child visit"><span><b>Child visit</b>Well-baby, school forms, fevers</span></label>
+              <label><input type="radio" name="reason" value="Vaccine"><span><b>Vaccine</b>Flu, travel, routine shots</span></label>
+              <label><input type="radio" name="reason" value="Something else"><span><b>Something else</b>Tell us in step 3</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend>Choose a time</legend>
+            <div class="days" role="radiogroup" aria-label="Day"></div>
+            <div class="slots" role="radiogroup" aria-label="Time"></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3" hidden>
+            <legend>Your details</legend>
+            <div class="fields">
+              <label>Full name<input name="name" autocomplete="name" required></label>
+              <label>Date of birth<input name="dob" type="date" required></label>
+              <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+              <label>OHIP number <em>(optional)</em><input name="ohip" inputmode="numeric" placeholder="1234-567-890"></label>
+              <label class="wide">Anything we should know? <em>(optional)</em><textarea name="note" rows="3"></textarea></label>
+            </div>
+          </fieldset>
+
+          <div class="flow-foot">
+            <p class="summary" aria-live="polite">Choose a reason to continue.</p>
+            <div class="flow-btns">
+              <button class="btn btn-line" type="button" data-back hidden>Back</button>
+              <button class="btn btn-blue" type="button" data-next disabled>Continue</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="booked" hidden role="status" aria-live="polite">
+          <p class="booked-mark" aria-hidden="true">✓</p>
+          <h3>You're booked.</h3>
+          <p class="booked-detail"></p>
+          <p>We'll text a reminder the day before. Please arrive 10 minutes early and bring your health card.</p>
+          <button class="btn btn-line" type="button" data-restart>Book another</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="sec" id="services">
+      <header class="sec-head">
+        <p class="sec-num">02</p>
+        <h2>Services</h2>
+        <p class="sec-intro">Covered by OHIP for Ontario residents, unless noted.</p>
+      </header>
+      <ol class="services">
+        <li><span class="s-num">01</span><h3>Family medicine</h3><p>Ongoing care with a doctor who knows your history. Check-ups, chronic conditions, referrals.</p><a href="#book" data-reason="Check-up">Book →</a></li>
+        <li><span class="s-num">02</span><h3>Walk-in</h3><p>No appointment needed for urgent, non-emergency problems. Open every weekday until 7:30 pm.</p><a href="#book" data-reason="Illness or injury">Book →</a></li>
+        <li><span class="s-num">03</span><h3>Children</h3><p>Newborn visits, growth checks, school and camp forms, and the 2 am fever follow-up.</p><a href="#book" data-reason="Child visit">Book →</a></li>
+        <li><span class="s-num">04</span><h3>Women's health</h3><p>Pap tests, contraception, pregnancy care and menopause support, with a female doctor on request.</p><a href="#book" data-reason="Check-up">Book →</a></li>
+        <li><span class="s-num">05</span><h3>Vaccines</h3><p>Routine childhood and adult immunizations, flu and COVID-19 shots. Travel vaccines may have a fee.</p><a href="#book" data-reason="Vaccine">Book →</a></li>
+        <li><span class="s-num">06</span><h3>Lab work</h3><p>Blood tests and urine samples collected on site, Monday to Friday mornings. Results go straight to your doctor.</p><a href="#book" data-reason="Something else">Book →</a></li>
+      </ol>
+    </section>
+
+    <!-- DOCTORS -->
+    <section class="sec" id="doctors">
+      <header class="sec-head">
+        <p class="sec-num">03</p>
+        <h2>Doctors</h2>
+        <p class="sec-intro">Four family physicians. Two are accepting new patients.</p>
+      </header>
+      <div class="docs">
+        <article class="doc">
+          <div class="ph square" style="--img: url('images/doctor-1.jpg')" role="img" aria-label="Portrait of Dr. Priya Raman">
+            <span class="ph-what">Square headshot, even light, plain background</span><span class="ph-find">Search: “doctor headshot plain background”</span><code>images/doctor-1.jpg</code>
+          </div>
+          <h3>Dr. Priya Raman</h3>
+          <p>Family medicine · Women's health</p>
+          <p class="status yes">Accepting patients</p>
+        </article>
+        <article class="doc">
+          <div class="ph square" style="--img: url('images/doctor-2.jpg')" role="img" aria-label="Portrait of Dr. Daniel Okafor">
+            <span class="ph-what">Square headshot, even light, plain background</span><span class="ph-find">Search: “physician portrait white background”</span><code>images/doctor-2.jpg</code>
+          </div>
+          <h3>Dr. Daniel Okafor</h3>
+          <p>Family medicine · Sports injuries</p>
+          <p class="status yes">Accepting patients</p>
+        </article>
+        <article class="doc">
+          <div class="ph square" style="--img: url('images/doctor-3.jpg')" role="img" aria-label="Portrait of Dr. Hannah Lee">
+            <span class="ph-what">Square headshot, even light, plain background</span><span class="ph-find">Search: “family doctor portrait studio”</span><code>images/doctor-3.jpg</code>
+          </div>
+          <h3>Dr. Hannah Lee</h3>
+          <p>Family medicine · Children</p>
+          <p class="status">Waitlist only</p>
+        </article>
+        <article class="doc">
+          <div class="ph square" style="--img: url('images/doctor-4.jpg')" role="img" aria-label="Portrait of Dr. Marc Tremblay">
+            <span class="ph-what">Square headshot, even light, plain background</span><span class="ph-find">Search: “male doctor headshot neutral”</span><code>images/doctor-4.jpg</code>
+          </div>
+          <h3>Dr. Marc Tremblay</h3>
+          <p>Family medicine · Seniors' care</p>
+          <p class="status">Waitlist only</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW PATIENTS -->
+    <section class="sec" id="new-patients">
+      <header class="sec-head">
+        <p class="sec-num">04</p>
+        <h2>New patients</h2>
+        <p class="sec-intro">Looking for a family doctor? Here is how it works.</p>
+      </header>
+      <ol class="np">
+        <li><span>01</span><h3>Register online</h3><p>Fill in a short form with your contact details and medical history. It takes about five minutes.</p></li>
+        <li><span>02</span><h3>Bring your OHIP card</h3><p>Bring your Ontario health card and a list of any medications to your first visit.</p></li>
+        <li><span>03</span><h3>Meet your doctor</h3><p>Your first appointment is a full intake visit. After that, you can book with your doctor directly.</p></li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq">
+      <header class="sec-head">
+        <p class="sec-num">05</p>
+        <h2>Questions</h2>
+        <p class="sec-intro">Short answers to what people ask most.</p>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>Do I need an appointment for the walk-in clinic?</summary>
+          <p>No. Arrive any time during walk-in hours and check in at the front desk. The current wait time is shown at the top of this page.</p>
+        </details>
+        <details>
+          <summary>Do I need to be a patient here to use the walk-in?</summary>
+          <p>No. The walk-in clinic is open to everyone. If you have a family doctor elsewhere, we will send them a note about your visit.</p>
+        </details>
+        <details>
+          <summary>What if I don't have OHIP?</summary>
+          <p>You can still be seen. Uninsured visits have a fee, which the front desk will explain before your appointment.</p>
+        </details>
+        <details>
+          <summary>Can I book a virtual appointment?</summary>
+          <p>Yes, for many concerns. Choose your reason and time as usual, then mention in step 3 that you would like a phone or video visit.</p>
+        </details>
+        <details>
+          <summary>How do I renew a prescription?</summary>
+          <p>Book a "Prescription renewal" appointment. Some renewals can be done by phone, so your doctor may call you instead.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="emergency">For emergencies, call 911.</p>
+      <div class="foot-grid">
+        <p><span class="label">Address</span>Clearview Health<br>200 Main Street, Unit 4<br>Ontario</p>
+        <p><span class="label">Phone</span>(905) 555-0119<br>Fax (905) 555-0120</p>
+        <p><span class="label">Note</span>A concept website by Maxim Antonovich. Clearview Health is not a real clinic and this page is not medical advice.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="site.js"></script>
+</body>
+</html>

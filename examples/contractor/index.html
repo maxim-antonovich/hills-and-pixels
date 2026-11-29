@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ironline Renovations — Built right. Built once.</title>
+  <meta name="description" content="Concept homepage for a made-up home renovation company serving Halton Hills, Milton and Georgetown. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: each placeholder names a file (for example images/hero.jpg).
+    Save a photo in the images folder with that name and it appears automatically.
+  -->
+  <a class="credit" href="../../examples.html"><span>DWG 00</span>← Back to examples · Concept by Maxim Antonovich</a>
+
+  <header class="hdr">
+    <a class="logo" href="#top" aria-label="Ironline Renovations, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h28v6H23v16h11v6H6v-6h11V12H6z"/></svg>
+      <span><b>IRONLINE</b><small>Renovations</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#estimate">Estimate</a>
+      <a href="#process">Process</a>
+    </nav>
+    <div class="hdr-right">
+      <span class="phone">(905) 555-0187</span>
+      <a class="btn-yellow" href="#quote">Get a quote</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="label">Sheet A-101 · Kitchen renovation · Georgetown, ON</p>
+        <h1><span class="stencil">Built right.</span> <span class="stencil y">Built once.</span></h1>
+        <p class="lead">Kitchens, bathrooms, basements and decks across Halton Hills, Milton and Georgetown. Clear quotes. No surprises. Crews that show up when they said they would.</p>
+        <div class="hero-btns">
+          <a class="btn-yellow big" href="#quote">Get a quote</a>
+          <a class="btn-line" href="#estimate">Rough estimate →</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="ph plan-photo" style="--img: url('images/hero.jpg')" role="img" aria-label="Bright, finished modern kitchen">
+          <span class="ph-what">Bright, finished modern kitchen</span>
+          <span class="ph-find">Search: “modern white kitchen renovation island”</span>
+          <code>images/hero.jpg</code>
+        </div>
+        <svg class="dims" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <!-- top dimension (photo spans 8% to 78% across, 9% to 88% down) -->
+          <path class="d" d="M8 4H78M8 1.5V6.5M78 1.5V6.5"/>
+          <!-- left dimension -->
+          <path class="d" d="M3 9V88M1.5 9H4.5M1.5 88H4.5"/>
+          <!-- callout leaders -->
+          <path class="d lead-line l-a" d="M40 66L58 80H98"/>
+          <path class="d lead-line l-b" d="M66 26L82 16H98"/>
+          <path class="d lead-line l-c" d="M20 42L14 95H34"/>
+          <circle class="pt" cx="40" cy="66" r=".9"/><circle class="pt" cx="66" cy="26" r=".9"/><circle class="pt l-c" cx="20" cy="42" r=".9"/>
+        </svg>
+        <span class="tag t-w">4.2 m</span>
+        <span class="tag t-h">2.7 m</span>
+        <span class="tag t-a">A · Quartz island, 2.4 m</span>
+        <span class="tag t-b">B · Oak open shelving</span>
+        <span class="tag t-c">C · Pot lights × 9</span>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <header class="sec-head">
+        <p class="label">Section 01</p>
+        <h2>What we build</h2>
+      </header>
+      <div class="specs">
+        <article class="spec">
+          <p class="spec-id">SPEC 01 / KITCHENS</p>
+          <h3>Kitchens</h3>
+          <p>Full gut-and-rebuild or a smart refresh. Cabinets, counters, plumbing, electrical and lighting, all under one contract.</p>
+          <dl><div><dt>Typical timeline</dt><dd>5–8 weeks</dd></div><div><dt>Typical range <span class="sample">Sample</span></dt><dd>$35k–$90k</dd></div></dl>
+        </article>
+        <article class="spec">
+          <p class="spec-id">SPEC 02 / BATHROOMS</p>
+          <h3>Bathrooms</h3>
+          <p>Walk-in showers, heated floors and tile that's set level the first time. We waterproof everything, including the parts you'll never see.</p>
+          <dl><div><dt>Typical timeline</dt><dd>3–5 weeks</dd></div><div><dt>Typical range <span class="sample">Sample</span></dt><dd>$18k–$45k</dd></div></dl>
+        </article>
+        <article class="spec">
+          <p class="spec-id">SPEC 03 / BASEMENTS</p>
+          <h3>Basements</h3>
+          <p>Dry, warm, finished space. Framing, insulation, egress windows and legal second units built to Ontario code.</p>
+          <dl><div><dt>Typical timeline</dt><dd>6–10 weeks</dd></div><div><dt>Typical range <span class="sample">Sample</span></dt><dd>$40k–$110k</dd></div></dl>
+        </article>
+        <article class="spec">
+          <p class="spec-id">SPEC 04 / OUTDOOR</p>
+          <h3>Decks &amp; outdoor</h3>
+          <p>Pressure-treated, cedar or composite. Footings dug below the frost line, because Ontario winters don't negotiate.</p>
+          <dl><div><dt>Typical timeline</dt><dd>1–3 weeks</dd></div><div><dt>Typical range <span class="sample">Sample</span></dt><dd>$12k–$40k</dd></div></dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <header class="sec-head row">
+        <div><p class="label">Section 02</p><h2>Project files</h2></div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="on" data-filter="all">All</button>
+          <button type="button" data-filter="kitchen">Kitchen</button>
+          <button type="button" data-filter="bath">Bath</button>
+          <button type="button" data-filter="basement">Basement</button>
+          <button type="button" data-filter="outdoor">Outdoor</button>
+        </div>
+      </header>
+      <div class="files">
+        <article class="file" data-type="kitchen">
+          <div class="ph" style="--img: url('images/kitchen-2.jpg')" role="img" aria-label="Finished kitchen with a large island"><span class="ph-what">Finished kitchen, large island</span><span class="ph-find">Search: “kitchen renovation island modern”</span><code>images/kitchen-2.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 031 · KITCHEN</p><h3>Two-tone kitchen, Georgetown</h3><dl><div><dt>Timeline</dt><dd>7 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$60k–$75k</dd></div></dl></div>
+        </article>
+        <article class="file" data-type="bath">
+          <div class="ph" style="--img: url('images/bath.jpg')" role="img" aria-label="Finished bathroom with walk-in shower"><span class="ph-what">Finished bathroom, walk-in shower</span><span class="ph-find">Search: “modern bathroom walk in shower tile”</span><code>images/bath.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 028 · BATH</p><h3>Primary ensuite, Milton</h3><dl><div><dt>Timeline</dt><dd>4 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$32k–$38k</dd></div></dl></div>
+        </article>
+        <article class="file" data-type="basement">
+          <div class="ph" style="--img: url('images/basement.jpg')" role="img" aria-label="Finished basement living space"><span class="ph-what">Finished basement living space</span><span class="ph-find">Search: “finished basement family room”</span><code>images/basement.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 025 · BASEMENT</p><h3>Basement suite, Halton Hills</h3><dl><div><dt>Timeline</dt><dd>9 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$85k–$95k</dd></div></dl></div>
+        </article>
+        <article class="file" data-type="outdoor">
+          <div class="ph" style="--img: url('images/deck.jpg')" role="img" aria-label="New backyard deck"><span class="ph-what">New backyard deck, golden hour</span><span class="ph-find">Search: “composite deck backyard”</span><code>images/deck.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 022 · OUTDOOR</p><h3>Two-level composite deck, Milton</h3><dl><div><dt>Timeline</dt><dd>2 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$24k–$28k</dd></div></dl></div>
+        </article>
+        <article class="file" data-type="bath">
+          <div class="ph" style="--img: url('images/bath-2.jpg')" role="img" aria-label="Small powder room renovation"><span class="ph-what">Small powder room, bold tile</span><span class="ph-find">Search: “powder room renovation patterned tile”</span><code>images/bath-2.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 019 · BATH</p><h3>Powder room refresh, Georgetown</h3><dl><div><dt>Timeline</dt><dd>2 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$9k–$12k</dd></div></dl></div>
+        </article>
+        <article class="file" data-type="outdoor">
+          <div class="ph" style="--img: url('images/patio.jpg')" role="img" aria-label="Covered patio with outdoor kitchen"><span class="ph-what">Covered patio, outdoor kitchen</span><span class="ph-find">Search: “covered patio pergola outdoor kitchen”</span><code>images/patio.jpg</code></div>
+          <div class="file-info"><p class="file-no">FILE 016 · OUTDOOR</p><h3>Pergola &amp; patio, Halton Hills</h3><dl><div><dt>Timeline</dt><dd>3 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$30k–$36k</dd></div></dl></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="ba-sec">
+      <header class="sec-head">
+        <p class="label">Section 03</p>
+        <h2>Same room. Six weeks apart.</h2>
+      </header>
+      <div class="ba" style="--x: 50%">
+        <div class="ph ba-after" style="--img: url('images/after.jpg')" role="img" aria-label="The renovated room"><span class="ph-what">AFTER: the same room, renovated</span><span class="ph-find">Search: “renovated living room after”</span><code>images/after.jpg</code></div>
+        <div class="ph ba-before" style="--img: url('images/before.jpg')" role="img" aria-label="An old, dated room before renovation"><span class="ph-what">BEFORE: old, dated room</span><span class="ph-find">Search: “dated room before renovation”</span><code>images/before.jpg</code></div>
+        <span class="ba-lbl l">Before</span><span class="ba-lbl r">After</span>
+        <div class="ba-handle" aria-hidden="true"><span>◀ ▶</span></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
+      </div>
+    </section>
+
+    <!-- ESTIMATOR -->
+    <section class="estimate" id="estimate">
+      <header class="sec-head">
+        <p class="label">Section 04</p>
+        <h2>Rough cost estimator</h2>
+      </header>
+      <div class="calc">
+        <div class="calc-in">
+          <fieldset class="types">
+            <legend class="label">Project type</legend>
+            <label><input type="radio" name="type" value="kitchen" checked><span>Kitchen</span></label>
+            <label><input type="radio" name="type" value="bath"><span>Bathroom</span></label>
+            <label><input type="radio" name="type" value="basement"><span>Basement</span></label>
+            <label><input type="radio" name="type" value="deck"><span>Deck</span></label>
+          </fieldset>
+          <label class="slide">
+            <span class="slide-top"><span class="label">Size</span><output id="size-out">150 sq ft</output></span>
+            <input type="range" id="size" min="80" max="300" step="10" value="150">
+            <span class="ticks" id="size-ticks" aria-hidden="true"><i>80</i><i>300 sq ft</i></span>
+          </label>
+          <label class="slide">
+            <span class="slide-top"><span class="label">Finish level</span><output id="finish-out">Mid-range</output></span>
+            <input type="range" id="finish" min="0" max="2" step="1" value="1">
+            <span class="ticks" aria-hidden="true"><i>Builder grade</i><i>Mid-range</i><i>High-end</i></span>
+          </label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="label">Ballpark range, CAD</p>
+          <p class="range" id="range">$32,000 – $43,500</p>
+          <p class="stamp">Estimate only</p>
+          <p class="calc-note">Based on typical Halton-area jobs. Your real number comes from a free site visit, in writing, before any work starts.</p>
+          <a class="btn-yellow" href="#quote">Book a site visit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+      <header class="sec-head">
+        <p class="label">Section 05</p>
+        <h2>The schedule</h2>
+      </header>
+      <div class="gantt" role="table" aria-label="Typical project schedule, in weeks">
+        <div class="g-row g-head" role="row">
+          <span class="g-name" role="columnheader">Stage</span>
+          <span class="g-weeks" aria-hidden="true"><i>W01</i><i>W02</i><i>W03</i><i>W04</i><i>W05</i><i>W06</i><i>W07</i><i>W08</i><i>W09</i><i>W10</i><i>W11</i><i>W12</i></span>
+        </div>
+        <div class="g-row" role="row">
+          <span class="g-name" role="cell"><b>01</b> Site visit &amp; quote<small>We measure, listen and put a fixed price in writing.</small></span>
+          <span class="g-weeks" role="cell"><span class="bar" style="--s: 0; --e: 1">Week 1</span></span>
+        </div>
+        <div class="g-row" role="row">
+          <span class="g-name" role="cell"><b>02</b> Design &amp; permits<small>Drawings, selections and the paperwork the town wants.</small></span>
+          <span class="g-weeks" role="cell"><span class="bar" style="--s: 1; --e: 4">Weeks 2–4</span></span>
+        </div>
+        <div class="g-row" role="row">
+          <span class="g-name" role="cell"><b>03</b> Build<small>Demo to drywall to finish. Daily site clean-up.</small></span>
+          <span class="g-weeks" role="cell"><span class="bar y" style="--s: 4; --e: 10">Weeks 5–10</span></span>
+        </div>
+        <div class="g-row" role="row">
+          <span class="g-name" role="cell"><b>04</b> Walkthrough &amp; warranty<small>We fix the punch list, then hand you a 2-year warranty.</small></span>
+          <span class="g-weeks" role="cell"><span class="bar" style="--s: 10; --e: 12">Weeks 11–12</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE FORM -->
+    <section class="quote" id="quote">
+      <div class="quote-grid">
+        <div class="quote-side">
+          <p class="label">Section 06</p>
+          <h2>Get a quote</h2>
+          <p>Tell us what you're thinking. We'll call to book a free site visit and give you a fixed price in writing.</p>
+          <div class="ph crew" style="--img: url('images/crew.jpg')" role="img" aria-label="Contractor measuring on a job site"><span class="ph-what">Contractor measuring on a job site</span><span class="ph-find">Search: “contractor tape measure job site”</span><code>images/crew.jpg</code></div>
+        </div>
+        <form class="q-form" data-thanks="Got it. We'll call within one business day to book your site visit. No pressure, no sales pitch.">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label class="wide">Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Project
+            <select name="project"><option>Kitchen</option><option>Bathroom</option><option>Basement</option><option>Deck or outdoor</option><option>Something else</option></select>
+          </label>
+          <label>Town
+            <select name="town"><option>Halton Hills</option><option>Georgetown</option><option>Milton</option><option>Somewhere nearby</option></select>
+          </label>
+          <label class="wide">Budget
+            <select name="budget"><option>Under $20k</option><option>$20k–$50k</option><option selected>$50k–$100k</option><option>Over $100k</option><option>Not sure yet</option></select>
+          </label>
+          <label class="wide">What are you planning?<textarea name="message" rows="4" placeholder="Gutting the kitchen, moving the sink to the island, the usual."></textarea></label>
+          <button class="btn-navy" type="submit">Send it</button>
+          <p class="done" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-big">Licensed &amp; insured · 2-year workmanship warranty</p>
+    <div class="title-block">
+      <div><span>Firm</span>Ironline Renovations</div>
+      <div><span>Service area</span>Halton Hills · Milton · Georgetown</div>
+      <div><span>Phone</span>(905) 555-0187</div>
+      <div><span>Hours</span>Mon – Fri, 7 am – 5 pm</div>
+      <div><span>Sheet</span>09 of 09</div>
+    </div>
+    <p class="legal">© 2026 · A concept website by Maxim Antonovich. Ironline Renovations is not a real company.</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

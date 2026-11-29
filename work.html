@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work — Maxim Antonovich</title>
-  <meta name="description" content="Videos, websites, artwork and design by Maxim Antonovich.">
+  <title>Portfolio — Maxim Antonovich</title>
+  <meta name="description" content="Portfolio of Maxim Antonovich: about me, plus videos, websites, artwork and design.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- each card's preview uses the heading font of its example (only the letters it needs) -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Michroma&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter+Tight:wght@700&family=Fredoka:wght@600&family=Bodoni+Moda:opsz,wght@6..96,500&family=Archivo+Black&family=Big+Shoulders+Display:wght@800&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20.%26&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- apply the saved light/dark choice before the page paints (no flash) -->
   <script>
@@ -15,14 +17,22 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="outline" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grown"/>
+      <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring"/>
+      <feFlood flood-color="#c9ccd1"/>
+      <feComposite in2="ring" operator="in"/>
+    </filter>
+  </svg>
   <div class="bg" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="index.html" class="logo">Maxim Antonovich</a>
     <nav>
-      <a href="work.html" aria-current="page">Work</a>
+      <a href="work.html" aria-current="page">Portfolio</a>
+      <a href="examples.html">Examples</a>
       <a href="index.html?go=process">How it works</a>
-      <a href="about.html">Resume</a>
       <a href="services.html">Services</a>
       <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -33,9 +43,23 @@
   </header>
 
   <main id="top">
-    <section class="work-page">
-      <p class="eyebrow">Portfolio<span class="sym" aria-hidden="true">✦</span>All projects</p>
-      <h1>My work</h1>
+    <!-- ABOUT ME -->
+    <section class="page-head about-hero">
+      <figure class="picbox tall">
+        <div class="thumb t7"></div>
+        <!-- EDIT: Your portrait. Replace this box with <img src="images/about-portrait.jpg" alt="Describe the photo"> -->
+      </figure>
+      <div>
+        <p class="eyebrow">Portfolio<span class="sym" aria-hidden="true">✦</span>The person behind the work</p>
+        <h1>About me</h1>
+        <p>I'm Maxim Antonovich, a multidisciplinary artist and designer based in Halton Hills, Ontario. My work spans web design, drawing, painting, digital art, photography and video. I work independently and collaborate closely with clients, creating work that reflects who they are.</p>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="work-page" id="work">
+      <p class="eyebrow">Projects<span class="sym" aria-hidden="true">✦</span>Videos, websites, artwork &amp; design</p>
+      <h2>My work</h2>
       <div class="section-head">
         <div class="filters">
           <button class="filter active" type="button" data-topic="video" aria-pressed="true">Videos</button>
@@ -43,7 +67,6 @@
           <button class="filter" type="button" data-topic="art" aria-pressed="false">Artwork</button>
           <button class="filter" type="button" data-topic="design" aria-pressed="false">Design</button>
         </div>
-        <a href="index.html" class="view-back">← Back home</a>
       </div>
 
       <!-- EDIT: for a real image, swap <div class="thumb ..."></div> for
@@ -116,86 +139,123 @@
 
       <!-- WEBSITES -->
       <div class="mosaic" data-topic="web" aria-label="Websites" hidden>
+        <!-- these are the concept sites from examples.html; screenshots can replace the colour thumbs -->
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t1"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+            <span class="ex-mark">APEX</span><span class="ex-line"></span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Art Class London</h3>
-              <p class="tile-meta">Private art studio, 2026.</p>
+              <h3>Apex Auto House</h3>
+              <p class="tile-meta">Car dealership · cinematic automotive</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>A warm, welcoming site with class schedules, student work and simple enrolment info.</p>
-            <a class="desc-link" href="https://artclasslondon.ca" target="_blank" rel="noopener">Visit site →</a></div>
+          <div class="tile-more"><p>A dark, dramatic homepage for a premium dealership, with huge type, a draggable inventory track and a dashboard-style payment gauge.</p>
+            <a class="desc-link" href="examples/car-dealership/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t3"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-gloss" style="--shot: url('images/examples/car-detailing.jpg')" aria-hidden="true">
+            <span class="ex-pill"></span><span class="ex-mark">GLOSSBOSS</span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Portfolio site for a photographer.</p>
+              <h3>GLOSSBOSS</h3>
+              <p class="tile-meta">Car detailing · Y2K chrome</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>A minimal, image-first layout that lets the photography speak for itself.</p></div>
+          <div class="tile-more"><p>Chrome lettering, frosted glass and iridescent glow for a mobile detailing crew, with a drag-to-wipe before and after.</p>
+            <a class="desc-link" href="examples/car-detailing/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t6"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+            <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Landing page for a new release.</p>
+              <h3>Vela</h3>
+              <p class="tile-meta">Restaurant · editorial food magazine</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>A single-page launch site with an embedded player and tour dates.</p></div>
+          <div class="tile-more"><p>A seasonal Italian kitchen laid out like a printed magazine, from the masthead and drop caps to a dotted-line menu card.</p>
+            <a class="desc-link" href="examples/restaurant/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t12"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-bean" style="--shot: url('images/examples/cafe.jpg')" aria-hidden="true">
+            <span class="ex-polaroid"></span><span class="ex-mark">Little Bean</span><span class="ex-tape"></span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Little Bean</h3>
+              <p class="tile-meta">Café · hand-drawn sticker zine</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Polaroids, tape and doodles for a tiny café, with a sticker wall you can drag around and a punch card you can stamp.</p>
+            <a class="desc-link" href="examples/cafe/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t2"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-clear" style="--shot: url('images/examples/medical-clinic.jpg')" aria-hidden="true">
+            <span class="ex-side"></span><span class="ex-mark">Clearview</span><span class="ex-blocks"><i></i><i></i><i></i></span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Clearview Health</h3>
+              <p class="tile-meta">Medical clinic · Swiss minimal</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A strict grid, plain words and one blue, with a three-step booking flow built right into the page.</p>
+            <a class="desc-link" href="examples/medical-clinic/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t7"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-smile" style="--shot: url('images/examples/dental-clinic.jpg')" aria-hidden="true">
+            <span class="ex-blob b1"></span><span class="ex-blob b2"></span><span class="ex-blob b3"></span><span class="ex-mark">Smile Club</span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Smile Club Dental</h3>
+              <p class="tile-meta">Dental clinic · soft 3D pastel</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Drifting pastel blobs and pill buttons for a dentist that makes visits fun, plus a quiz that picks the right service.</p>
+            <a class="desc-link" href="examples/dental-clinic/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t10"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-law" style="--shot: url('images/examples/law-firm.jpg')" aria-hidden="true">
+            <span class="ex-mark">Whitcombe Lyle</span><span class="ex-gold"></span><span class="ex-sub">I · II · III</span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Whitcombe Lyle LLP</h3>
+              <p class="tile-meta">Law firm · old-money editorial</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Ivory paper, gold hairlines and roman numerals for an established firm, with a consultation form written as a letter.</p>
+            <a class="desc-link" href="examples/law-firm/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t4"></div>
+          <div class="tile-media"><div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+            <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
+          </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>saint vire</h3>
+              <p class="tile-meta">Music artist · brutalist experimental</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Giant type bleeding off the screen, raw grid lines and a custom cursor for an underground artist's release.</p>
+            <a class="desc-link" href="examples/music-artist/index.html">View example →</a></div>
+        </article>
+        <article class="tile" tabindex="0">
+          <div class="tile-media"><div class="thumb ex-preview ex-iron" style="--shot: url('images/examples/contractor.jpg')" aria-hidden="true">
+            <span class="ex-mark">IRONLINE</span><span class="ex-dim"><b>4.2 m</b></span>
+          </div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Ironline Renovations</h3>
+              <p class="tile-meta">Renovation contractor · industrial blueprint</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>A blueprint grid with self-drawing dimension lines, a cost estimator and a construction-schedule timeline.</p>
+            <a class="desc-link" href="examples/contractor/index.html">View example →</a></div>
         </article>
       </div>
 
@@ -377,7 +437,66 @@
         </article>
       </div>
 
-      <p class="work-cta">Like what you see? <a href="index.html?go=contact">Book a free consultation</a>.</p>
+    </section>
+
+    <!-- MORE ABOUT ME -->
+    <section class="section split">
+      <div>
+        <h2>Background</h2>
+        <p>My foundation is in traditional drawing and painting. I have since expanded into digital art, photography, videography, photo and video editing, graphic design and character design.</p>
+        <p>Building my own website showed me how much strong design can do for a business. I enjoy helping local business owners present themselves as well as the work they offer, with confidence. I develop by critically reviewing my past work and improving on it, and I draw inspiration from music and film.</p>
+        <p>I will be studying Media and Arts at Sheridan College. My goals are to keep developing as an artist, grow my own freelance business and ultimately work in film and television production.</p>
+      </div>
+      <div>
+        <h2>Quick facts</h2>
+        <ul class="facts">
+          <li>Based in: Halton Hills, Ontario, Canada</li>
+          <li>Available for: freelance projects, commissions, collaborations and job opportunities</li>
+          <li>Languages: English, Russian</li>
+          <li>Studying: Media and Arts, Sheridan College 2027</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><span class="when">2026 — now</span><strong>Freelance artist &amp; designer</strong><span>Artwork, video, logos and websites for clients and personal projects.</span></li>
+        <li><span class="when">2026</span><strong>Dexign Matter Studios</strong><span>Videographer and video editor for an interior design studio.</span></li>
+      </ol>
+    </section>
+
+    <section class="page-block">
+      <div class="photo-row">
+          <figure class="picbox ">
+            <div class="thumb t9"></div>
+            <!-- EDIT: My tools and sketchbook. Use images/about-tools.jpg -->
+          </figure>
+          <figure class="picbox ">
+            <div class="thumb t2"></div>
+            <!-- EDIT: A piece in progress. Use images/about-process.jpg -->
+          </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What I value</h2>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h3>Clear identity</h3><p>Every piece of work should look and sound like the person or business behind it.</p></div>
+        <div class="step"><span class="num">02</span><h3>Honest process</h3><p>You'll know the price, the timeline and what happens next before we start.</p></div>
+        <div class="step"><span class="num">03</span><h3>Work that lasts</h3><p>I make things to hold up over time, so they still look good years from now.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tools &amp; mediums</h2>
+      <ul class="chips" style="margin-top:1rem">
+        <li>Pencil, pen &amp; paper</li><li>Acrylic painting</li><li>Procreate</li><li>Adobe Photoshop</li><li>Adobe After Effects</li><li>Blender 3D</li><li>Visual Studio Code</li><li>iPhone 17 (photo &amp; video)</li><li>Video editing</li><li>Colour grading</li><li>Web design</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <p class="services-cta">Want to work together? <a href="index.html?go=contact">Book a free consultation</a>.</p>
     </section>
   </main>
 

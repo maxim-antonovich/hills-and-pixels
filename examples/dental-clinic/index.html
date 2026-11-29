@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smile Club Dental — The dentist, but make it nice</title>
+  <meta name="description" content="Concept homepage for a made-up family dentist that makes visits fun. Designed by Maxim Antonovich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    PHOTOS: each soft placeholder names a file (for example images/hero.jpg).
+    Save a photo in the images folder with that name and it appears automatically.
+  -->
+  <div class="credit-wrap"><a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a></div>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Smile Club Dental, home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c4 0 6 2 10 2s6-2 10-2c6 0 9 5 9 11 0 6-2 10-3 15-1 6-2 11-6 11-3 0-3-5-4-9-.5-2-1.5-3-3-3s-2.5 1-3 3c-1 4-1 9-4 9-4 0-5-5-6-11-1-5-3-9-3-15 0-6 3-11 9-11z" fill="#fff"/><path d="M17 20c2 3 5 4 7 4s5-1 7-4" fill="none" stroke="#2d1e40" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>Smile Club</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#quiz">Smile quiz</a>
+      <a href="#services">Services</a>
+      <a href="#comfort">Comfort</a>
+      <a href="#pay">Payment</a>
+    </nav>
+    <a class="pill pill-plum small" href="#book">Book a visit</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <span class="blob b-lilac" aria-hidden="true"></span>
+      <span class="blob b-peach" aria-hidden="true"></span>
+      <span class="blob b-mint" aria-hidden="true"></span>
+      <span class="blob b-small" aria-hidden="true"></span>
+      <p class="hello">Family dentistry · Accepting new smiles</p>
+      <h1>The dentist, <span class="wavy">but make it nice.</span></h1>
+      <p class="hero-sub">No judgement. Just good care. Gentle cleanings, clear explanations and a team that actually likes kids (and nervous grown-ups).</p>
+      <div class="hero-btns">
+        <a class="pill pill-plum" href="#book">Book a visit</a>
+        <a class="pill pill-soft" href="#quiz">Take the 30-second quiz</a>
+      </div>
+
+      <div class="hero-photo">
+        <div class="ph round" style="--img: url('images/hero.jpg')" role="img" aria-label="A person laughing with a natural smile">
+          <span class="ph-what">Person laughing, natural smile</span>
+          <span class="ph-find">Search: “woman laughing natural smile portrait”</span>
+          <code>images/hero.jpg</code>
+        </div>
+        <span class="bubble q1">No judgement ✓</span>
+        <span class="bubble q2">Kids welcome</span>
+        <span class="bubble q3">Direct billing</span>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-sec" id="quiz">
+      <div class="quiz">
+        <div class="quiz-head">
+          <p class="tag">Smile quiz</p>
+          <h2>What does your smile need?</h2>
+          <ol class="dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+        </div>
+
+        <div class="q" data-q="1">
+          <p class="q-text">What's going on with your smile?</p>
+          <div class="opts">
+            <button type="button" data-score="emergency:5">Something hurts, or broke</button>
+            <button type="button" data-score="cleaning:3">It's been a while since a check-up</button>
+            <button type="button" data-score="whitening:3">I'd love it a bit brighter</button>
+            <button type="button" data-score="aligners:3">Crooked or gappy teeth</button>
+          </div>
+        </div>
+        <div class="q" data-q="2" hidden>
+          <p class="q-text">When did you last see a dentist?</p>
+          <div class="opts">
+            <button type="button" data-score="whitening:1,aligners:1">In the last 6 months</button>
+            <button type="button" data-score="cleaning:1">About a year ago</button>
+            <button type="button" data-score="cleaning:2">Honestly? Years.</button>
+            <button type="button" data-score="cleaning:2">I plead the fifth</button>
+          </div>
+        </div>
+        <div class="q" data-q="3" hidden>
+          <p class="q-text">How do you feel about dentists?</p>
+          <div class="opts">
+            <button type="button" data-mood="fine">Totally fine</button>
+            <button type="button" data-mood="nervous">A little nervous</button>
+            <button type="button" data-mood="scared">Please hold my hand</button>
+          </div>
+        </div>
+
+        <div class="result" hidden aria-live="polite">
+          <div class="result-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M14 6c4 0 6 2 10 2s6-2 10-2c6 0 9 5 9 11 0 6-2 10-3 15-1 6-2 11-6 11-3 0-3-5-4-9-.5-2-1.5-3-3-3s-2.5 1-3 3c-1 4-1 9-4 9-4 0-5-5-6-11-1-5-3-9-3-15 0-6 3-11 9-11z"/></svg>
+          </div>
+          <p class="tag">We'd suggest</p>
+          <h3 class="result-name"></h3>
+          <p class="result-text"></p>
+          <p class="result-mood"></p>
+          <div class="result-btns">
+            <a class="pill pill-plum" href="#book">Book this</a>
+            <button class="pill pill-soft" type="button" data-retake>Take it again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <h2>Everything your mouth could ask for.</h2>
+      <div class="pills">
+        <a class="svc lilac" href="#book"><span class="svc-ico">✦</span><span><b>Cleanings &amp; check-ups</b>A gentle polish and a proper look around.</span></a>
+        <a class="svc peach" href="#book"><span class="svc-ico">☀</span><span><b>Whitening</b>A few shades brighter, safely.</span></a>
+        <a class="svc mint" href="#book"><span class="svc-ico">≋</span><span><b>Clear aligners</b>Straighter teeth, nearly invisible trays.</span></a>
+        <a class="svc peach" href="#book"><span class="svc-ico">★</span><span><b>Kids' dentistry</b>Stickers, patience and zero lectures.</span></a>
+        <a class="svc mint" href="#book"><span class="svc-ico">◆</span><span><b>Fillings &amp; crowns</b>Tooth-coloured, built to last.</span></a>
+        <a class="svc lilac" href="#book"><span class="svc-ico">!</span><span><b>Emergency visits</b>Same-day help when something hurts.</span></a>
+      </div>
+    </section>
+
+    <!-- COMFORT -->
+    <section class="comfort" id="comfort">
+      <div class="comfort-head">
+        <h2>Scared of the dentist? <span class="wavy">Same.</span></h2>
+        <p>That's why we built the kind of office we'd want to visit. Here's what's waiting for you.</p>
+      </div>
+      <div class="comfort-grid">
+        <div class="ph blobby" style="--img: url('images/kid.jpg')" role="img" aria-label="A child giving a thumbs up in the dental chair">
+          <span class="ph-what">Kid giving a thumbs up in the dental chair</span>
+          <span class="ph-find">Search: “child thumbs up dentist chair”</span>
+          <code>images/kid.jpg</code>
+        </div>
+        <ul class="perks">
+          <li><span class="perk-ico mint">▶</span><b>Netflix on the ceiling</b>Pick a show and lie back. Most people finish an episode.</li>
+          <li><span class="perk-ico lilac">≈</span><b>Weighted blankets</b>Heavy, cozy and weirdly calming. Ask for one any time.</li>
+          <li><span class="perk-ico peach">●</span><b>Numbing gel first</b>Before any needle, always. You won't feel the pinch.</li>
+          <li><span class="perk-ico mint">?</span><b>We explain every step</b>No surprises. Raise a hand and we stop, no questions asked.</li>
+        </ul>
+        <div class="ph soft-rect" style="--img: url('images/room.jpg')" role="img" aria-label="A bright, colourful treatment room">
+          <span class="ph-what">Bright, colourful treatment room</span>
+          <span class="ph-find">Search: “colorful modern dental office”</span>
+          <code>images/room.jpg</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results">
+      <h2>Smile results <span class="sample">Sample</span></h2>
+      <div class="pairs">
+        <figure class="pair">
+          <div class="pair-imgs">
+            <div class="ph pair-ph" style="--img: url('images/before-1.jpg')" role="img" aria-label="Teeth before whitening"><span class="lbl">Before</span><code>images/before-1.jpg</code></div>
+            <div class="ph pair-ph after" style="--img: url('images/after-1.jpg')" role="img" aria-label="Teeth after whitening"><span class="lbl">After</span><code>images/after-1.jpg</code></div>
+          </div>
+          <figcaption><b>Whitening</b> · one visit</figcaption>
+        </figure>
+        <figure class="pair">
+          <div class="pair-imgs">
+            <div class="ph pair-ph" style="--img: url('images/before-2.jpg')" role="img" aria-label="Teeth before aligners"><span class="lbl">Before</span><code>images/before-2.jpg</code></div>
+            <div class="ph pair-ph after" style="--img: url('images/after-2.jpg')" role="img" aria-label="Teeth after aligners"><span class="lbl">After</span><code>images/after-2.jpg</code></div>
+          </div>
+          <figcaption><b>Clear aligners</b> · nine months</figcaption>
+        </figure>
+        <figure class="pair">
+          <div class="pair-imgs">
+            <div class="ph pair-ph" style="--img: url('images/before-3.jpg')" role="img" aria-label="Chipped tooth before bonding"><span class="lbl">Before</span><code>images/before-3.jpg</code></div>
+            <div class="ph pair-ph after" style="--img: url('images/after-3.jpg')" role="img" aria-label="Tooth after bonding"><span class="lbl">After</span><code>images/after-3.jpg</code></div>
+          </div>
+          <figcaption><b>Bonding</b> · one visit</figcaption>
+        </figure>
+      </div>
+      <p class="results-note">Search ideas: “teeth whitening before after”, “clear aligners before after”, “dental bonding before after”.</p>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="pay" id="pay">
+      <h2>Payment made simple.</h2>
+      <div class="pay-grid">
+        <div class="pay-card lilac"><span class="pay-num">01</span><h3>Direct billing</h3><p>We send the claim to your insurance, so you only pay your part.</p></div>
+        <div class="pay-card mint"><span class="pay-num">02</span><h3>CDCP accepted</h3><p>We welcome patients covered by the Canadian Dental Care Plan.</p></div>
+        <div class="pay-card peach"><span class="pay-num">03</span><h3>Monthly plans</h3><p>Spread bigger treatments over 6 to 24 months. No awkward conversations.</p></div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="book" id="book">
+      <h2>Ready when you are.</h2>
+      <button class="big-book" type="button" aria-expanded="false" aria-controls="book-form">
+        <span>Book my visit</span>
+        <small>takes about a minute</small>
+      </button>
+      <form class="book-form" id="book-form" hidden data-thanks="Yay! You're on the list. We'll call within a day to find a time that works for you.">
+        <div class="row">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <fieldset class="chips">
+          <legend>Who's coming?</legend>
+          <label><input type="radio" name="who" value="me" checked><span>Just me</span></label>
+          <label><input type="radio" name="who" value="kid"><span>My kid</span></label>
+          <label><input type="radio" name="who" value="family"><span>The whole crew</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <legend>Best time for you</legend>
+          <label><input type="checkbox" name="when" value="mornings"><span>Mornings</span></label>
+          <label><input type="checkbox" name="when" value="afternoons"><span>Afternoons</span></label>
+          <label><input type="checkbox" name="when" value="evenings"><span>Evenings</span></label>
+          <label><input type="checkbox" name="when" value="saturdays"><span>Saturdays</span></label>
+        </fieldset>
+        <button class="pill pill-plum" type="submit">Send it</button>
+      </form>
+      <p class="thanks" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60C180 10 360 10 540 50s360 70 540 30 270-60 360-40v120H0z"/>
+    </svg>
+    <div class="foot-in">
+      <div>
+        <p class="foot-logo">Smile Club</p>
+        <p>Family dentistry with a soft spot for nervous patients.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <p>15 Orchard Way, Suite 2<br>Ontario</p>
+        <p>(905) 555-0148</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Mon – Thu · 8 am – 7 pm<br>Fri · 8 am – 4 pm<br>Sat · 9 am – 2 pm</p>
+      </div>
+    </div>
+    <p class="foot-legal">© 2026 Smile Club Dental · A concept website by Maxim Antonovich · Not a real clinic</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

@@ -11,6 +11,8 @@
   <!-- extra fonts for the rotating word in the hero (see script.js) -->
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,600,0..100,0..1&display=swap" rel="stylesheet">
+  <!-- each card's preview uses the heading font of its example (only the letters it needs) -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Michroma&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter+Tight:wght@700&family=Fredoka:wght@600&family=Bodoni+Moda:opsz,wght@6..96,500&family=Archivo+Black&family=Big+Shoulders+Display:wght@800&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20.%26&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- apply the saved light/dark choice before the page paints (no flash) -->
   <script>
@@ -18,14 +20,22 @@
   </script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="outline" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="grown"/>
+      <feComposite in="grown" in2="SourceAlpha" operator="out" result="ring"/>
+      <feFlood flood-color="#c9ccd1"/>
+      <feComposite in2="ring" operator="in"/>
+    </filter>
+  </svg>
   <div class="bg" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="#top" class="logo">Maxim Antonovich</a>
     <nav>
-      <a href="work.html">Work</a>
+      <a href="work.html">Portfolio</a>
+      <a href="examples.html">Examples</a>
       <a href="#process">How it works</a>
-      <a href="about.html">Resume</a>
       <a href="services.html">Services</a>
       <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -81,17 +91,17 @@
         <div class="filters" role="tablist">
           <!-- panel 1: favourites, a hollow star in a circle -->
           <div class="filter-panel">
-            <button class="filter filter-star active" type="button" data-filter="fav" data-more="work.html" aria-label="Favourites" aria-pressed="true">
+            <button class="filter filter-star active" type="button" data-filter="fav" data-more="work.html?go=work" aria-label="Favourites" aria-pressed="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>
             </button>
           </div>
           <span class="filter-sep" aria-hidden="true">|</span>
           <!-- panel 2: the categories -->
           <div class="filter-panel">
-            <button class="filter" type="button" data-filter="video" data-more="work.html?tab=video" aria-pressed="false">Videos</button>
-            <button class="filter" type="button" data-filter="web" data-more="work.html?tab=web" aria-pressed="false">Websites</button>
-            <button class="filter" type="button" data-filter="art" data-more="work.html?tab=art" aria-pressed="false">Artwork</button>
-            <button class="filter" type="button" data-filter="design" data-more="work.html?tab=design" aria-pressed="false">Design</button>
+            <button class="filter" type="button" data-filter="video" data-more="work.html?tab=video&amp;go=work" aria-pressed="false">Videos</button>
+            <button class="filter" type="button" data-filter="web" data-more="examples.html" aria-pressed="false">Websites</button>
+            <button class="filter" type="button" data-filter="art" data-more="work.html?tab=art&amp;go=work" aria-pressed="false">Artwork</button>
+            <button class="filter" type="button" data-filter="design" data-more="work.html?tab=design&amp;go=work" aria-pressed="false">Design</button>
           </div>
         </div>
       </div>
@@ -133,32 +143,38 @@
           </div>
         </article>
 
-        <!-- WEBSITES -->
+        <!-- WEBSITES: three of the concept sites from examples.html -->
         <article class="card" data-type="web fav">
-          <div class="thumb t1"></div>
-          <p class="card-desc">A warm, welcoming site for a private art studio, with class schedules, a gallery of student work and simple enrolment info. Designed to feel as inviting as the studio itself.</p>
+          <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+            <span class="ex-mark">APEX</span><span class="ex-line"></span>
+          </div>
+          <p class="card-desc">A dark, dramatic homepage for a premium dealership, with huge type, a draggable inventory track and a dashboard-style payment gauge.</p>
           <div class="card-body">
-            <h3>Art Class London</h3>
-            <p>Website for Elena Antanovich's private art class studio, 2026.</p>
-            <a href="https://artclasslondon.ca" class="card-link" target="_blank" rel="noopener">Visit site →</a>
+            <h3>Apex Auto House</h3>
+            <p>Car dealership · cinematic automotive</p>
+            <a href="examples/car-dealership/index.html" class="card-link">View example →</a>
           </div>
         </article>
         <article class="card" data-type="web">
-          <div class="thumb t3"></div>
-          <p class="card-desc">A minimal, image-first layout that lets the photography speak for itself. Large galleries, fast loading and a simple booking page for new clients.</p>
+          <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+            <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
+          </div>
+          <p class="card-desc">A seasonal Italian kitchen laid out like a printed magazine, from the masthead and drop caps to a dotted-line menu card.</p>
           <div class="card-body">
-            <h3>Project name</h3>
-            <p>Portfolio site for a photographer.</p>
-            <a href="#" class="card-link">Visit site →</a>
+            <h3>Vela</h3>
+            <p>Restaurant · editorial food magazine</p>
+            <a href="examples/restaurant/index.html" class="card-link">View example →</a>
           </div>
         </article>
         <article class="card" data-type="web">
-          <div class="thumb t6"></div>
-          <p class="card-desc">A single-page launch site built around a new release, with an embedded player, streaming links and tour dates. Styled to match the album artwork.</p>
+          <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+            <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
+          </div>
+          <p class="card-desc">Giant type bleeding off the screen, raw grid lines and a custom cursor for an underground artist's release.</p>
           <div class="card-body">
-            <h3>Project name</h3>
-            <p>Landing page for a musician's new release.</p>
-            <a href="#" class="card-link">Visit site →</a>
+            <h3>saint vire</h3>
+            <p>Music artist · brutalist experimental</p>
+            <a href="examples/music-artist/index.html" class="card-link">View example →</a>
           </div>
         </article>
 
@@ -217,7 +233,7 @@
       </div>
 
       <div class="more-wrap">
-        <a href="work.html" class="view-more">View more <span aria-hidden="true">+</span></a>
+        <a href="work.html?go=work" class="view-more">View more <span aria-hidden="true">+</span></a>
       </div>
     </section>
 
@@ -243,7 +259,7 @@
       </div>
     </section>
 
-    <!-- ABOUT + EXPERIENCE (resume) -->
+    <!-- ABOUT + EXPERIENCE (portfolio) -->
     <section id="experience" class="section split" data-accent="blue">
       <div>
         <h2>About me</h2>
@@ -267,18 +283,8 @@
           </li>
           <li>
             <span class="when">2026</span>
-            <strong>Art Class London</strong>
-            <span>Designed and built the website for my mother's private art studio.</span>
-          </li>
-          <li>
-            <span class="when">2026</span>
             <strong>Dexign Matter Studios</strong>
             <span>Videographer and video editor for an interior design studio.</span>
-          </li>
-          <li>
-            <span class="when">Since age 8</span>
-            <strong>Drawing &amp; painting</strong>
-            <span>Trained by artist and teacher Elena Antanovich.</span>
           </li>
         </ol>
       </div>
