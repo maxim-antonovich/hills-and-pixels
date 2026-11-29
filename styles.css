@@ -5,8 +5,11 @@
   --gray: #8e8e93;
   --dark: #2c2c2e;
   --black: #0f0f10;
-  /* ...and a hint of red to make things pop */
-  --red: #ff3b3b;
+  /* ...and a hint of accent colour to make things pop (red unless a page
+     picks another, see PAGE ACCENT COLOURS) */
+  --accent: #ff3b3b;
+  --accent-rgb: 255 59 59;
+  --accent-ink: #fff;   /* text on top of the accent colour */
 
   /* DARK THEME (default). Light theme overrides these further down. */
   color-scheme: dark;
@@ -21,7 +24,7 @@
   --hairline: rgb(255 255 255 / .16);
   --sh: rgb(0 0 0 / .85);       /* drop shadow, strong */
   --sh-soft: rgb(0 0 0 / .7);   /* drop shadow, resting */
-  --focus-ring: rgb(255 59 59 / .2);
+  --focus-ring: rgb(var(--accent-rgb) / .2);
   --ripple: rgb(255 255 255 / .45);
 
   /* main button */
@@ -62,7 +65,8 @@
 /* LIGHT THEME (switch in the nav; choice is remembered by script.js) */
 :root[data-theme="light"] {
   color-scheme: light;
-  --red: #e3262e;
+  --accent: #e3262e;
+  --accent-rgb: 227 38 46;
   --bg: #ececef;
   --ink: #161618;
   --strong: #0b0b0c;
@@ -74,7 +78,7 @@
   --hairline: rgb(0 0 0 / .14);
   --sh: rgb(0 0 0 / .3);
   --sh-soft: rgb(0 0 0 / .2);
-  --focus-ring: rgb(227 38 46 / .16);
+  --focus-ring: rgb(var(--accent-rgb) / .16);
   --ripple: rgb(0 0 0 / .12);
 
   --primary-1: #1c1c1e; --primary-2: #48484a; --primary-3: #2c2c2e;
@@ -95,6 +99,17 @@
   --grain-light: .12;
 }
 
+/* PAGE ACCENT COLOURS
+   Give a page its own colour with <html data-accent="green">, "blue" or
+   "yellow". Work page: green. Blue and yellow are for future pages. */
+:root[data-accent="green"]  { --accent: #34d17a; --accent-rgb: 52 209 122; --accent-ink: #07210f; }
+:root[data-accent="blue"]   { --accent: #4c9dff; --accent-rgb: 76 157 255; --accent-ink: #04172e; }
+:root[data-accent="yellow"] { --accent: #ffd23f; --accent-rgb: 255 210 63; --accent-ink: #2a2000; }
+/* deeper shades in light mode, so they stay readable */
+:root[data-theme="light"][data-accent="green"]  { --accent: #0f8a4a; --accent-rgb: 15 138 74;  --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="blue"]   { --accent: #1668d6; --accent-rgb: 22 104 214; --accent-ink: #fff; }
+:root[data-theme="light"][data-accent="yellow"] { --accent: #946b00; --accent-rgb: 148 107 0;  --accent-ink: #fff; }
+
 /* lets the glass highlight fade in and out smoothly */
 @property --spec { syntax: "<number>"; inherits: true; initial-value: 0; }
 
@@ -108,10 +123,10 @@ body {
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-::selection { background: var(--red); color: #fff; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 /* small decorative symbols (✦ ◐ ◎ ▷) */
-.sym { color: var(--red); font-weight: 400; display: inline-block; }
+.sym { color: var(--accent); font-weight: 400; display: inline-block; }
 
 /* NAV */
 .nav {
@@ -124,7 +139,7 @@ img { max-width: 100%; display: block; }
   border-bottom: 1px solid var(--line);
 }
 .logo { font: 700 1.2rem var(--sans); letter-spacing: -.03em; text-decoration: none; }
-.logo::after { content: "."; color: var(--red); }
+.logo::after { content: "."; color: var(--accent); }
 .nav nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
 .nav nav a { text-decoration: none; font-size: .95rem; color: var(--soft); }
 .nav nav a { transition: color .2s; }
@@ -141,7 +156,7 @@ img { max-width: 100%; display: block; }
 }
 .nav-cta:hover { transform: translateY(-2px); }
 .nav .nav-cta:hover {
-  background: var(--red); color: #fff !important;
+  background: var(--accent); color: var(--accent-ink) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -2px 4px rgb(0 0 0 / .14), 0 10px 22px -8px var(--sh);
 }
 
@@ -171,7 +186,7 @@ img { max-width: 100%; display: block; }
 :root[data-theme="light"] .theme-toggle .icon-moon { color: var(--muted); }
 :root[data-theme="light"] .theme-toggle .icon-sun { color: var(--bg); }
 .theme-toggle:hover { border-color: var(--gray); }
-.theme-toggle:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* LAYOUT */
 main { padding: 0 clamp(1rem, 5vw, 4rem); max-width: 1200px; margin: 0 auto; }
@@ -181,7 +196,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--strong); }
 /* little red star after each section heading */
 h2::after {
   content: "✦"; content: "✦" / "";
-  color: var(--red); font-size: .32em; font-weight: 400;
+  color: var(--accent); font-size: .32em; font-weight: 400;
   vertical-align: super; margin-left: .3em; letter-spacing: 0;
 }
 h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
@@ -205,7 +220,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .hero h1 em { color: var(--strong); position: relative; white-space: nowrap; }
 .hero h1 em::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: .04em; height: .09em;
-  background: linear-gradient(90deg, var(--red), #ff7a6b, var(--red), #c81e24);
+  background: linear-gradient(90deg, var(--accent), #ff7a6b, var(--accent), #c81e24);
   background-size: 300% 100%; border-radius: 99px;
   transform: scaleX(0); transform-origin: left;
   animation: underline 1s var(--ease) 1s forwards, shift 6s ease-in-out 2s infinite alternate;
@@ -304,7 +319,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .hover-hint.show { opacity: 1; translate: -50% 0; scale: 1; }
 .hint-cursor {
-  width: 1rem; height: 1rem; fill: var(--red); stroke: var(--panel); stroke-width: 1;
+  width: 1rem; height: 1rem; fill: var(--accent); stroke: var(--panel); stroke-width: 1;
   animation: nudge 1.4s var(--ease) infinite;
 }
 @keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 3px); } }
@@ -319,7 +334,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   box-shadow: inset 0 1px 0 var(--rim), 0 0 0 0 rgb(0 0 0 / 0);
   transition: border-color .3s, color .3s, box-shadow .4s var(--ease);
 }
-.view-more span { display: inline-block; font-size: 1.15em; line-height: 1; color: var(--red); transition: transform .5s var(--ease); }
+.view-more span { display: inline-block; font-size: 1.15em; line-height: 1; color: var(--accent); transition: transform .5s var(--ease); }
 .view-more:hover {
   border-color: var(--soft); color: var(--strong); transform: translateY(-2px);
   box-shadow: inset 0 1px 0 var(--rim-hover), 0 14px 28px -12px var(--sh);
@@ -367,9 +382,9 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .desc-title { display: block; font-weight: 700; font-size: .95rem; letter-spacing: -.02em; color: var(--strong); }
 .desc-meta { display: block; font-size: .65rem; color: var(--soft); margin: .1rem 0 .45rem; }
 .desc-link { display: inline-block; margin-top: .45rem; font-weight: 500; color: var(--strong); text-decoration: none; transition: color .25s; }
-.desc-link:hover { color: var(--red); text-decoration: underline; }
+.desc-link:hover { color: var(--accent); text-decoration: underline; }
 .card-link { transition: letter-spacing .3s var(--ease), color .25s; }
-.card-link:hover { letter-spacing: .02em; color: var(--red); }
+.card-link:hover { letter-spacing: .02em; color: var(--accent); }
 .card[hidden] { display: none; }
 .thumb, .card img { aspect-ratio: 4/3; width: 100%; object-fit: cover; border-radius: 13px 13px 0 0; }
 .card-body { padding: 1.1rem 1.3rem 1.4rem; }
@@ -400,10 +415,10 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .timeline li { display: grid; gap: .1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .timeline .when { font-size: .85rem; color: var(--soft); }
 /* the current role gets a small red dot */
-.timeline li:first-child .when { color: var(--red); }
+.timeline li:first-child .when { color: var(--accent); }
 .timeline li:first-child .when::before {
   content: ""; display: inline-block; width: .45em; height: .45em; margin-right: .5em;
-  border-radius: 50%; background: var(--red); vertical-align: .1em;
+  border-radius: 50%; background: var(--accent); vertical-align: .1em;
 }
 .timeline li span:last-child { color: var(--muted); }
 
@@ -446,7 +461,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .benefits li { position: relative; padding-left: 1.5rem; font-size: .95rem; }
 .benefits li::before {
   content: ""; position: absolute; left: 0; top: .72em; width: .7rem; height: 2px;
-  background: var(--red);
+  background: var(--accent);
 }
 .service .ideal { margin: auto 0 .6rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); }
 .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -457,8 +472,8 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .service:hover .chips li { border-color: color-mix(in srgb, var(--c) 35%, var(--line)); }
 .services-cta { text-align: center; color: var(--muted); margin: 3rem 0 0; }
-.services-cta a { color: var(--ink); text-decoration-color: var(--red); text-underline-offset: 4px; transition: color .3s; }
-.services-cta a:hover { color: var(--red); }
+.services-cta a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; transition: color .3s; }
+.services-cta a:hover { color: var(--accent); }
 
 /* CONTACT */
 .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem; }
@@ -467,7 +482,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   font: 700 clamp(1rem, 2vw, 1.2rem) var(--sans); letter-spacing: -.02em; color: var(--strong);
   text-decoration: none; overflow-wrap: anywhere; transition: color .3s;
 }
-.email:hover { color: var(--red); }
+.email:hover { color: var(--accent); }
 .form { display: grid; gap: 1.1rem; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1.1rem; }
 label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 500; }
@@ -476,7 +491,7 @@ input, textarea, select {
   border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 100%;
 }
 input, textarea, select { transition: border-color .25s, box-shadow .25s; }
-input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 4px var(--focus-ring); }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--focus-ring); }
 .form .btn { justify-self: start; }
 .form-status { margin: 0; font-size: .95rem; }
 
@@ -488,7 +503,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--r
 }
 .footer .sym { margin: 0 .4em; }
 .footer a { transition: color .25s; }
-.footer a:hover { color: var(--red); }
+.footer a:hover { color: var(--accent); }
 
 @media (max-width: 640px) {
   .nav nav a:not(.nav-cta) { display: none; }
@@ -554,7 +569,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--r
   will-change: transform;
 }
 
-/* slow-drifting shading + tiny crosses and circles, fixed behind
+/* slow-drifting shading + tiny triangles and squares, fixed behind
    everything, so the glass has something to blur */
 .bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .bg-fx::before {
@@ -568,14 +583,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--r
 }
 .bg-fx::after {
   content: ""; position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M20 16v8M16 20h8M104 92v6M101 95h6'/%3E%3Ccircle cx='86' cy='34' r='2.5'/%3E%3Ccircle cx='40' cy='108' r='1.5'/%3E%3C/svg%3E");
-  opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
+  opacity: .13;
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
           mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
   animation: pattern 32s linear infinite;
 }
-/* dark crosses on the light theme */
-:root[data-theme="light"] .bg-fx::after { filter: invert(1); opacity: .12; }
+/* dark shapes on the light theme */
+:root[data-theme="light"] .bg-fx::after { filter: invert(1); opacity: .16; }
 @keyframes drift {
   0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
   50%  { transform: translate(4%, 3%) rotate(8deg) scale(1.08); }
@@ -631,3 +646,138 @@ body::after {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; translate: none; }
 }
+
+/* ---------- WORK PAGE (work.html) ---------- */
+.work-page { padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem); }
+.work-page > h1 { font-size: clamp(3rem, 9vw, 6rem); color: var(--strong); }
+.work-page > h1::after { content: "."; color: var(--accent); }
+.work-page .section-head { align-items: center; margin-bottom: .5rem; }
+.work-page .filters { flex-wrap: wrap; }
+.view-back { text-decoration: none; color: var(--muted); font-size: .9rem; margin-bottom: 1.5rem; transition: color .25s; }
+.view-back:hover { color: var(--accent); }
+.nav nav a[aria-current="page"] { color: var(--strong); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+/* work.js positions the tiles; without it they fall back to a simple grid */
+.mosaic { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); grid-auto-rows: 220px; gap: 14px; position: relative; }
+.mosaic.placed { display: block; }
+.mosaic[hidden] { display: none; }
+
+.tile {
+  --mx: 30%; --my: 0%; --cax: .8px; --cay: 0px;
+  position: relative; overflow: hidden; isolation: isolate; border-radius: 16px;
+  border: 1px solid var(--glass-edge); background: var(--card);
+  box-shadow: 0 0 0 0 var(--ca-r0), 0 0 0 0 var(--ca-b0), 0 18px 36px -24px var(--sh-soft);
+  transition: box-shadow .5s var(--ease), scale .5s var(--ease), border-color .3s;
+}
+.mosaic.placed .tile { position: absolute; }
+.mosaic.live .tile {
+  transition: left 1.1s var(--ease), top 1.1s var(--ease), width 1.1s var(--ease), height 1.1s var(--ease),
+              box-shadow .5s var(--ease), scale .5s var(--ease), border-color .3s;
+}
+.tile:hover, .tile:focus-visible {
+  z-index: 2; scale: 1.025; border-color: var(--glass-edge-hover); outline: none;
+  box-shadow:
+    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
+    var(--cax) var(--cay) 0 0 var(--ca-b),
+    0 30px 60px -24px var(--sh);
+}
+.tile:focus-visible { border-color: var(--accent); }
+.tile .thumb, .tile img {
+  position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto;
+  object-fit: cover; border-radius: inherit;
+}
+
+/* hover: grow, tilt and pan in 3D (values come from work.js) */
+.mosaic .tile {
+  --pop: 1.08; --tx: 0px; --ty: 0px; --rx: 0deg; --ry: 0deg; --px: 0px; --py: 0px;
+  transform: perspective(800px) translate(var(--tx), var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));
+}
+.mosaic.live .tile {
+  transition: left 1.1s var(--ease), top 1.1s var(--ease), width 1.1s var(--ease), height 1.1s var(--ease),
+              scale .7s var(--ease), filter .5s var(--ease), opacity .5s var(--ease),
+              box-shadow .5s var(--ease), border-color .3s;
+}
+.mosaic.focusing .tile:not(.active) { filter: blur(1.5px); opacity: .72; scale: .985; }
+.mosaic .tile.active {
+  z-index: 3; scale: var(--pop); border-color: var(--glass-edge-hover);
+  box-shadow:
+    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
+    var(--cax) var(--cay) 0 0 var(--ca-b),
+    0 40px 70px -22px var(--sh), 0 18px 50px -20px rgb(var(--accent-rgb) / .35);
+}
+/* the image sits slightly larger and slides against the cursor */
+.tile .thumb, .tile img { translate: var(--px, 0px) var(--py, 0px); transition: scale .7s var(--ease); }
+.tile.active .thumb, .tile.active img { scale: 1.16; }
+/* a light sweep that follows the cursor */
+.tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(60% 55% at var(--mx) var(--my), rgb(255 255 255 / .1), transparent 70%);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.tile.active::after { opacity: 1; }
+
+/* title label inside the photo (stays put on hover) */
+.mosaic .tile { overflow: visible; }
+.tile-media { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; }
+.tile-info {
+  position: absolute; left: .55rem; right: .55rem; bottom: .55rem; z-index: 1;
+  overflow: hidden; border-radius: 11px;
+}
+/* on hover the title slides down, and the photo's bottom edge hides it */
+.tile-info { transition: translate .5s var(--ease); }
+.tile.active .tile-info { translate: 0 calc(100% + .7rem); }
+.tile-label {
+  padding: .6rem .8rem; border-radius: 11px;
+  background: var(--panel); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+}
+.tile-label h3 { margin: 0; font-size: .95rem; line-height: 1.3; color: var(--strong); }
+.tile-meta { margin: 0; font-size: .72rem; line-height: 1.4; color: var(--muted); }
+
+/* description panel below the photo: on hover it rises up into place while
+   it fades in and comes into focus (same look as the home page's panels) */
+.tile-more {
+  position: absolute; left: 0; top: calc(100% + .6rem); z-index: -1;
+  width: 100%; max-width: 30rem;
+  margin: 0; padding: .75rem .9rem .85rem; font-size: .72rem; line-height: 1.5; color: var(--muted);
+  background: linear-gradient(160deg, var(--glass-1), var(--glass-2) 50%), var(--panel);
+  border: 1px solid var(--glass-edge); border-radius: 10px;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 1px 0 var(--rim), 0 12px 28px -12px var(--sh);
+  opacity: 0; translate: 0 18px; filter: blur(8px); pointer-events: none;
+  transition: opacity .3s var(--ease), translate .4s var(--ease), filter .3s var(--ease);
+}
+.tile.active .tile-more {
+  opacity: 1; translate: 0 0; filter: blur(0); pointer-events: auto;
+  transition: opacity .45s var(--ease) .06s, translate .6s var(--ease) .06s, filter .45s var(--ease) .06s;
+}
+/* invisible bridge over the gap, so the cursor can move into the panel */
+.tile-more::before { content: ""; position: absolute; left: 0; right: 0; top: -.8rem; height: .8rem; }
+.more-head { display: block; }
+.more-title { display: block; font-weight: 700; font-size: .95rem; letter-spacing: -.02em; color: var(--strong); }
+.more-meta { display: block; font-size: .65rem; color: var(--accent); margin: .1rem 0 .45rem; }
+.tile-more p { margin: 0; }
+.tile-more .desc-link { margin-top: .45rem; font-size: .72rem; }
+body:has(.work-page) { overflow-x: clip; }
+
+.work-cta { text-align: center; color: var(--muted); margin: 3.5rem 0 0; }
+.work-cta a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; transition: color .3s; }
+.work-cta a:hover { color: var(--accent); }
+
+/* ---------- PAGE TRANSITIONS ---------- */
+/* the nav stays put while the content fades out, then the new page fades in
+   (script.js adds .page-leaving when a link to another page is clicked) */
+main, .footer { animation: page-in .6s var(--ease) backwards; transition: opacity .3s ease, translate .35s ease, filter .3s ease; }
+@keyframes page-in { from { opacity: 0; translate: 0 22px; filter: blur(8px); } }
+.page-leaving main, .page-leaving .footer { opacity: 0; translate: 0 -16px; filter: blur(8px); }
+/* thin red line that sweeps across the top on the way out */
+body::before {
+  content: ""; position: fixed; left: 0; top: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+}
+.page-leaving::before { transform: scaleX(1); transition: transform .32s var(--ease); }
+
+/* keep the tabs on top of the tiles, and keep the tiles' 3D tilt and stacking
+   contained inside their own area, so nothing can sit over the buttons */
+.work-page .section-head { position: relative; z-index: 5; }
+.mosaic { z-index: 0; isolation: isolate; }

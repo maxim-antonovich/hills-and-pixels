@@ -4,10 +4,15 @@ const MY_EMAIL = "maxim.antonovich@icloud.com";
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Always open at the top on load/refresh, even if the URL ends in #work etc.
+// The exception: links from other pages use ?go=section (e.g. ?go=contact)
+const goTo = new URLSearchParams(location.search).get("go");
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+if (location.hash || goTo) history.replaceState(null, "", location.pathname + (goTo ? "" : location.search));
 window.scrollTo(0, 0);
-window.addEventListener("load", () => window.scrollTo(0, 0));
+window.addEventListener("load", () => {
+  const target = goTo && document.getElementById(goTo);
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+});
 
 // Portfolio tabs: show the 3 cards for the chosen category
 const viewMore = document.querySelector(".view-more");
@@ -30,16 +35,18 @@ const showCategory = (btn, animate) => {
   // replay the little entrance on the "View more" link too
   if (animate) { viewMore.classList.remove("pop"); void viewMore.offsetWidth; viewMore.classList.add("pop"); }
 };
-document.querySelectorAll(".filter").forEach((btn) => {
-  btn.addEventListener("click", () => showCategory(btn, true));
-});
-showCategory(document.querySelector(".filter.active"), false);
+if (viewMore) { // home page only; the work page has its own tabs (work.js)
+  document.querySelectorAll(".filter").forEach((btn) => {
+    btn.addEventListener("click", () => showCategory(btn, true));
+  });
+  showCategory(document.querySelector(".filter.active"), false);
+}
 
 // Booking form
 const form = document.getElementById("booking");
-const status = form.querySelector(".form-status");
+const status = form?.querySelector(".form-status");
 
-form.addEventListener("submit", async (e) => {
+form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData(form);
 
@@ -442,3 +449,22 @@ if (hint && grid) {
   seen.observe(grid);
   grid.querySelectorAll(".card").forEach((card) => card.addEventListener("pointerenter", hide));
 }
+
+// Page transitions: fade the current page out before opening another one
+// (the fade-in on arrival is in styles.css)
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href]");
+  if (!a || reduceMotion || e.defaultPrevented || e.button !== 0) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank" || a.hasAttribute("download")) return;
+  const url = new URL(a.href, location.href);
+  // only links to a different page of this site
+  if (url.protocol !== location.protocol || url.host !== location.host) return;
+  if (!url.pathname.endsWith(".html") || url.pathname === location.pathname) return;
+  e.preventDefault();
+  document.body.classList.add("page-leaving");
+  setTimeout(() => { location.href = url.href; }, 320);
+});
+// coming back with the browser's Back button: make the page visible again
+window.addEventListener("pageshow", () => {
+  document.body.classList.remove("page-leaving");
+});
