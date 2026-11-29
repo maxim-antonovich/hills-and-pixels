@@ -41,32 +41,16 @@
   --rim-hover: rgb(255 255 255 / .24);
   --spec-base: .04; --spec-gain: .09;
 
-  /* background gradient + shading */
-  --bg-1: #0f0f10; --bg-2: #1c1c1e; --bg-3: #232325;
-  --blob: 255 255 255; --blob-a: .07;
-
   /* film grain strength: on dark pixels / on light pixels */
-  --grain-dark: .14; --grain-light: .07;
-  --shapes-a: .13;
-  /* tiny triangles and squares in the background */
-  --shapes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
-
-  /* faint chromatic aberration fringes around the tiles' edges
-     (the only other colour, and only on hover) */
-  --ca-r: rgb(255 40 80 / .19);
-  --ca-b: rgb(40 190 255 / .19);
-  --ca-r0: rgb(255 40 80 / 0);
-  --ca-b0: rgb(40 190 255 / 0);
+  /* background: gradient, slice edge strength, accent glow */
+  --bg-from: #1b1b1d; --bg-to: #0c0c0d; --slice: rgb(255 255 255 / .045); --glow-a: .08;
+  --grain: url("images/grain-dark.png"); /* ready-made grain texture, one per theme */
+  --edge: rgb(255 255 255 / .2);        /* panel, deck and image borders: lighter on dark */
+  --edge-hover: rgb(255 255 255 / .36);
 
   --ease: cubic-bezier(.22, 1, .36, 1);
   --sans: "Space Grotesk", system-ui, sans-serif;
 
-  /* film grain tile, used by both noise layers */
-  /* film grain tiles: white specks (show on dark) and black specks (show on
-     light). Drawn normally, they look exactly like "screen" and "multiply"
-     blending, without making the browser re-blend the whole screen every frame */
-  --grain-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .33 .33 .33 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.33 -.33 -.33 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* LIGHT THEME (switch in the nav; choice is remembered by script.js) */
@@ -100,24 +84,23 @@
   --rim-hover: #fff;
   --spec-base: .25; --spec-gain: .45;
 
-  --bg-1: #e6e6e9; --bg-2: #f7f7f8; --bg-3: #d6d6da;
-  --blob-a: .55;
-
-  --grain-light: .12;
-  --shapes-a: .16;
-  --shapes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
+  --bg-from: #f6f6f8; --bg-to: #dcdce0; --slice: rgb(0 0 0 / .04); --glow-a: .07;
+  --grain: url("images/grain-light.png");
+  --edge: rgb(0 0 0 / .22);             /* darker on light */
+  --edge-hover: rgb(0 0 0 / .38);
 }
 
-/* PAGE ACCENT COLOURS
-   Give a page its own colour with <html data-accent="green">, "blue" or
-   "yellow". Work page: green. Blue and yellow are for future pages. */
-:root[data-accent="green"]  { --accent: #34d17a; --accent-rgb: 52 209 122; --accent-ink: #07210f; }
-:root[data-accent="blue"]   { --accent: #4c9dff; --accent-rgb: 76 157 255; --accent-ink: #04172e; }
-:root[data-accent="yellow"] { --accent: #ffd23f; --accent-rgb: 255 210 63; --accent-ink: #2a2000; }
+/* ACCENT COLOURS
+   Put data-accent="green", "blue" or "yellow" on the page (<html>) or on any
+   section. Home: red (default). Work: green. About: blue. Services: yellow.
+   On the home page the Work, About and Services sections take their own colour. */
+[data-accent="green"]  { --accent: #34d17a; --accent-rgb: 52 209 122; --accent-ink: #07210f; }
+[data-accent="blue"]   { --accent: #4c9dff; --accent-rgb: 76 157 255; --accent-ink: #04172e; }
+[data-accent="yellow"] { --accent: #ffd23f; --accent-rgb: 255 210 63; --accent-ink: #2a2000; }
 /* deeper shades in light mode, so they stay readable */
-:root[data-theme="light"][data-accent="green"]  { --accent: #0f8a4a; --accent-rgb: 15 138 74;  --accent-ink: #fff; }
-:root[data-theme="light"][data-accent="blue"]   { --accent: #1668d6; --accent-rgb: 22 104 214; --accent-ink: #fff; }
-:root[data-theme="light"][data-accent="yellow"] { --accent: #946b00; --accent-rgb: 148 107 0;  --accent-ink: #fff; }
+:root[data-theme="light"] [data-accent="green"],  :root[data-theme="light"][data-accent="green"]  { --accent: #0f8a4a; --accent-rgb: 15 138 74;  --accent-ink: #fff; }
+:root[data-theme="light"] [data-accent="blue"],   :root[data-theme="light"][data-accent="blue"]   { --accent: #1668d6; --accent-rgb: 22 104 214; --accent-ink: #fff; }
+:root[data-theme="light"] [data-accent="yellow"], :root[data-theme="light"][data-accent="yellow"] { --accent: #946b00; --accent-rgb: 148 107 0;  --accent-ink: #fff; }
 
 /* lets the glass highlight fade in and out smoothly */
 @property --spec { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -142,9 +125,7 @@ img { max-width: 100%; display: block; }
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1rem clamp(1rem, 5vw, 4rem);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
+  background: color-mix(in srgb, var(--bg) 95%, transparent); /* nearly solid: no blur to redo while scrolling */
   border-bottom: 1px solid var(--line);
 }
 .logo { font: 700 1.2rem var(--sans); letter-spacing: -.03em; text-decoration: none; }
@@ -153,8 +134,13 @@ img { max-width: 100%; display: block; }
 .nav nav a { text-decoration: none; font-size: .95rem; color: var(--soft); }
 .nav nav a { transition: color .2s; }
 .nav nav a:hover { color: var(--strong); }
-.nav { transition: padding .4s var(--ease), background .4s; }
-.nav.scrolled { padding-top: .6rem; padding-bottom: .6rem; }
+/* Shrinks a little once you scroll. It slides up and re-centres its contents
+   rather than changing height: changing the height made the browser lay out
+   the whole page again on every frame, which made scrolling stutter */
+.nav { transition: transform .4s var(--ease), background .4s; }
+.nav > .logo, .nav > nav { transition: translate .4s var(--ease); }
+.nav.scrolled { transform: translateY(-12px); }
+.nav.scrolled > .logo, .nav.scrolled > nav { translate: 0 6px; }
 .nav-cta {
   background: var(--ink); color: var(--bg) !important; padding: .45rem 1rem; border-radius: 99px;
   position: relative; overflow: hidden;
@@ -226,13 +212,19 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 /* each line is fixed, so changing the word never re-wraps the headline */
 .hero h1 .line { display: block; white-space: nowrap; }
-.hero h1 em { color: var(--strong); position: relative; white-space: nowrap; }
+/* Space Grotesk has no italic, so the browser slants the letters, which pokes
+   out past the word's box and can get trimmed. The padding makes the box
+   bigger; the matching negative margin keeps everything where it was. */
+.hero h1 em {
+  color: var(--strong); position: relative; white-space: nowrap;
+  padding: 0 .2em; margin: 0 -.2em;
+}
 .hero h1 em::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: .04em; height: .09em;
+  content: ""; position: absolute; left: .2em; right: .2em; bottom: .04em; height: .09em;
   background: linear-gradient(90deg, var(--accent), #ff7a6b, var(--accent), #c81e24);
-  background-size: 300% 100%; border-radius: 99px;
+  border-radius: 99px;
   transform: scaleX(0); transform-origin: left;
-  animation: underline 1s var(--ease) 1s forwards, shift 6s ease-in-out 2s infinite alternate;
+  animation: underline 1s var(--ease) 1s forwards;
 }
 @keyframes underline { to { transform: scaleX(1); } }
 
@@ -269,19 +261,17 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .btn:hover { transform: translateY(-3px); }
 .btn:active { transform: translateY(0) scale(.97); }
 
-/* slowly shifting sheen on the main button */
+/* light sheen on the main button */
 .btn-primary {
   background: linear-gradient(120deg, var(--primary-1), var(--primary-2), var(--primary-1), var(--primary-3));
-  background-size: 300% 100%; border-color: transparent; color: var(--primary-ink);
+  border-color: transparent; color: var(--primary-ink);
   box-shadow: inset 0 1px 1px var(--primary-hi), inset 0 -3px 6px rgb(0 0 0 / .14), 0 6px 20px -10px var(--sh);
-  animation: shift 8s ease-in-out infinite alternate;
 }
 .btn-primary:hover {
   box-shadow: inset 0 1px 1px var(--primary-hi), inset 0 -3px 6px rgb(0 0 0 / .14), 0 16px 32px -12px var(--sh);
 }
 .btn-ghost {
   background: var(--glass-2); color: var(--ink);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: inset 0 1px 0 var(--rim), 0 0 0 0 rgb(0 0 0 / 0);
 }
 .btn-ghost:hover {
@@ -291,7 +281,22 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 
 /* WORK */
 .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; }
-.filters { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+/* two panels: favourites (star) on the left, the categories on the right, with a | between */
+.filters { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.filter-panel {
+  display: inline-flex; align-items: center; gap: .25rem; padding: .25rem;
+  border-radius: 99px; border: 1.5px solid var(--edge); background: var(--glass-2);
+  box-shadow: inset 0 1px 0 var(--rim);
+}
+.filter-panel .filter { border-color: transparent; }
+.filter-panel .filter:hover { border-color: transparent; background: var(--glass-3); }
+.filter-panel .filter.active:hover { background: var(--ink); }
+.filter-sep { color: var(--muted); font-weight: 300; font-size: 1.1rem; line-height: 1; user-select: none; }
+/* favourites: a circle with a hollow star in it */
+.filter.filter-star {
+  display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border-radius: 50%;
+}
+.filter-star svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .filter {
   font: .9rem var(--sans); padding: .4rem 1rem; border-radius: 99px;
   border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); cursor: pointer;
@@ -321,7 +326,6 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   padding: .55rem 1.05rem .55rem .85rem; border-radius: 99px;
   font-size: .85rem; font-weight: 500; color: var(--ink); white-space: nowrap;
   background: var(--panel); border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   box-shadow: inset 0 1px 0 var(--rim), 0 14px 30px -14px var(--sh);
   opacity: 0; translate: -50% 8px; scale: .96; pointer-events: none;
   transition: opacity .5s var(--ease), translate .6s var(--ease), scale .6s var(--ease);
@@ -329,8 +333,8 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .hover-hint.show { opacity: 1; translate: -50% 0; scale: 1; }
 .hint-cursor {
   width: 1rem; height: 1rem; fill: var(--accent); stroke: var(--panel); stroke-width: 1;
-  animation: nudge 1.4s var(--ease) infinite;
 }
+.hover-hint.show .hint-cursor { animation: nudge 1.4s var(--ease) infinite; }
 @keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 3px); } }
 
 /* "View more +" under the cards */
@@ -355,8 +359,8 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .card {
   position: relative;
   border-radius: 14px;
-  /* --tx/--ty/--rx/--ry are eased toward the cursor by script.js */
-  transform: perspective(900px) translate(var(--tx, 0px), var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* the hover tilt is written by script.js only while it's moving, so cards
+     at rest are flat and need no extra graphics layer */
   transform-origin: 50% 0;
   transition: scale .7s var(--ease), filter .5s var(--ease), opacity .5s var(--ease),
               box-shadow .5s var(--ease), border-color .3s, --spec .5s var(--ease);
@@ -379,7 +383,6 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   margin: 0; padding: .75rem .9rem .85rem; font-size: .72rem; line-height: 1.5; color: var(--muted);
   background: linear-gradient(160deg, var(--glass-1), var(--glass-2) 50%), var(--panel);
   border: 1px solid var(--glass-edge); border-radius: 10px;
-  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: inset 0 1px 0 var(--rim), 0 12px 28px -12px var(--sh);
   opacity: 0; translate: 0 -6px; pointer-events: none;
   transition: opacity .35s var(--ease), translate .5s var(--ease);
@@ -439,8 +442,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .step .num {
   font: 700 3rem/1 var(--sans); letter-spacing: -.04em; display: block; margin-bottom: 1rem;
   background: linear-gradient(120deg, var(--ink), var(--gray), var(--soft), var(--ink));
-  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: shift 8s ease-in-out infinite alternate;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .step p { color: var(--muted); margin: 0; }
 
@@ -518,22 +520,17 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 
 /* ---------- LIQUID GLASS TILES ---------- */
 
-/* frosted, see-through tiles with a lit rim and a highlight that follows the
+/* see-through glass tiles with a lit rim and a highlight that follows the
    cursor (--mx/--my are set by script.js) */
 .card, .step, .service {
   --mx: 30%; --my: 0%;
-  --cax: .8px; --cay: 0px;
   background:
     radial-gradient(90% 70% at var(--mx) var(--my),
       rgb(255 255 255 / calc(var(--spec-base) + var(--spec, 0) * var(--spec-gain))), transparent 70%),
     linear-gradient(160deg, var(--glass-1), var(--glass-2) 45%, var(--glass-3));
   border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
   box-shadow:
     inset 0 1px 0 var(--rim),
-    0 0 0 0 var(--ca-r0),
-    0 0 0 0 var(--ca-b0),
     0 18px 36px -24px var(--sh-soft);
 }
 
@@ -545,90 +542,45 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
               rgb(255 255 255 / 0) 55%, rgb(255 255 255 / .2));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-          mask-composite: exclude;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude; /* must come after "mask", which resets it */
   opacity: .5; transition: opacity .4s var(--ease);
 }
 
-/* hover: glass lights up, a faint red/cyan fringe (chromatic aberration)
-   appears just outside the box's edge — never on text or images — and the
-   drop shadow deepens */
+/* hover: glass lights up and the drop shadow deepens */
 .card:hover, .card.active, .step:hover, .service:hover {
   --spec: 1;
   border-color: var(--glass-edge-hover);
   box-shadow:
     inset 0 1px 0 var(--rim-hover),
-    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
-    var(--cax) var(--cay) 0 0 var(--ca-b),
     0 30px 60px -24px var(--sh);
 }
 .card:hover::after, .card.active::after, .step:hover::after, .service:hover::after { opacity: 1; }
 
 /* ---------- TEXTURE ---------- */
 
-/* grey gradient behind everything; script.js drifts and turns it a little as
-   you scroll. It's 1.5× the screen size so its edges never show. */
-.bg-grad {
-  position: fixed; inset: -25%; z-index: -2; pointer-events: none;
+/* background: film grain over a diagonal gradient cut into 10 parallel slices. Each slice
+   starts a touch lighter (darker in light mode) and fades out, so every cut
+   reads as a clean diagonal line. Drawn once and never animated, so it costs
+   nothing while scrolling. */
+.bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict;
   background:
-    radial-gradient(22% 20% at 38% 40%, rgb(var(--blob) / var(--blob-a)), transparent 70%),
-    radial-gradient(20% 24% at 62% 62%, rgb(var(--blob) / calc(var(--blob-a) * .7)), transparent 70%),
-    linear-gradient(135deg, var(--bg-1) 25%, var(--bg-2) 42%, var(--bg-1) 55%, var(--bg-3) 72%, var(--bg-1) 85%);
-  will-change: transform;
-}
-
-/* slow-drifting shading + tiny triangles and squares, fixed behind
-   everything, so the glass has something to blur */
-.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.bg-fx::before {
-  content: ""; position: absolute; inset: -25%;
-  background:
-    radial-gradient(35% 30% at 20% 25%, rgb(var(--blob) / calc(var(--blob-a) * .85)), transparent 70%),
-    radial-gradient(30% 30% at 80% 20%, rgb(var(--blob) / calc(var(--blob-a) * .6)), transparent 70%),
-    radial-gradient(35% 35% at 65% 80%, rgb(var(--blob) / calc(var(--blob-a) * .5)), transparent 70%);
-  animation: drift 13s ease-in-out infinite alternate;
-}
-.bg-shapes {
-  position: absolute; inset: 0; overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
-          mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
-}
-/* one pattern tile bigger than the screen, slid along by exactly one tile
-   per loop, so it moves without the browser repainting it */
-.bg-shapes::before {
-  content: ""; position: absolute; left: -140px; top: -280px; right: 0; bottom: 0;
-  background-image: var(--shapes); opacity: var(--shapes-a);
-  animation: shapes-drift 32s linear infinite;
-}
-@keyframes shapes-drift { to { transform: translate(140px, 280px); } }
-@keyframes drift {
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-  50%  { transform: translate(4%, 3%) rotate(8deg) scale(1.08); }
-  100% { transform: translate(-3%, 5%) rotate(-6deg) scale(1); }
-}
-@keyframes shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-
-/* film-grain noise over the whole page, in two layers:
-   - white specks only show up on dark pixels, so blacks and dark greys get the most grain
-   - black specks add a lighter grain that shows on whites and light greys */
-.noise {
-  position: fixed; inset: 0; z-index: 50; pointer-events: none;
-  background-image: var(--grain-white); opacity: var(--grain-dark);
-}
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 51; pointer-events: none;
-  background-image: var(--grain-black); background-position: 73px 41px;
-  opacity: var(--grain-light);
+    var(--grain) 0 0 / 200px 200px,
+    repeating-linear-gradient(135deg, var(--slice) 0, transparent 10%),
+    radial-gradient(60% 60% at 85% 10%, rgb(var(--accent-rgb) / var(--glow-a)), transparent 70%),
+    linear-gradient(135deg, var(--bg-from), var(--bg-to));
 }
 
 /* ---------- MOTION ---------- */
 
 /* hero entrance */
-.hero-text > * { opacity: 0; transform: translateY(24px); animation: rise .9s var(--ease) forwards; }
+.hero-text > * { animation: rise .9s var(--ease) backwards; }
 .hero-text > :nth-child(1) { animation-delay: .1s; }
 .hero-text > :nth-child(2) { animation-delay: .25s; }
 .hero-text > :nth-child(3) { animation-delay: .45s; }
 .hero-text > :nth-child(4) { animation-delay: .6s; }
-@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
 /* scroll reveal (class added by script.js, so content still shows without JS) */
 .reveal { opacity: 0; translate: 0 32px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: var(--d, 0s); }
@@ -670,10 +622,10 @@ body::after {
 .mosaic[hidden] { display: none; }
 
 .tile {
-  --mx: 30%; --my: 0%; --cax: .8px; --cay: 0px;
+  --mx: 30%; --my: 0%;
   position: relative; overflow: hidden; isolation: isolate; border-radius: 16px;
   border: 1px solid var(--glass-edge); background: var(--card);
-  box-shadow: 0 0 0 0 var(--ca-r0), 0 0 0 0 var(--ca-b0), 0 18px 36px -24px var(--sh-soft);
+  box-shadow: 0 18px 36px -24px var(--sh-soft);
   transition: box-shadow .5s var(--ease), scale .5s var(--ease), border-color .3s;
 }
 .mosaic.placed .tile { position: absolute; }
@@ -684,8 +636,6 @@ body::after {
 .tile:hover, .tile:focus-visible {
   z-index: 2; scale: 1.025; border-color: var(--glass-edge-hover); outline: none;
   box-shadow:
-    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
-    var(--cax) var(--cay) 0 0 var(--ca-b),
     0 30px 60px -24px var(--sh);
 }
 .tile:focus-visible { border-color: var(--accent); }
@@ -694,11 +644,9 @@ body::after {
   object-fit: cover; border-radius: inherit;
 }
 
-/* hover: grow, tilt and pan in 3D (values come from work.js) */
-.mosaic .tile {
-  --pop: 1.08; --tx: 0px; --ty: 0px; --rx: 0deg; --ry: 0deg; --px: 0px; --py: 0px;
-  transform: perspective(800px) translate(var(--tx), var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));
-}
+/* hover: grow, tilt and pan in 3D (the tilt is written by work.js only while
+   it's moving, so tiles at rest are flat) */
+.mosaic .tile { --pop: 1.08; }
 .mosaic.live .tile {
   transition: left 1.1s var(--ease), top 1.1s var(--ease), width 1.1s var(--ease), height 1.1s var(--ease),
               scale .7s var(--ease), filter .5s var(--ease), opacity .5s var(--ease),
@@ -708,12 +656,10 @@ body::after {
 .mosaic .tile.active {
   z-index: 3; scale: var(--pop); border-color: var(--glass-edge-hover);
   box-shadow:
-    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
-    var(--cax) var(--cay) 0 0 var(--ca-b),
     0 40px 70px -22px var(--sh), 0 18px 50px -20px rgb(var(--accent-rgb) / .35);
 }
 /* the image sits slightly larger and slides against the cursor */
-.tile .thumb, .tile img { translate: var(--px, 0px) var(--py, 0px); transition: scale .7s var(--ease); }
+.tile .thumb, .tile img { transition: scale .7s var(--ease); }
 .tile.active .thumb, .tile.active img { scale: 1.16; }
 /* a light sweep that follows the cursor */
 .tile::after {
@@ -736,7 +682,6 @@ body::after {
 .tile-label {
   padding: .6rem .8rem; border-radius: 11px;
   background: var(--panel); border: 1px solid var(--glass-edge);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
 }
 .tile-label h3 { margin: 0; font-size: .95rem; line-height: 1.3; color: var(--strong); }
 .tile-meta { margin: 0; font-size: .72rem; line-height: 1.4; color: var(--muted); }
@@ -749,7 +694,6 @@ body::after {
   margin: 0; padding: .75rem .9rem .85rem; font-size: .72rem; line-height: 1.5; color: var(--muted);
   background: linear-gradient(160deg, var(--glass-1), var(--glass-2) 50%), var(--panel);
   border: 1px solid var(--glass-edge); border-radius: 10px;
-  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: inset 0 1px 0 var(--rim), 0 12px 28px -12px var(--sh);
   opacity: 0; translate: 0 18px; filter: blur(8px); pointer-events: none;
   transition: opacity .3s var(--ease), translate .4s var(--ease), filter .3s var(--ease);
@@ -802,28 +746,23 @@ body::before {
 }
 @keyframes stack-in { to { opacity: 1; translate: 0 0; } }
 
-/* the cards float and turn slowly in 3D; hovering holds them still */
+/* the stack sits at a fixed 3D angle (it no longer floats: a constant
+   animation cost frames while scrolling) */
 .stack-stage { position: relative; z-index: 2; aspect-ratio: 4 / 5; perspective: 1300px; }
 .stack-cards {
   position: absolute; inset: 0; transform-style: preserve-3d;
-  animation: stack-float 9s ease-in-out infinite;
+  transform: rotateX(3deg) rotateY(-9deg);
 }
-@keyframes stack-float {
-  0%, 100% { transform: rotateX(5deg) rotateY(-12deg) translateY(0); }
-  50%      { transform: rotateX(-2deg) rotateY(-5deg) translateY(-12px); }
-}
-.stack-stage:hover .stack-cards, .stack-stage:focus-within .stack-cards,
-.hero-stack.offscreen .stack-cards { animation-play-state: paused; }
 
-/* each card: thin border, dark base; the ones behind sit back, up and to the
+/* each card: thin border (--edge, per theme), dark base; the ones behind sit back, up and to the
    right, a little turned and shaded. The hover tilt is written straight into
    transform by script.js. The cards ignore the mouse: .stack-hit handles it */
 .stack-cards .stack-card {
   --shade: 0;
   position: absolute; inset: 0; overflow: visible; border-radius: 18px; pointer-events: none;
-  background: #0b0b0c; border: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  background: #0b0b0c; border: 1.5px solid var(--edge);
   translate: 0 0 0; rotate: 0deg; scale: 1;
-  box-shadow: 0 0 0 0 var(--ca-r0), 0 0 0 0 var(--ca-b0), 0 30px 60px -28px var(--sh);
+  box-shadow: 0 30px 60px -28px var(--sh);
   transition: translate .8s var(--ease), rotate .8s var(--ease), scale .8s var(--ease),
               opacity .45s var(--ease), box-shadow .5s var(--ease), border-color .3s;
 }
@@ -844,23 +783,20 @@ body::before {
   opacity: 0; transition: opacity .4s var(--ease);
 }
 .stack-card.active .stack-glare { opacity: 1; }
-/* nothing blurs what's behind it inside the moving stack (that's costly to
-   redo every frame); the panels are nearly solid anyway */
-.stack-card .tile-label, .stack-card .tile-more { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .stack-card .tile-media::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: #000; opacity: var(--shade); transition: opacity .5s var(--ease);
 }
-/* hover: same as the Work page — grows a touch, colour fringe on the edge,
+/* hover: same as the Work page — grows a touch,
    label slides away, description rises below */
 .stack-cards .stack-card[data-pos="0"].active {
-  scale: 1.03; border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  scale: 1.03; border-color: var(--edge-hover);
   box-shadow:
-    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
-    var(--cax) var(--cay) 0 0 var(--ca-b),
     0 40px 70px -24px var(--sh);
 }
 .stack-card .tile-label h3 { font-size: 1.05rem; }
+.stack-cards .stack-card .tile-media { border-radius: 16.5px; } /* card radius minus border */
+.stack-cards .stack-card:focus-visible { border-color: var(--accent); }
 
 /* arrows on both sides */
 .stack-arrow {
@@ -900,3 +836,63 @@ body::before {
   .stack-arrow.prev { left: .4rem; }
   .stack-arrow.next { right: .4rem; }
 }
+
+/* every picture on the home and Work pages gets the same thin border as the
+   panels (drawn as an outline inside the picture, so nothing shifts) */
+.thumb, .card img, .tile-media img {
+  outline: 1.5px solid var(--edge); outline-offset: -1.5px;
+}
+
+/* ---------- ABOUT + SERVICES PAGES ---------- */
+.page-head { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 4vw, 3rem); }
+.page-head h1 { font-size: clamp(3rem, 9vw, 6rem); color: var(--strong); margin-bottom: 1.25rem; }
+.page-head h1::after { content: "."; color: var(--accent); }
+.page-block { padding: 0 0 clamp(3rem, 6vw, 5rem); }
+
+/* what to write: every editable spot has a note saying what goes there */
+.guide {
+  display: block; margin: .6rem 0 0; padding: .55rem .75rem;
+  border: 1px dashed var(--edge); border-radius: 10px; background: var(--glass-2);
+  font-size: .8rem; line-height: 1.5; color: var(--muted);
+}
+.guide b { display: block; margin-bottom: .2rem; font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.guide code { font-size: .75rem; color: var(--soft); word-break: break-all; }
+.todo { color: var(--muted); font-style: italic; }
+.todo::before { content: "✎ "; color: var(--accent); font-style: normal; }
+
+/* picture boxes */
+.photo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+.picbox {
+  margin: 0; padding: .6rem; border-radius: 18px;
+  background: var(--glass-2); border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--rim), 0 18px 36px -26px var(--sh-soft);
+  transition: transform .5s var(--ease), border-color .3s;
+}
+.picbox:hover { transform: translateY(-4px); border-color: var(--glass-edge-hover); }
+.picbox .thumb { aspect-ratio: 4 / 3; border-radius: 12px; transition: scale .7s var(--ease); }
+.picbox.tall .thumb { aspect-ratio: 3 / 4; }
+.picbox.wide .thumb { aspect-ratio: 16 / 10; }
+.picbox:hover .thumb { scale: 1.04; }
+.picbox .guide { margin-top: .6rem; }
+
+.facts { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.facts li { padding: .7rem .9rem; border-radius: 12px; border: 1px solid var(--glass-edge); background: var(--glass-2); }
+.services-page .service { --c: var(--accent); }
+.services-page .service .guide { margin-top: .5rem; }
+.services-page .service .chips li { font-style: normal; }
+.price { font: 700 2.2rem/1 var(--sans); letter-spacing: -.03em; color: var(--strong); margin: .3rem 0 .9rem; }
+
+.faq-list { display: grid; gap: .75rem; }
+.faq {
+  padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid var(--glass-edge);
+  background: linear-gradient(160deg, var(--glass-1), var(--glass-2));
+  transition: border-color .3s;
+}
+.faq:hover { border-color: var(--glass-edge-hover); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 600; color: var(--strong); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--accent); transition: transform .4s var(--ease); }
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: .7rem 0 0; color: var(--muted); }
+.faq[open] p { animation: faq-in .45s var(--ease); }
+@keyframes faq-in { from { opacity: 0; translate: 0 -6px; } }

@@ -1,6 +1,3 @@
-// EDIT: your email — used as a fallback if the form service isn't set up yet
-const MY_EMAIL = "maxim.antonovich@icloud.com";
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Always open at the top on load/refresh, even if the URL ends in #work etc.
@@ -48,41 +45,35 @@ const status = form?.querySelector(".form-status");
 
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const data = new FormData(form);
 
-  // Not connected to Formspree yet → open the visitor's email app instead
-  if (form.action.includes("YOUR_FORM_ID")) {
-    const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-    window.location.href =
-      `mailto:${MY_EMAIL}?subject=${encodeURIComponent("Website call request — " + data.get("name"))}` +
-      `&body=${encodeURIComponent(body)}`;
-    return;
-  }
+  // Every field the visitor filled in is sent as-is (name, email, about, service,
+  // budget, availability, links). Add the subject and reply address on top.
+  const data = new FormData(form);
+  data.set("subject", `New consultation request from ${data.get("name")}`);
+  data.set("replyto", data.get("email")); // "Reply" in your inbox goes to the visitor
 
   status.textContent = "Sending…";
   try {
-    const res = await fetch(form.action, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      body: data,
+      body: data, // form data, not JSON: this is the format Web3Forms documents for the spam check
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error();
+    const result = await res.json();
+    if (!res.ok || !result.success) throw new Error(result.message);
     form.reset();
-    status.textContent = "Thanks! I'll email you within 48 hours to book your call.";
+    status.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
   } catch {
-    status.textContent = `Something went wrong — please email me directly at ${MY_EMAIL}.`;
+    status.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
   }
 });
 
 // ---------- MOTION ----------
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Scroll reveal, with a slight stagger inside each group
-const groups = [
-  ".section h2", ".section-head .filters", ".grid .card", ".split > div",
-  ".timeline li", ".steps .step", ".services-intro", ".service", ".services-cta",
-  ".contact-intro > *", ".form > *",
-];
+// Scroll reveal: only the section headings rise in (animating ~30 things while
+// scrolling made it stutter)
+const groups = [".section h2"];
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) {
@@ -97,9 +88,8 @@ const observer = new IntersectionObserver((entries) => {
 
 if (!reduceMotion) {
   groups.forEach((sel) => {
-    document.querySelectorAll(sel).forEach((el, i) => {
+    document.querySelectorAll(sel).forEach((el) => {
       el.classList.add("reveal");
-      el.style.setProperty("--d", `${Math.min(i, 6) * 0.08}s`);
       observer.observe(el);
     });
   });
@@ -137,39 +127,14 @@ document.querySelectorAll(".grid .card").forEach((card) => {
   }
 });
 
-// Background gradient: drifts sideways and turns a little as you scroll
-const bgGrad = document.querySelector(".bg-grad");
-if (bgGrad && !reduceMotion) {
-  let cur = 0, target = 0, gRaf = null;
-  const draw = () => {
-    gRaf = null;
-    cur += (target - cur) * 0.08; // eased, so it lags softly behind the scroll
-    if (Math.abs(target - cur) < 0.0005) cur = target; else gRaf = requestAnimationFrame(draw);
-    const x = Math.sin(cur * Math.PI * 2) * 3; // % side to side, there and back
-    const y = cur * -5;                        // % upward over the whole page
-    const r = cur * 6;                         // degrees of turn
-    bgGrad.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0) rotate(${r.toFixed(2)}deg)`;
-  };
-  const update = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    target = max > 0 ? Math.min(scrollY / max, 1) : 0;
-    if (!gRaf) gRaf = requestAnimationFrame(draw);
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-}
-
 // Tiles (portfolio cards, steps, services): the liquid-glass highlight follows
-// the cursor, and the faint red/cyan fringe around the box's edge (chromatic
-// aberration) leans toward it, a little stronger near the edges
+// the cursor
 const finePointer = matchMedia("(hover: hover)").matches;
-const CA_MIN = 0.6, CA_MAX = 1.4; // px of colour split at the centre / at the edge
 const clampHalf = (v) => Math.max(-0.5, Math.min(0.5, v));
-const aberration = (x, y) => {  // x, y: -0.5 … 0.5 from the tile's centre
-  const d = Math.min(Math.hypot(x, y) * 2, 1);
-  const a = d < 0.04 ? 0 : Math.atan2(y, x);
-  const m = CA_MIN + (CA_MAX - CA_MIN) * d;
-  return [Math.cos(a) * m, Math.sin(a) * m];
+// run a mouse-move handler at most once per drawn frame
+const onFrame = (fn) => {
+  let raf = 0, last = null;
+  return (e) => { last = e; if (!raf) raf = requestAnimationFrame(() => { raf = 0; fn(last); }); };
 };
 const setGlass = (el, x, y) => {
   el.style.setProperty("--mx", `${((clampHalf(x) + 0.5) * 100).toFixed(1)}%`);
@@ -178,15 +143,12 @@ const setGlass = (el, x, y) => {
 
 if (finePointer) {
   document.querySelectorAll(".step, .service").forEach((tile) => {
-    tile.addEventListener("pointermove", (e) => {
+    tile.addEventListener("pointermove", onFrame((e) => {
       const r = tile.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      const [cx, cy] = aberration(clampHalf(x), clampHalf(y));
       setGlass(tile, x, y);
-      tile.style.setProperty("--cax", `${cx.toFixed(2)}px`);
-      tile.style.setProperty("--cay", `${cy.toFixed(2)}px`);
-    });
+    }));
   });
 }
 
@@ -208,19 +170,16 @@ if (grid && !reduceMotion && finePointer) {
         const d = tgt[k] - cur[k];
         if (Math.abs(d) > 0.01) { cur[k] += d * EASE; moving = true; } else cur[k] = tgt[k];
       }
-      card.style.setProperty("--tx", `${cur.tx}px`);
-      card.style.setProperty("--ty", `${cur.ty}px`);
-      card.style.setProperty("--rx", `${cur.rx}deg`);
-      card.style.setProperty("--ry", `${cur.ry}deg`);
-      card.style.setProperty("--cax", `${cur.cx.toFixed(2)}px`);
-      card.style.setProperty("--cay", `${cur.cy.toFixed(2)}px`);
+      card.style.transform = !cur.tx && !cur.ty && !cur.rx && !cur.ry ? "" :
+        `perspective(900px) translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
+        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
     });
     if (moving) raf = requestAnimationFrame(tick);
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
   document.querySelectorAll(".grid .card").forEach((card) => {
-    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, cx: CA_MIN, cy: 0 });
+    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0 });
     const s = { cur: rest(), tgt: rest() };
     state.set(card, s);
 
@@ -229,7 +188,7 @@ if (grid && !reduceMotion && finePointer) {
       card.classList.add("active");
       grid.classList.add("focusing");
     });
-    card.addEventListener("pointermove", (e) => {
+    card.addEventListener("pointermove", onFrame((e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;  // -0.5 … 0.5
       const y = (e.clientY - r.top) / r.height - 0.5;
@@ -237,10 +196,9 @@ if (grid && !reduceMotion && finePointer) {
       s.tgt.ty = y * MOVE * 2;
       s.tgt.rx = -y * TILT * 2;
       s.tgt.ry = x * TILT * 2;
-      [s.tgt.cx, s.tgt.cy] = aberration(clampHalf(x), clampHalf(y));
       setGlass(card, x, y);
       run();
-    });
+    }));
     card.addEventListener("pointerleave", () => {
       card.classList.remove("active");
       Object.assign(s.tgt, rest());
@@ -361,7 +319,7 @@ const heroClock = (() => {
 const flip = document.querySelector(".flip");
 if (flip && !reduceMotion) {
   const word = flip.querySelector(".flip-word");
-  const words = ["Websites", "Artwork", "Videos", "Designs"];
+  const words = ["Websites", "Graphics", "Videos", "Designs"];
   // EDIT: the fonts are loaded in index.html. size scales a font that looks
   // smaller or bigger than the rest, without changing the line height
   const fonts = [
@@ -739,7 +697,6 @@ const buildStack = async () => {
   const hero = document.querySelector(".hero");
   if (hero) {
     new IntersectionObserver(([entry]) => {
-      stackEl?.classList.toggle("offscreen", !entry.isIntersecting);
       if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
     }).observe(hero);
   }

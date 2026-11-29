@@ -11,11 +11,12 @@ Search the files for `EDIT:` — every spot you need to change is marked.
 - About me + experience: write in your own voice
 
 ## 2. Make the booking form send to your inbox (free)
-1. Sign up at https://formspree.io and create a form.
-2. Copy the form ID (looks like `xyzabcd`).
-3. In `index.html`, replace `YOUR_FORM_ID` with it.
+The form uses Web3Forms (https://web3forms.com). It emails every booking to your inbox.
+1. Go to https://web3forms.com and enter maxim.antonovich@icloud.com to get a free access key by email.
+2. Open the email they send you and copy the long access key.
+3. In `index.html`, find `name="access_key"` and replace `YOUR_ACCESS_KEY` with that key.
 
-Until you do this, the form opens the visitor's email app with their answers pre-filled.
+Until you do this, the form shows a message asking visitors to email you directly.
 
 ## 3. Put it online (free)
 - **Netlify:** go to https://app.netlify.com/drop and drag this whole folder in. Done.

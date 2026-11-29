@@ -1,5 +1,5 @@
 // Work page: a mosaic of different-sized tiles, with its own pattern per topic.
-// (reduceMotion, finePointer, aberration and setGlass come from script.js)
+// (reduceMotion, finePointer, clampHalf, onFrame and setGlass come from script.js)
 
 // EDIT: each tile is [left, top, width, height] on a 12-column grid.
 // One row is as tall as one column is wide. One entry per tile.
@@ -89,10 +89,12 @@ show(new URLSearchParams(location.search).get("tab"));
 
 // Every few seconds three tiles trade places, growing or shrinking to fit.
 // Pauses while someone is looking at a tile (mouse over it or focused).
+let wallOnScreen = true;
+new IntersectionObserver(([e]) => { wallOnScreen = e.isIntersecting; }).observe(document.querySelector(".work-page"));
 if (SHIFT_EVERY && !reduceMotion) {
   setInterval(() => {
     const wall = current();
-    if (document.hidden || wall.matches(":hover") || wall.contains(document.activeElement)) return;
+    if (document.hidden || !wallOnScreen || wall.matches(":hover") || wall.contains(document.activeElement)) return;
     const slots = order.get(wall);
     const pick = new Set();
     while (pick.size < Math.min(3, slots.length)) pick.add(Math.floor(Math.random() * slots.length));
@@ -124,8 +126,9 @@ walls.forEach((wall) => {
     head.append(copy(".tile-label h3", "more-title"), copy(".tile-meta", "more-meta"));
     box.prepend(head);
 
-    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, px: 0, py: 0, cx: CA_MIN, cy: 0 });
+    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, px: 0, py: 0 });
     const cur = rest(), tgt = rest();
+    const pic = tile.querySelector(".tile-media").firstElementChild; // the image or placeholder
     let raf = null;
 
     const tick = () => {
@@ -135,11 +138,10 @@ walls.forEach((wall) => {
         const d = tgt[k] - cur[k];
         if (Math.abs(d) > 0.01) { cur[k] += d * EASE; moving = true; } else cur[k] = tgt[k];
       }
-      for (const [k, unit] of [["tx", "px"], ["ty", "px"], ["rx", "deg"], ["ry", "deg"], ["px", "px"], ["py", "px"]]) {
-        tile.style.setProperty(`--${k}`, `${cur[k].toFixed(2)}${unit}`);
-      }
-      tile.style.setProperty("--cax", `${cur.cx.toFixed(2)}px`);
-      tile.style.setProperty("--cay", `${cur.cy.toFixed(2)}px`);
+      tile.style.transform = !cur.tx && !cur.ty && !cur.rx && !cur.ry ? "" :
+        `perspective(800px) translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
+        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
+      pic.style.translate = !cur.px && !cur.py ? "" : `${cur.px.toFixed(2)}px ${cur.py.toFixed(2)}px`;
       if (moving) raf = requestAnimationFrame(tick);
     };
     const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -167,7 +169,7 @@ walls.forEach((wall) => {
     tile.addEventListener("focus", on);
     tile.addEventListener("blur", off);
 
-    tile.addEventListener("pointermove", (e) => {
+    tile.addEventListener("pointermove", onFrame((e) => {
       if (!finePointer || reduceMotion) return;
       const r = tile.getBoundingClientRect();
       const x = clampHalf((e.clientX - r.left) / r.width - 0.5);
@@ -179,9 +181,8 @@ walls.forEach((wall) => {
         rx: -y * TILT * 2 * soften, ry: x * TILT * 2 * soften,
         px: -x * PAN * 2, py: -y * PAN * 2,
       });
-      [tgt.cx, tgt.cy] = aberration(x, y);
       setGlass(tile, x, y);
       run();
-    });
+    }));
   });
 });
