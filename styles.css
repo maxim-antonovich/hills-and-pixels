@@ -47,6 +47,9 @@
 
   /* film grain strength: on dark pixels / on light pixels */
   --grain-dark: .14; --grain-light: .07;
+  --shapes-a: .13;
+  /* tiny triangles and squares in the background */
+  --shapes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
 
   /* faint chromatic aberration fringes around the tiles' edges
      (the only other colour, and only on hover) */
@@ -59,7 +62,11 @@
   --sans: "Space Grotesk", system-ui, sans-serif;
 
   /* film grain tile, used by both noise layers */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* film grain tiles: white specks (show on dark) and black specks (show on
+     light). Drawn normally, they look exactly like "screen" and "multiply"
+     blending, without making the browser re-blend the whole screen every frame */
+  --grain-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .33 .33 .33 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.33 -.33 -.33 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* LIGHT THEME (switch in the nav; choice is remembered by script.js) */
@@ -97,6 +104,8 @@
   --blob-a: .55;
 
   --grain-light: .12;
+  --shapes-a: .16;
+  --shapes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
 }
 
 /* PAGE ACCENT COLOURS
@@ -212,7 +221,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; color: var(--muted); }
 .eyebrow .sym { margin: 0 .35em; letter-spacing: 0; }
 .hero h1 {
-  font: 700 clamp(2.5rem, 9vw, 7rem)/1 var(--sans);
+  font: 700 clamp(2.5rem, min(12.5cqi, 9vw), 7rem)/1 var(--sans); /* cqi: fits its column */
   letter-spacing: -.035em; color: var(--strong);
 }
 /* each line is fixed, so changing the word never re-wraps the headline */
@@ -405,8 +414,6 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .t11 { background: linear-gradient(160deg, #ffd23f, #ff3b3b 55%, #3a1208); }
 .t12 { background: repeating-linear-gradient(90deg, #ff3b3b 0 20%, #ffd23f 20% 40%, #3ddc84 40% 60%, #262628 60% 100%); }
 
-/* placeholder thumbnails slowly drift */
-.thumb { background-size: 200% 200% !important; animation: shift 10s ease-in-out infinite alternate; }
 
 /* ABOUT / EXPERIENCE */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 4rem; }
@@ -559,9 +566,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 /* ---------- TEXTURE ---------- */
 
 /* grey gradient behind everything; script.js drifts and turns it a little as
-   you scroll. It's twice the screen size so its edges never show. */
+   you scroll. It's 1.5× the screen size so its edges never show. */
 .bg-grad {
-  position: fixed; inset: -50%; z-index: -2; pointer-events: none;
+  position: fixed; inset: -25%; z-index: -2; pointer-events: none;
   background:
     radial-gradient(22% 20% at 38% 40%, rgb(var(--blob) / var(--blob-a)), transparent 70%),
     radial-gradient(20% 24% at 62% 62%, rgb(var(--blob) / calc(var(--blob-a) * .7)), transparent 70%),
@@ -578,49 +585,49 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
     radial-gradient(35% 30% at 20% 25%, rgb(var(--blob) / calc(var(--blob-a) * .85)), transparent 70%),
     radial-gradient(30% 30% at 80% 20%, rgb(var(--blob) / calc(var(--blob-a) * .6)), transparent 70%),
     radial-gradient(35% 35% at 65% 80%, rgb(var(--blob) / calc(var(--blob-a) * .5)), transparent 70%);
-  filter: blur(40px);
   animation: drift 13s ease-in-out infinite alternate;
 }
-.bg-fx::after {
-  content: ""; position: absolute; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23fff' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M20 15l5 9h-10z'/%3E%3Crect x='82' y='30' width='6' height='6'/%3E%3Crect x='38' y='102' width='5' height='5' transform='rotate(45 40.5 104.5)'/%3E%3Cpath d='M106 92l8 3-6 6z'/%3E%3Crect x='122' y='12' width='3' height='3' transform='rotate(20 123.5 13.5)'/%3E%3Cpath d='M60 63l3 5h-6z' transform='rotate(180 60 66)'/%3E%3C/svg%3E");
-  opacity: .13;
+.bg-shapes {
+  position: absolute; inset: 0; overflow: hidden;
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
           mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
-  animation: pattern 32s linear infinite;
 }
-/* dark shapes on the light theme */
-:root[data-theme="light"] .bg-fx::after { filter: invert(1); opacity: .16; }
+/* one pattern tile bigger than the screen, slid along by exactly one tile
+   per loop, so it moves without the browser repainting it */
+.bg-shapes::before {
+  content: ""; position: absolute; left: -140px; top: -280px; right: 0; bottom: 0;
+  background-image: var(--shapes); opacity: var(--shapes-a);
+  animation: shapes-drift 32s linear infinite;
+}
+@keyframes shapes-drift { to { transform: translate(140px, 280px); } }
 @keyframes drift {
   0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
   50%  { transform: translate(4%, 3%) rotate(8deg) scale(1.08); }
   100% { transform: translate(-3%, 5%) rotate(-6deg) scale(1); }
 }
-@keyframes pattern { to { background-position: 140px 280px; } }
 @keyframes shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 
 /* film-grain noise over the whole page, in two layers:
-   - "screen" only shows on dark pixels, so blacks and dark greys get the most grain
-   - "multiply" adds a lighter grain that shows on whites and light greys */
+   - white specks only show up on dark pixels, so blacks and dark greys get the most grain
+   - black specks add a lighter grain that shows on whites and light greys */
 .noise {
   position: fixed; inset: 0; z-index: 50; pointer-events: none;
-  background-image: var(--grain);
-  mix-blend-mode: screen; opacity: var(--grain-dark);
+  background-image: var(--grain-white); opacity: var(--grain-dark);
 }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 51; pointer-events: none;
-  background-image: var(--grain); background-position: 73px 41px;
-  mix-blend-mode: multiply; opacity: var(--grain-light);
+  background-image: var(--grain-black); background-position: 73px 41px;
+  opacity: var(--grain-light);
 }
 
 /* ---------- MOTION ---------- */
 
 /* hero entrance */
-.hero > * { opacity: 0; transform: translateY(24px); animation: rise .9s var(--ease) forwards; }
-.hero > :nth-child(1) { animation-delay: .1s; }
-.hero > :nth-child(2) { animation-delay: .25s; }
-.hero > :nth-child(3) { animation-delay: .45s; }
-.hero > :nth-child(4) { animation-delay: .6s; }
+.hero-text > * { opacity: 0; transform: translateY(24px); animation: rise .9s var(--ease) forwards; }
+.hero-text > :nth-child(1) { animation-delay: .1s; }
+.hero-text > :nth-child(2) { animation-delay: .25s; }
+.hero-text > :nth-child(3) { animation-delay: .45s; }
+.hero-text > :nth-child(4) { animation-delay: .6s; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 /* scroll reveal (class added by script.js, so content still shows without JS) */
@@ -781,3 +788,115 @@ body::before {
    contained inside their own area, so nothing can sit over the buttons */
 .work-page .section-head { position: relative; z-index: 5; }
 .mosaic { z-index: 0; isolation: isolate; }
+
+/* ---------- HERO FEATURED-WORK STACK (home page) ---------- */
+/* text on the left, a big stack of cards on the right */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 36%, 460px);
+  align-items: center; gap: clamp(2rem, 5vw, 4.5rem);
+}
+.hero-text { container-type: inline-size; min-width: 0; }
+.hero-stack {
+  position: relative; z-index: 3; width: 100%;
+  opacity: 0; translate: 0 24px; animation: stack-in 1s var(--ease) .5s forwards;
+}
+@keyframes stack-in { to { opacity: 1; translate: 0 0; } }
+
+/* the cards float and turn slowly in 3D; hovering holds them still */
+.stack-stage { position: relative; z-index: 2; aspect-ratio: 4 / 5; perspective: 1300px; }
+.stack-cards {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  animation: stack-float 9s ease-in-out infinite;
+}
+@keyframes stack-float {
+  0%, 100% { transform: rotateX(5deg) rotateY(-12deg) translateY(0); }
+  50%      { transform: rotateX(-2deg) rotateY(-5deg) translateY(-12px); }
+}
+.stack-stage:hover .stack-cards, .stack-stage:focus-within .stack-cards,
+.hero-stack.offscreen .stack-cards { animation-play-state: paused; }
+
+/* each card: thin border, dark base; the ones behind sit back, up and to the
+   right, a little turned and shaded. The hover tilt is written straight into
+   transform by script.js. The cards ignore the mouse: .stack-hit handles it */
+.stack-cards .stack-card {
+  --shade: 0;
+  position: absolute; inset: 0; overflow: visible; border-radius: 18px; pointer-events: none;
+  background: #0b0b0c; border: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  translate: 0 0 0; rotate: 0deg; scale: 1;
+  box-shadow: 0 0 0 0 var(--ca-r0), 0 0 0 0 var(--ca-b0), 0 30px 60px -28px var(--sh);
+  transition: translate .8s var(--ease), rotate .8s var(--ease), scale .8s var(--ease),
+              opacity .45s var(--ease), box-shadow .5s var(--ease), border-color .3s;
+}
+.stack-cards .stack-card[data-pos="1"] { translate: 4% -4.5% -60px; rotate: 3deg; scale: .95; --shade: .32; }
+.stack-cards .stack-card[data-pos="2"] { translate: 8% -9% -120px; rotate: 6deg; scale: .9; --shade: .55; }
+/* the card being shuffled follows its own path (script.js), so its glide is
+   switched off; it darkens once it's behind the others */
+.stack-cards .stack-card.shuffling { transition: box-shadow .5s var(--ease), border-color .3s; }
+.stack-card.shuffling .tile-media::after { transition: opacity .55s var(--ease) .4s; }
+/* a still, invisible layer over the stack picks up the mouse, so the moving,
+   tilting cards can't slip out from under the cursor and flicker */
+.stack-hit { position: absolute; inset: 0; z-index: 4; }
+/* light that follows the cursor (moved by transform, script.js) */
+.stack-card::after { display: none; }
+.stack-glare {
+  position: absolute; left: -20%; top: -20%; width: 140%; height: 140%; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle at center, rgb(255 255 255 / .1), transparent 42%);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.stack-card.active .stack-glare { opacity: 1; }
+/* nothing blurs what's behind it inside the moving stack (that's costly to
+   redo every frame); the panels are nearly solid anyway */
+.stack-card .tile-label, .stack-card .tile-more { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.stack-card .tile-media::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: #000; opacity: var(--shade); transition: opacity .5s var(--ease);
+}
+/* hover: same as the Work page — grows a touch, colour fringe on the edge,
+   label slides away, description rises below */
+.stack-cards .stack-card[data-pos="0"].active {
+  scale: 1.03; border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+  box-shadow:
+    calc(var(--cax) * -1) calc(var(--cay) * -1) 0 0 var(--ca-r),
+    var(--cax) var(--cay) 0 0 var(--ca-b),
+    0 40px 70px -24px var(--sh);
+}
+.stack-card .tile-label h3 { font-size: 1.05rem; }
+
+/* arrows on both sides */
+.stack-arrow {
+  position: absolute; top: 50%; z-index: 5; translate: 0 -50%;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+  border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--rim), 0 10px 24px -12px var(--sh);
+  transition: color .25s, border-color .25s;
+}
+.stack-arrow.prev { left: -1.4rem; }
+.stack-arrow.next { right: -1.4rem; }
+.stack-arrow svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stack-arrow:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--glass-edge)); }
+.stack-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* three dots; the current one stretches into a bar that fills up while
+   its card is showing (same length as the word cycle) */
+.stack-dots { position: relative; z-index: 1; display: flex; justify-content: center; gap: .5rem; margin-top: 1.6rem; }
+.stack-dot {
+  position: relative; width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 25%, transparent); overflow: hidden;
+  transition: width .45s var(--ease), background .3s;
+}
+.stack-dot::before { content: ""; position: absolute; inset: -8px; } /* bigger tap area */
+.stack-dot.active { width: 2.2rem; }
+.stack-dot span { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.stack-dot.run span { animation: dot-fill var(--every, 3000ms) linear forwards; }
+.hero-stack.paused .stack-dot span { animation-play-state: paused; }
+.hero-stack.static .stack-dot.active span { transform: none; } /* reduced motion: no timer */
+@keyframes dot-fill { to { transform: scaleX(1); } }
+
+/* tablets and phones: the stack goes under the text */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-stack { width: min(100%, 380px); justify-self: center; margin-top: 1.5rem; }
+  .stack-arrow.prev { left: .4rem; }
+  .stack-arrow.next { right: .4rem; }
+}

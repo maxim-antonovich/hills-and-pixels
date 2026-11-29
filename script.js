@@ -145,9 +145,9 @@ if (bgGrad && !reduceMotion) {
     gRaf = null;
     cur += (target - cur) * 0.08; // eased, so it lags softly behind the scroll
     if (Math.abs(target - cur) < 0.0005) cur = target; else gRaf = requestAnimationFrame(draw);
-    const x = Math.sin(cur * Math.PI * 2) * 5; // % side to side, there and back
-    const y = cur * -8;                        // % upward over the whole page
-    const r = cur * 12;                        // degrees of turn
+    const x = Math.sin(cur * Math.PI * 2) * 3; // % side to side, there and back
+    const y = cur * -5;                        // % upward over the whole page
+    const r = cur * 6;                         // degrees of turn
     bgGrad.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0) rotate(${r.toFixed(2)}deg)`;
   };
   const update = () => {
@@ -261,7 +261,7 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const REACH_Y = 3;   // px it stretches toward the cursor, up or down
   const SPRING = 0.18, DAMP = 0.7; // lower damping = more wobble
 
-  const magnets = [...document.querySelectorAll(".btn, .nav-cta, .filter, .view-more, .theme-toggle")].map((el) => {
+  const magnets = [...document.querySelectorAll(".btn, .nav-cta, .filter, .view-more, .theme-toggle, .stack-arrow")].map((el) => {
     el.classList.add("magnetic");
     // sx/sy: current scale, vx/vy: its speed, ox/oy: the side it stretches from (%)
     const m = { el, sx: 1, sy: 1, vx: 0, vy: 0, ox: 50, oy: 50, down: false };
@@ -274,9 +274,15 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const frame = () => {
     raf = null;
     let busy = false;
-    for (const m of magnets) {
-      const r = m.el.getBoundingClientRect();
-      if (!r.width) continue; // hidden
+    // read every button's position first, then move them, so the browser
+    // doesn't have to redo the layout between each one
+    const rects = magnets.map((m) => m.el.getBoundingClientRect());
+    magnets.forEach((m, i) => {
+      const r = rects[i];
+      if (!r.width) return; // hidden
+      // far away and already at rest: nothing to do
+      if (m.sx === 1 && m.sy === 1 && !m.vx && !m.vy && !m.down &&
+          (px < r.left - RANGE || px > r.right + RANGE || py < r.top - RANGE || py > r.bottom + RANGE)) return;
       const w = m.el.offsetWidth, h = m.el.offsetHeight;
       // undo our own scaling to find where the button really sits
       const left = r.left - (m.ox / 100) * w * (1 - m.sx);
@@ -302,10 +308,11 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
                     Math.abs(tox - m.ox) < 0.1 && Math.abs(toy - m.oy) < 0.1;
       if (still) { m.sx = tsx; m.sy = tsy; m.ox = tox; m.oy = toy; m.vx = m.vy = 0; } else busy = true;
 
-      if (m.sx === 1 && m.sy === 1) { m.el.style.transform = "none"; continue; }
-      m.el.style.transformOrigin = `${m.ox.toFixed(1)}% ${m.oy.toFixed(1)}%`;
-      m.el.style.transform = `scale(${m.sx.toFixed(4)}, ${m.sy.toFixed(4)})`;
-    }
+      const t = m.sx === 1 && m.sy === 1 ? "none" : `scale(${m.sx.toFixed(4)}, ${m.sy.toFixed(4)})`;
+      const o = `${m.ox.toFixed(1)}% ${m.oy.toFixed(1)}%`;
+      if (t !== m.t) { m.el.style.transform = t; m.t = t; }
+      if (t !== "none" && o !== m.o) { m.el.style.transformOrigin = o; m.o = o; }
+    });
     if (busy) raf = requestAnimationFrame(frame);
   };
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -316,6 +323,38 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   window.addEventListener("pointercancel", () => { magnets.forEach((m) => (m.down = false)); kick(); });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e5; kick(); });
 }
+
+// Hero clock: every 3s the rotating word and the featured-work stack move on
+// together. Hovering the stack holds both, so they always stay in step.
+const HERO_EVERY = 3000; // ms
+const heroClock = (() => {
+  const subs = [];
+  const holds = new Set();
+  let timer = null, due = 0, left = HERO_EVERY, running = false;
+  const emit = (e) => subs.forEach((f) => f(e));
+  const arm = (ms) => {
+    clearTimeout(timer);
+    left = ms;
+    due = performance.now() + ms;
+    if (!holds.size) timer = setTimeout(() => { emit("tick"); arm(HERO_EVERY); }, ms);
+  };
+  return {
+    on: (f) => subs.push(f),
+    start() { running = true; arm(HERO_EVERY); emit("restart"); },
+    // start a fresh 3s (after someone clicks an arrow or a dot)
+    restart() { if (running) { arm(HERO_EVERY); emit("restart"); } },
+    hold(why) {
+      if (!running || holds.has(why)) return;
+      if (!holds.size) { clearTimeout(timer); left = Math.max(0, due - performance.now()); emit("pause"); }
+      holds.add(why);
+    },
+    release(why) {
+      if (!holds.delete(why) || holds.size) return;
+      arm(left);
+      emit("resume");
+    },
+  };
+})();
 
 // Hero: every 3s flip the first word to the next discipline, in the next of
 // 5 related fonts. 4 words and 5 fonts, so the pairings keep changing.
@@ -367,32 +406,344 @@ if (flip && !reduceMotion) {
   // vertical stretch reads as motion blur. Meanwhile the width eases (CSS) so
   // "that" glides to fit, and the line below never moves.
   const BLUR = "10px";
-  setInterval(() => {
-    const leaving = word.cloneNode(true);
-    leaving.classList.add("leaving");
-    flip.appendChild(leaving);
-    leaving.animate(
-      [
-        { transform: "none", opacity: 1, filter: "blur(0px)" },
-        { transform: "translateY(-45%) rotateX(75deg) scaleY(1.2)", opacity: 0, filter: `blur(${BLUR})` },
-      ],
-      { duration: 550, easing: "cubic-bezier(.55, 0, .8, .4)", fill: "forwards" }
-    ).finished.then(() => leaving.remove());
+  const OUT_MS = 550;
+  // Browsers pause animations in background tabs, so never wait on them:
+  // clear any leftovers before each change, and remove the old word on a timer
+  const tidy = () => {
+    flip.querySelectorAll(".flip-word.leaving").forEach((el) => el.remove());
+    word.getAnimations().forEach((a) => a.cancel());
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { tidy(); fit(); } });
+
+  heroClock.on((e) => {
+    if (e !== "tick") return;
+    tidy();
+    const show = !document.hidden; // no animation if nobody can see it
+    if (show) {
+      const leaving = word.cloneNode(true);
+      leaving.classList.add("leaving");
+      flip.appendChild(leaving);
+      leaving.animate(
+        [
+          { transform: "none", opacity: 1, filter: "blur(0px)" },
+          { transform: "translateY(-45%) rotateX(75deg) scaleY(1.2)", opacity: 0, filter: `blur(${BLUR})` },
+        ],
+        { duration: OUT_MS, easing: "cubic-bezier(.55, 0, .8, .4)", fill: "forwards" }
+      );
+      setTimeout(() => leaving.remove(), OUT_MS + 50);
+    }
 
     w = (w + 1) % words.length;
     fi = (fi + 1) % fonts.length;
     word.textContent = words[w];
     setFont(fonts[fi]);
     fit();
-    word.animate(
+    if (show) word.animate(
       [
         { transform: "translateY(45%) rotateX(-75deg) scaleY(1.2)", opacity: 0, filter: `blur(${BLUR})` },
         { transform: "none", opacity: 1, filter: "blur(0px)" },
       ],
       { duration: 750, delay: 120, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }
     );
-  }, 3000);
+  });
 }
+
+// Featured work stack (home page hero): three random projects from the Work
+// page, shown as a stack of cards. Moves on with the rotating word, has arrows
+// and progress dots, and hovering the front card works like the Work page.
+const stackEl = document.querySelector(".hero-stack");
+const buildStack = async () => {
+  const text = (e) => e?.textContent.trim() || "";
+  const linkOf = (a) => a && { href: a.getAttribute("href"), text: text(a), external: a.target === "_blank" };
+  const thumbOf = (e) => [...(e?.classList || [])].find((c) => /^t\d+$/.test(c));
+  // a tile on the Work page
+  const fromTile = (t) => ({
+    thumb: thumbOf(t.querySelector(".thumb")),
+    img: t.querySelector(".tile-media img")?.getAttribute("src"),
+    alt: t.querySelector(".tile-media img")?.getAttribute("alt"),
+    title: text(t.querySelector(".tile-label h3")),
+    meta: text(t.querySelector(".tile-meta")),
+    desc: text(t.querySelector(".tile-more p")),
+    link: linkOf(t.querySelector(".tile-more .desc-link")),
+  });
+  // a card in "Selected work" on this page (used if the Work page can't be read)
+  const fromCard = (c) => ({
+    thumb: thumbOf(c.querySelector(".thumb")),
+    img: c.querySelector(":scope > img")?.getAttribute("src"),
+    alt: c.querySelector(":scope > img")?.getAttribute("alt"),
+    title: text(c.querySelector(".card-body h3")),
+    meta: text(c.querySelector(".card-body p")),
+    desc: [...(c.querySelector(".card-desc")?.childNodes || [])]
+      .filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(" ").trim(),
+    link: linkOf(c.querySelector(".card-body .card-link")),
+  });
+
+  let pool = [];
+  // Browsers won't let a page read other files when it's opened straight from
+  // your computer, so this only works once the site is online
+  if (location.protocol !== "file:") {
+    try {
+      const res = await fetch("work.html");
+      if (res.ok) {
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        pool = [...doc.querySelectorAll(".mosaic .tile")].map(fromTile);
+      }
+    } catch {}
+  }
+  if (pool.length < 3) pool = [...document.querySelectorAll(".grid .card")].map(fromCard);
+  if (pool.length < 3) return false;
+
+  // pick 3 at random, with different pictures where possible
+  for (let i = pool.length - 1; i > 0; i--) {
+    const k = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[k]] = [pool[k], pool[i]];
+  }
+  const picks = [], seen = new Set();
+  for (const p of pool) {
+    const key = p.img || p.thumb;
+    if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
+  }
+  for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
+
+  const el = (tag, cls, txt) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  };
+  const makeCard = (p) => {
+    const card = el("article", "tile stack-card");
+    const media = el("div", "tile-media");
+    if (p.img) { const img = el("img"); img.src = p.img; img.alt = p.alt || ""; media.append(img); }
+    else media.append(el("div", `thumb ${p.thumb || "t10"}`));
+    const info = el("div", "tile-info"), label = el("div", "tile-label");
+    label.append(el("h3", null, p.title), el("p", "tile-meta", p.meta));
+    info.append(label);
+    media.append(info);
+    const more = el("div", "tile-more"), head = el("span", "more-head");
+    head.setAttribute("aria-hidden", "true"); // already read out from the label
+    head.append(el("span", "more-title", p.title), el("span", "more-meta", p.meta));
+    more.append(head, el("p", null, p.desc));
+    if (p.link) {
+      const a = el("a", "desc-link", p.link.text);
+      a.href = p.link.href;
+      if (p.link.external) { a.target = "_blank"; a.rel = "noopener"; }
+      more.append(a);
+    }
+    card.append(media, more);
+    return card;
+  };
+
+  const cards = picks.map(makeCard);
+  stackEl.querySelector(".stack-cards").replaceChildren(...cards);
+  stackEl.style.setProperty("--every", `${HERO_EVERY}ms`);
+  const n = cards.length;
+  let front = 0, busy = false;
+  const posOf = (i) => (i - front + n) % n;
+  const offs = new Map(); // each card's "stop hovering" function
+
+  // dots, with a progress bar in the current one
+  const dots = picks.map((p, i) => {
+    const b = el("button", "stack-dot");
+    b.type = "button";
+    b.setAttribute("aria-label", `Project ${i + 1}: ${p.title}`);
+    b.append(el("span"));
+    b.addEventListener("click", () => {
+      const pos = posOf(i);
+      if (pos === 0) return;
+      go(pos === 1 ? 1 : -1);
+      heroClock.restart();
+    });
+    return b;
+  });
+  stackEl.querySelector(".stack-dots").replaceChildren(...dots);
+  const restartFill = () => dots.forEach((d, i) => {
+    d.classList.remove("run");
+    if (i === front) { void d.offsetWidth; d.classList.add("run"); }
+  });
+
+  const settle = () => {
+    cards.forEach((card, i) => {
+      const isFront = posOf(i) === 0;
+      card.inert = !isFront; // only the front card can be hovered, tabbed to or read out
+      card.tabIndex = isFront ? 0 : -1;
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle("active", i === front);
+      d.setAttribute("aria-current", String(i === front));
+      if (i !== front) d.classList.remove("run");
+    });
+  };
+
+  // Shuffling: the moving card follows a path out to the left, lifts a
+  // little, then once it's clear of the deck drops back and swings in behind
+  // the others (next), or the reverse (previous). The path is sampled into
+  // small steps with a sine ease in and out, so it stays smooth throughout.
+  const SHUFFLE_MS = 1000;
+  // front and back slots: keep in step with data-pos="0" / "2" in styles.css
+  const FRONT = { x: 0, y: 0, z: 0, r: 0, s: 1 };
+  const BACK = { x: 8, y: -9, z: -120, r: 6, s: 0.9 };
+  const OUT_X = 88, DIP_Y = 5, LIFT_Z = 30, TURN = 9, SHRINK = 0.08; // how far it swings out
+  const lerp = (p, q, t) => p + (q - p) * t;
+  const smooth = (v) => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  const toBack = [];
+  for (let i = 0, STEPS = 32; i <= STEPS; i++) {
+    const offset = i / STEPS;
+    const t = 0.5 - 0.5 * Math.cos(Math.PI * offset); // sine ease in/out
+    const out = Math.sin(Math.PI * t);               // 0 → 1 → 0: how far off to the side
+    const k = smooth(t);
+    const drop = smooth((t - 0.3) / 0.7);            // only goes behind once it's out
+    toBack.push({
+      offset,
+      translate: `${(lerp(FRONT.x, BACK.x, k) - OUT_X * out).toFixed(2)}% ` +
+                 `${(lerp(FRONT.y, BACK.y, k) + DIP_Y * out).toFixed(2)}% ` +
+                 `${(lerp(FRONT.z, BACK.z, drop) + LIFT_Z * out).toFixed(1)}px`,
+      rotate: `${(lerp(FRONT.r, BACK.r, k) - TURN * out).toFixed(2)}deg`,
+      scale: (lerp(FRONT.s, BACK.s, k) - SHRINK * out).toFixed(3),
+    });
+  }
+  const toFront = toBack.map((f, i, all) => ({ ...all[all.length - 1 - i], offset: f.offset }));
+
+  const go = (dir) => {
+    if (busy) return;
+    busy = true;
+    offs.forEach((off) => off());
+    const mover = dir > 0 ? cards[front] : cards[(front - 1 + n) % n];
+    front = (front + dir + n) % n;
+    if (!reduceMotion) mover.classList.add("shuffling"); // its path below replaces its CSS glide
+    cards.forEach((c, i) => { c.dataset.pos = String(posOf(i)); }); // the others glide (CSS)
+    settle();
+    if (!reduceMotion) mover.animate(dir > 0 ? toBack : toFront, { duration: SHUFFLE_MS, easing: "linear" });
+    // timers rather than the animation's own "finished", so a background tab
+    // can never leave the stack stuck
+    setTimeout(() => { mover.classList.remove("shuffling"); busy = false; }, reduceMotion ? 50 : SHUFFLE_MS + 20);
+  };
+  cards.forEach((c, i) => { c.dataset.pos = String(posOf(i)); });
+  settle();
+
+  // Hovering. The cards move and tilt, so hovering them directly made the
+  // edge slip out from under the cursor and flicker on and off. Instead, a
+  // still, invisible layer over the stack (.stack-hit) picks up the mouse and
+  // tells the front card what to do. Each frame only changes transforms, which
+  // the browser can do without repainting anything.
+  const stage = stackEl.querySelector(".stack-stage");
+  const hit = el("div", "stack-hit");
+  hit.setAttribute("aria-hidden", "true");
+  stage.querySelector(".stack-cards").after(hit);
+  const TILT = 7, MOVE = 6, PAN = 14, GLARE = 60, EASE = 0.12;
+  const aims = new Map(); // each card's "lean toward x, y" function
+  cards.forEach((card) => {
+    const media = card.querySelector(".tile-media");
+    const pic = media.firstElementChild;          // the image or placeholder
+    const glare = el("div", "stack-glare");
+    media.append(glare);
+    const zero = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, px: 0, py: 0, gx: 0, gy: 0 });
+    const cur = zero(), tgt = zero();
+    let raf = null;
+    const tick = () => {
+      raf = null;
+      let moving = false;
+      for (const k in cur) {
+        const d = tgt[k] - cur[k];
+        if (Math.abs(d) > 0.02) { cur[k] += d * EASE; moving = true; } else cur[k] = tgt[k];
+      }
+      card.style.transform = `translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
+        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
+      pic.style.translate = `${cur.px.toFixed(2)}px ${cur.py.toFixed(2)}px`;
+      glare.style.translate = `${cur.gx.toFixed(1)}% ${cur.gy.toFixed(1)}%`;
+      if (moving) raf = requestAnimationFrame(tick);
+    };
+    const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    aims.set(card, (x, y) => {
+      Object.assign(tgt, { tx: x * MOVE * 2, ty: y * MOVE * 2, rx: -y * TILT * 2, ry: x * TILT * 2,
+                           px: -x * PAN * 2, py: -y * PAN * 2, gx: x * GLARE, gy: y * GLARE });
+      run();
+    });
+    offs.set(card, () => {
+      card.classList.remove("active");
+      Object.assign(tgt, zero());
+      run();
+    });
+    // keyboard: the front card can be tabbed to
+    card.addEventListener("focus", () => card.classList.add("active"));
+    card.addEventListener("blur", () => offs.get(card)());
+  });
+
+  const frontCard = () => cards[front];
+  let hitRect = null, mx = 0, my = 0, aimRaf = null;
+  const activate = () => {
+    hitRect = hit.getBoundingClientRect(); // measured once, not on every move
+    frontCard().classList.add("active");
+  };
+  hit.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") activate(); });
+  hit.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    // after a shuffle, the new front card takes over under the cursor
+    if (!frontCard().classList.contains("active")) activate();
+    mx = e.clientX; my = e.clientY;
+    if (!finePointer || reduceMotion || aimRaf) return;
+    aimRaf = requestAnimationFrame(() => {
+      aimRaf = null;
+      aims.get(frontCard())(
+        clampHalf((mx - hitRect.left) / hitRect.width - 0.5),
+        clampHalf((my - hitRect.top) / hitRect.height - 0.5));
+    });
+  });
+  // moving between the card and its description panel keeps it open
+  const leave = (e) => {
+    const to = e.relatedTarget, panel = frontCard().querySelector(".tile-more");
+    if (to && (to === hit || panel.contains(to))) return;
+    offs.get(frontCard())();
+  };
+  hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); });
+  cards.forEach((c) => c.querySelector(".tile-more").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); }));
+  // touch: tap the stack to open or close the front card's description
+  hit.addEventListener("pointerup", (e) => {
+    if (e.pointerType === "mouse") return;
+    if (frontCard().classList.contains("active")) offs.get(frontCard())(); else activate();
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" && !stage.contains(e.target)) offs.get(frontCard())();
+  });
+
+  // arrows, keyboard arrows, and holding the clock while someone's looking
+  stage.querySelector(".stack-arrow.prev").addEventListener("click", () => { go(-1); heroClock.restart(); });
+  stage.querySelector(".stack-arrow.next").addEventListener("click", () => { go(1); heroClock.restart(); });
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); heroClock.restart(); }
+  });
+  stage.addEventListener("pointerenter", () => heroClock.hold("hover"));
+  stage.addEventListener("pointerleave", () => heroClock.release("hover"));
+  stackEl.addEventListener("focusin", () => heroClock.hold("focus"));
+  stackEl.addEventListener("focusout", (e) => { if (!stackEl.contains(e.relatedTarget)) heroClock.release("focus"); });
+
+  heroClock.on((e) => {
+    if (e === "tick") { go(1); restartFill(); }
+    else if (e === "restart") restartFill();
+    else stackEl.classList.toggle("paused", e === "pause");
+  });
+  if (reduceMotion) stackEl.classList.add("static");
+  return true;
+};
+
+// start the hero clock once the stack is ready (so the first card and the
+// first word get their full 3 seconds together)
+(async () => {
+  if (stackEl) await buildStack();
+  if (!reduceMotion && (flip || stackEl)) heroClock.start();
+  // pause while the tab is in the background, so word and cards stay in step
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) heroClock.hold("hidden"); else heroClock.release("hidden");
+  });
+  // ...and while the top of the page is scrolled out of view
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      stackEl?.classList.toggle("offscreen", !entry.isIntersecting);
+      if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
+    }).observe(hero);
+  }
+})();
 
 // Ripple on button click
 document.querySelectorAll(".btn, .nav-cta").forEach((btn) => {
