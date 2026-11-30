@@ -82,6 +82,24 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
     btn.addEventListener("click", () => showCategory(btn, true));
   });
   showCategory(document.querySelector(".filter.active"), false);
+
+  // Clicking a card's picture opens the matching page: websites go to Examples,
+  // videos, artwork and design open that tab of the Portfolio. It uses the same
+  // address as each tab's "View more" link (data-more on the tab buttons)
+  const moreFor = {};
+  document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
+  const names = { video: "videos", art: "artwork", design: "design work" };
+  document.querySelectorAll(".grid .card").forEach((card) => {
+    const type = card.dataset.type.split(" ").find((t) => t !== "fav");
+    const media = card.querySelector(":scope > .thumb, :scope > img");
+    if (!moreFor[type] || !media) return;
+    const link = document.createElement("a");
+    link.className = "card-media";
+    link.href = moreFor[type];
+    link.setAttribute("aria-label", type === "web" ? "See all website examples" : `See more ${names[type] || "work"} in my portfolio`);
+    media.replaceWith(link);
+    link.append(media);
+  });
 }
 
 // Booking form
@@ -428,8 +446,8 @@ const buildStack = async () => {
   const fromCard = (c) => ({
     thumb: thumbOf(c.querySelector(".thumb")),
     poster: c.querySelector(".ex-preview")?.outerHTML,
-    img: c.querySelector(":scope > img")?.getAttribute("src"),
-    alt: c.querySelector(":scope > img")?.getAttribute("alt"),
+    img: c.querySelector(".card-media > img, :scope > img")?.getAttribute("src"),
+    alt: c.querySelector(".card-media > img, :scope > img")?.getAttribute("alt"),
     title: text(c.querySelector(".card-body h3")),
     meta: text(c.querySelector(".card-body p")),
     desc: [...(c.querySelector(".card-desc")?.childNodes || [])]
