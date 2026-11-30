@@ -1,0 +1,51 @@
+/* "Back to examples" button, shared by every example so it always looks and
+   behaves the same. Matches the main site: white bubble pill, Space Grotesk,
+   swells toward the cursor and wobbles back (back-button.js), ripple on click.
+   An example can move it with --mx-back-left / --mx-back-bottom. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
+
+.mx-back {
+  position: fixed; z-index: 9999;
+  left: var(--mx-back-left, 1rem); bottom: var(--mx-back-bottom, 1rem);
+  display: inline-flex; align-items: center; gap: .65rem;
+  padding: .4rem 1.15rem .4rem .4rem; border-radius: 99px; overflow: hidden;
+  font: 500 15px/1.15 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em;
+  text-transform: none; text-decoration: none; text-align: left; color: #111;
+  background: linear-gradient(120deg, #ffffff, #c7c7cc, #ffffff, #e4e4e7);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / .14),
+    inset 0 1px 1px #fff, inset 0 -3px 6px rgb(0 0 0 / .14),
+    0 10px 26px -10px rgb(0 0 0 / .65);
+  transition: box-shadow .35s cubic-bezier(.22, 1, .36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.mx-back:hover {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / .16),
+    inset 0 1px 1px #fff, inset 0 -3px 6px rgb(0 0 0 / .14),
+    0 18px 34px -12px rgb(0 0 0 / .7);
+}
+.mx-back:focus-visible { outline: 2px solid #ff3b3b; outline-offset: 3px; }
+.mx-back-arrow {
+  display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  font: 700 1.05rem/1 "Space Grotesk", system-ui, sans-serif; color: #fff; background: #111;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25);
+  transition: background .3s, translate .35s cubic-bezier(.22, 1, .36, 1);
+}
+.mx-back:hover .mx-back-arrow { background: #ff3b3b; translate: -2px 0; }
+.mx-back-text { display: grid; gap: .05rem; }
+.mx-back-text b { font-weight: 700; font-size: 1em; color: #111; }
+.mx-back-text small { font-size: .72em; font-weight: 500; color: #55555a; letter-spacing: 0; }
+.mx-back .mx-ripple {
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgb(128 128 128 / .3); pointer-events: none; transform: scale(0);
+  animation: mx-ripple .6s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes mx-ripple { to { transform: scale(40); opacity: 0; } }
+
+@media (max-width: 560px) {
+  .mx-back { left: var(--mx-back-left-phone, .75rem); bottom: .75rem; padding-right: .95rem; font-size: 14px; }
+  .mx-back-text small { display: none; }
+  .mx-back-arrow { width: 1.9rem; height: 1.9rem; }
+}
+@media print { .mx-back { display: none; } }

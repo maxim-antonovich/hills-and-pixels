@@ -9,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back-button.css">
 </head>
 <body>
   <!--
     PHOTOS: each placeholder names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
   -->
-  <a class="credit" href="../../examples.html"><span>DWG 00</span>← Back to examples · Concept by Maxim Antonovich</a>
+  <a class="mx-back" href="../../examples.html">
+    <span class="mx-back-arrow" aria-hidden="true">←</span>
+    <span class="mx-back-text"><b>Back to examples</b><small>Concept by Maxim Antonovich</small></span>
+  </a>
 
   <header class="hdr">
     <a class="logo" href="#top" aria-label="Ironline Renovations, home">
@@ -270,5 +274,6 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="../back-button.js"></script>
 </body>
 </html>

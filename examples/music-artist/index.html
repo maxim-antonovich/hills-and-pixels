@@ -9,16 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back-button.css">
 </head>
 <body>
   <!--
     PHOTOS: each box names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
   -->
+  <a class="mx-back" href="../../examples.html">
+    <span class="mx-back-arrow" aria-hidden="true">←</span>
+    <span class="mx-back-text"><b>Back to examples</b><small>Concept by Maxim Antonovich</small></span>
+  </a>
+
   <div class="grid-lines" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"></div>
-
-  <a class="credit" href="../../examples.html">← back to examples · concept by maxim antonovich</a>
 
   <nav class="corner" aria-label="Main">
     <a href="#music" data-scramble>[music]</a>
@@ -144,5 +148,6 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="../back-button.js"></script>
 </body>
 </html>

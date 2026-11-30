@@ -201,11 +201,12 @@ input[type="date"] { color-scheme: light; }
   position: absolute; right: 1.6rem; top: 4.2rem; padding: .35rem .9rem; rotate: 9deg;
   border: 2px solid var(--tomato); color: var(--tomato); border-radius: 4px;
   font: 600 .8rem var(--sans); letter-spacing: .3em; text-transform: uppercase;
-  opacity: 0; scale: 1.8;
+  display: none; /* only appears (stamped down) once the card is sent */
 }
 .sent .line, .sent .pair, .sent button { display: none; }
 .sent .done { margin-top: 1rem; animation: fade-up 1s var(--ease) both; }
-.sent .stamp { opacity: .9; scale: 1; transition: opacity .3s .5s, scale .5s .5s cubic-bezier(.3, 1.6, .5, 1); }
+.sent .stamp { display: block; opacity: .9; animation: stamp-down .5s .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes stamp-down { from { opacity: 0; scale: 1.8; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
 
 /* ---------- BACK PAGE ---------- */

@@ -9,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back-button.css">
 </head>
 <body>
   <!--
     PHOTOS: every placeholder box shows a file name (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
   -->
-  <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+  <a class="mx-back" href="../../examples.html">
+    <span class="mx-back-arrow" aria-hidden="true">←</span>
+    <span class="mx-back-text"><b>Back to examples</b><small>Concept by Maxim Antonovich</small></span>
+  </a>
 
   <header class="pill-nav">
     <a class="logo" href="#top" aria-label="GLOSSBOSS home"><span class="logo-orb">GB</span><span class="logo-word">GLOSSBOSS</span></a>
@@ -267,5 +271,6 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="../back-button.js"></script>
 </body>
 </html>

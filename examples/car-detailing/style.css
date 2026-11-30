@@ -89,7 +89,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 3.2rem); text-transform: uppercase; }
 
 /* ---------- FLOATING GLASS NAV ---------- */
 .pill-nav {
-  position: fixed; top: 2.2rem; left: 50%; translate: -50% 0; z-index: 50;
+  position: fixed; top: 1rem; left: 50%; translate: -50% 0; z-index: 50;
   display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 2.2rem);
   padding: .45rem .5rem .45rem .55rem; border-radius: 99px; width: max-content; max-width: calc(100% - 1.5rem);
   background: rgb(20 18 30 / .55); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
@@ -109,7 +109,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 3.2rem); text-transform: uppercase; }
 .pill-links a:hover { color: #fff; text-shadow: 0 0 12px var(--cyan); }
 
 /* ---------- HERO ---------- */
-.hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 8rem var(--pad) 4rem; }
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 7rem var(--pad) 4rem; }
 .hero-ph { position: absolute; inset: 0; border-radius: 0; }
 .hero-ph::before { /* tint so the text always reads */
   content: ""; position: absolute; inset: 0; z-index: 1;

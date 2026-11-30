@@ -10,6 +10,7 @@
   --head: "Inter Tight", system-ui, sans-serif;
   --body: "Instrument Sans", system-ui, sans-serif;
   --side: 300px;
+  --mx-back-left: calc(var(--side) + 1rem); /* keep the back button clear of the sidebar */
   --gutter: clamp(1.25rem, 4vw, 4rem);
 }
 
@@ -205,6 +206,7 @@ p { margin: 0; }
 
 /* ---------- RESPONSIVE: sidebar becomes a top bar ---------- */
 @media (max-width: 1000px) {
+  :root { --mx-back-left: 1rem; }
   .side { position: sticky; top: 0; inset: auto; width: auto; height: auto; padding: .8rem var(--gutter); border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
   .side-top { display: flex; justify-content: space-between; align-items: center; }
   .logo { font-size: 1.1rem; align-items: center; }

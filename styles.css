@@ -988,9 +988,9 @@ body::before {
 .ex-smile .b3 { width: 14%; aspect-ratio: 1; right: 18%; top: 10%; background: #b8f2e6; }
 
 .ex-law { background: #faf7f0; color: #0d0d0d; align-content: center; gap: .7rem; }
-.ex-law .ex-mark { font: 500 min(7.5cqw, 12cqh) "Bodoni Moda", serif; font-variant: small-caps; letter-spacing: .12em; }
+.ex-law .ex-mark { font: 500 min(7.5cqw, 12cqh) "Playfair", serif; font-variant: small-caps; letter-spacing: .12em; }
 .ex-law .ex-gold { width: 46%; height: 1px; background: #b89b5e; }
-.ex-law .ex-sub { font: 500 min(4.2cqw, 6.7cqh) "Bodoni Moda", serif; color: #1f3b2d; letter-spacing: .3em; }
+.ex-law .ex-sub { font: 500 min(4.2cqw, 6.7cqh) "Playfair", serif; color: #1f3b2d; letter-spacing: .3em; }
 
 .ex-vire { background: #000; place-items: center start; }
 .ex-vire .ex-mark { font: 400 min(25.2cqw, 40.4cqh) "Archivo Black", sans-serif; color: #fff; letter-spacing: -.04em; margin-left: -8%; }

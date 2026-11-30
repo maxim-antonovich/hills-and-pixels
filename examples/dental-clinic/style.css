@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; background: var(--cream); }
+html { scroll-behavior: smooth; background: var(--cream); overflow-x: clip; } /* nothing can widen the page on phones */
 body {
   margin: 0; color: var(--plum); overflow-x: clip;
   font: 400 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased;

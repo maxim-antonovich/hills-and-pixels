@@ -9,14 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back-button.css">
 </head>
 <body>
   <!--
     PHOTOS: each photo box names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
   -->
+  <a class="mx-back" href="../../examples.html">
+    <span class="mx-back-arrow" aria-hidden="true">←</span>
+    <span class="mx-back-text"><b>Back to examples</b><small>Concept by Maxim Antonovich</small></span>
+  </a>
+
   <div class="folio">
-    <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
+    <span>Vela · Winter edition</span>
     <span>p. 01</span>
   </div>
 
@@ -227,5 +233,6 @@
   </footer>
 
   <script src="site.js"></script>
+  <script src="../back-button.js"></script>
 </body>
 </html>

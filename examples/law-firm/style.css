@@ -7,7 +7,7 @@
   --grey: #5a5752;
   --green: #1f3b2d;
   --gold: #b89b5e;
-  --serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --serif: "Playfair", Georgia, serif; /* sizes itself: high contrast when big, sturdier when small */
   --sans: "Karla", system-ui, sans-serif;
   --calm: cubic-bezier(.33, 0, .2, 1);
   --pad: clamp(1.25rem, 6vw, 7rem);
@@ -61,10 +61,9 @@ em { font-style: italic; }
 .opening { padding: clamp(4rem, 10vw, 8rem) var(--pad) clamp(3rem, 7vw, 6rem); }
 .kicker { font: 500 .74rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--green); margin-bottom: 2rem; }
 .opening h1 {
-  font-size: clamp(2.8rem, 7.6vw, 7.4rem); line-height: 1.02; letter-spacing: -.02em; max-width: 16ch;
-  font-variation-settings: "opsz" 96;
+  font-size: clamp(2.6rem, 6.6vw, 6.6rem); line-height: 1.04; letter-spacing: -.02em; max-width: 20ch;
 }
-.opening h1 em { color: var(--green); }
+.opening h1 em { display: block; color: var(--green); }
 .region { margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--gold); width: min(26rem, 100%); font: italic 400 1.05rem var(--serif); color: var(--grey); }
 .office { margin: clamp(3rem, 7vw, 5rem) 0 0; }
 .office .ph { aspect-ratio: 21 / 6; }

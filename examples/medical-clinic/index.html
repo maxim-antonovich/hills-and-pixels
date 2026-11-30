@@ -9,12 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back-button.css">
 </head>
 <body>
   <!--
     PHOTOS: each grey box names a file (for example images/clinic.jpg).
     Save a photo in the images folder with that name and it appears automatically.
   -->
+  <a class="mx-back" href="../../examples.html">
+    <span class="mx-back-arrow" aria-hidden="true">←</span>
+    <span class="mx-back-text"><b>Back to examples</b><small>Concept by Maxim Antonovich</small></span>
+  </a>
+
   <aside class="side">
     <div class="side-top">
       <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Clearview <br>Health</a>
@@ -46,8 +52,6 @@
   </aside>
 
   <main class="main" id="top">
-    <a class="credit" href="../../examples.html">← Back to examples · Concept by Maxim Antonovich</a>
-
     <!-- HERO + LIVE INFO -->
     <section class="hero">
       <p class="eyebrow">Family practice and walk-in clinic · Ontario</p>
@@ -258,5 +262,6 @@
   </main>
 
   <script src="site.js"></script>
+  <script src="../back-button.js"></script>
 </body>
 </html>
