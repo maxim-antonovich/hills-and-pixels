@@ -630,6 +630,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 
 .tile {
   --mx: 30%; --my: 0%;
+  --tile-inner: 15px; /* the tile's 16px corner minus its 1px border, for anything inside */
   position: relative; overflow: hidden; isolation: isolate; border-radius: 16px;
   border: 1px solid var(--glass-edge); background: var(--card);
   box-shadow: 0 18px 36px -24px var(--sh-soft);
@@ -648,7 +649,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .tile:focus-visible { border-color: var(--accent); }
 .tile .thumb, .tile img {
   position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto;
-  object-fit: cover; border-radius: inherit;
+  object-fit: cover; border-radius: var(--tile-inner);
 }
 
 /* hover: grow, tilt and pan in 3D (the tilt is written by work.js only while
@@ -673,7 +674,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .tile.active .thumb, .tile.active img { scale: 1.16; }
 /* a light sweep that follows the cursor */
 .tile::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: var(--tile-inner);
   background: radial-gradient(60% 55% at var(--mx) var(--my), rgb(255 255 255 / .1), transparent 70%);
   opacity: 0; transition: opacity .4s var(--ease);
 }
@@ -681,16 +682,16 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 
 /* title label inside the photo (stays put on hover) */
 .mosaic .tile { overflow: visible; }
-.tile-media { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: inherit; }
+.tile-media { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border-radius: var(--tile-inner); }
 .tile-info {
   position: absolute; left: .55rem; right: .55rem; bottom: .55rem; z-index: 1;
-  overflow: hidden; border-radius: 11px;
+  overflow: hidden; border-radius: calc(var(--tile-inner) - .55rem); /* concentric with the picture */
 }
 /* on hover the title slides down, and the photo's bottom edge hides it */
 .tile-info { transition: translate .5s var(--ease); }
 .tile.active .tile-info { translate: 0 calc(100% + .7rem); }
 .tile-label {
-  padding: .6rem .8rem; border-radius: 11px;
+  padding: .6rem .8rem; border-radius: inherit; /* same edge as the title panel around it */
   background: var(--panel); border: 1px solid var(--glass-edge);
 }
 .tile-label h3 { margin: 0; font-size: .95rem; line-height: 1.3; color: var(--strong); }
@@ -805,7 +806,8 @@ body::before {
     0 40px 70px -24px var(--sh);
 }
 .stack-card .tile-label h3 { font-size: 1.05rem; }
-.stack-cards .stack-card .tile-media { border-radius: 16.5px; } /* card radius minus border */
+.stack-cards .stack-card { --tile-inner: 16.5px; } /* 18px card minus its 1.5px border */
+.stack-cards .stack-card .tile-media { border-radius: var(--tile-inner); }
 .stack-cards .stack-card:focus-visible { border-color: var(--accent); }
 
 /* arrows on both sides */
@@ -884,7 +886,7 @@ body::before {
   transition: transform .5s var(--ease), border-color .3s;
 }
 .picbox:hover { transform: translateY(-4px); border-color: var(--glass-edge-hover); }
-.picbox .thumb { aspect-ratio: 4 / 3; border-radius: 12px; transition: scale .7s var(--ease); }
+.picbox .thumb { aspect-ratio: 4 / 3; border-radius: calc(18px - 1px - .6rem); /* concentric with the frame */ transition: scale .7s var(--ease); }
 .picbox.tall .thumb { aspect-ratio: 3 / 4; }
 .picbox.wide .thumb { aspect-ratio: 16 / 10; }
 .picbox:hover .thumb { scale: 1.04; }
