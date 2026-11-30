@@ -257,3 +257,6 @@ h2 { font-size: clamp(2.2rem, 5.5vw, 4rem); text-align: center; text-wrap: balan
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js [data-rise] { opacity: 1; transform: none; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.nav { top: 4.5rem !important; }

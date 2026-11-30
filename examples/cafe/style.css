@@ -309,3 +309,6 @@ h2 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
   .scribble path, .arrow path { stroke-dashoffset: 0; }
   .js [data-pop] { opacity: 1; transform: none; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.top { padding-top: 4.5rem; }

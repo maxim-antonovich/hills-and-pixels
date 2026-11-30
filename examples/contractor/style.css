@@ -287,3 +287,6 @@ main > section:not(.hero):not(.quote) { padding: clamp(4rem, 8vw, 6.5rem) var(--
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.hdr { top: 0; padding-top: 4.5rem; }

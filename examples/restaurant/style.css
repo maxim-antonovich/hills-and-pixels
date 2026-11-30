@@ -259,3 +259,6 @@ input[type="date"] { color-scheme: light; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.masthead { padding-top: 4.5rem; }

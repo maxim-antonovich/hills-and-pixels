@@ -349,3 +349,6 @@ input[type="date"] { color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.pill-nav { top: 4.5rem !important; }

@@ -178,3 +178,6 @@ main > section:not(.opening):not(.quote) { padding: clamp(3.5rem, 8vw, 6.5rem) v
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js [data-fade] { opacity: 1; transform: none; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+.mast { padding-top: 4.5rem; }

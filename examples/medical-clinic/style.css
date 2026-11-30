@@ -245,3 +245,6 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* room for the Back to examples button in the top-left corner */
+@media (max-width: 1000px) { .side-top { margin-top: 3.2rem; } }
