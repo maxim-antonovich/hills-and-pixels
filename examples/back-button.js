@@ -6,6 +6,15 @@
   if (!btn) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Coming from the examples grid? Go back to it, so it lands on the same card
+  // the reader came from, instead of loading the grid from the top
+  btn.addEventListener("click", (e) => {
+    const ref = document.referrer;
+    let fromGrid = false;
+    try { fromGrid = new URL(ref).origin === location.origin && /\/examples\.html(\?.*)?$/.test(ref); } catch (err) {}
+    if (fromGrid && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+
   btn.addEventListener("pointerdown", (e) => {
     if (calm) return;
     const r = btn.getBoundingClientRect();

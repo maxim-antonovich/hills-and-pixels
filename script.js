@@ -7,10 +7,36 @@ const goTo = params.get("go");
 params.delete("go"); // keep anything else, like ?tab=web for the Portfolio page
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash || goTo) history.replaceState(null, "", location.pathname + (params.toString() ? `?${params}` : ""));
-window.scrollTo(0, 0);
+
+// Each page remembers how far the reader had scrolled. Going Back returns them to
+// that spot instead of the top (a normal visit or a refresh still starts at the top).
+const pageKey = "scroll:" + location.pathname + location.search;
+const cameBack = performance.getEntriesByType?.("navigation")[0]?.type === "back_forward";
+let savedY = NaN;
+try { savedY = Number(sessionStorage.getItem(pageKey)); } catch (e) {}
+const returning = cameBack && Number.isFinite(savedY) && savedY > 0 && !goTo;
+if (!returning) window.scrollTo(0, 0);
+addEventListener("pagehide", () => {
+  try { sessionStorage.setItem(pageKey, String(scrollY)); } catch (e) {}
+});
+// The page can still be growing as pictures and the featured cards load, so keep
+// nudging it to the saved spot until it's reached, or until the reader scrolls themselves
+const restoreScroll = (y) => {
+  let tries = 0, done = false;
+  const stop = () => { done = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
+  const step = () => {
+    if (done || tries++ > 15) return;
+    window.scrollTo({ top: y, behavior: "instant" });
+    if (Math.abs(scrollY - y) > 2) setTimeout(step, 100);
+  };
+  step();
+};
 window.addEventListener("load", () => {
   const target = goTo && document.getElementById(goTo);
-  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  if (target) target.scrollIntoView();
+  else if (returning) restoreScroll(savedY);
+  else window.scrollTo(0, 0);
 });
 
 // Portfolio tabs: show the 3 cards for the chosen category
