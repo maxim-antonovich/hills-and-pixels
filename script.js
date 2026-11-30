@@ -6,7 +6,7 @@ const WEB3FORMS_ACCESS_KEY = "c2568fcd-ce91-485b-be5a-00adbe076d3f";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Always open at the top on load/refresh, even if the URL ends in #work etc.
+// Always start fresh on load/refresh, even if the URL ends in #work etc.
 // The exception: links from other pages use ?go=section (e.g. ?go=contact)
 const params = new URLSearchParams(location.search);
 const goTo = params.get("go");
@@ -20,8 +20,19 @@ const pageKey = "scroll:" + location.pathname + location.search;
 const cameBack = performance.getEntriesByType?.("navigation")[0]?.type === "back_forward";
 let savedY = NaN;
 try { savedY = Number(sessionStorage.getItem(pageKey)); } catch (e) {}
-const returning = cameBack && Number.isFinite(savedY) && savedY > 0 && !goTo;
-if (!returning) window.scrollTo(0, 0);
+// The homepage opens a little way down, so the whole first screen of text is in view.
+// Change HOME_START to open higher or lower. Other pages open at the very top.
+const HOME_START = 100;
+const startY = () => {
+  const first = document.querySelector(".hero .eyebrow"); // only the homepage has this
+  if (!first) return 0;
+  // never so far that the first line slides under the top bar (it's taller on phones)
+  const room = first.getBoundingClientRect().top + scrollY - document.querySelector(".nav").offsetHeight - 16;
+  return Math.round(Math.max(0, Math.min(HOME_START, room)));
+};
+const openAtStart = () => window.scrollTo({ top: startY(), behavior: "instant" });
+const returning = cameBack && Number.isFinite(savedY) && savedY > startY() && !goTo;
+if (!returning) openAtStart();
 addEventListener("pagehide", () => {
   try { sessionStorage.setItem(pageKey, String(scrollY)); } catch (e) {}
 });
@@ -42,7 +53,7 @@ window.addEventListener("load", () => {
   const target = goTo && document.getElementById(goTo);
   if (target) target.scrollIntoView();
   else if (returning) restoreScroll(savedY);
-  else window.scrollTo(0, 0);
+  else openAtStart();
 });
 
 // Portfolio tabs: show the 3 cards for the chosen category
