@@ -1,0 +1,41 @@
+# Files that should never be uploaded to GitHub.
+
+# Secrets and environment files
+.env
+.env.*
+*.env
+*secret*
+*Secret*
+*SECRET*
+*private*
+*Private*
+*PRIVATE*
+*.pem
+*.key
+
+# Mac and Windows system files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor and tool settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.claude/settings.local.json
+
+# Personal notes
+notes/
+notes.*
+*-notes.*
+*.notes
+NOTES*
+
+# Logs and temporary files
+*.log
+tmp/
+.cache/
+node_modules/

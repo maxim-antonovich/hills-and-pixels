@@ -1,0 +1,33 @@
+Fonts and their licences
+========================
+Every font here is stored on this website itself, so pages never contact Google Fonts
+or any other font service. All of them are licensed under the SIL Open Font License 1.1 (OFL). Free to use, self-host and embed on websites, personal or commercial.
+The full licence text for each font is in the licenses/ folder next to this file.
+Source: Google Fonts (github.com/google/fonts), except OpenDyslexic (github.com/antijingoist/opendyslexic).
+Only the Latin character sets are included, plus only the weights the site actually uses.
+
+Space Grotesk
+  Used for: Main site text and headings
+  Files: space-grotesk-*.woff2
+  Licence: SIL OFL 1.1, see licenses/SpaceGrotesk-OFL.txt
+
+Bricolage Grotesque
+  Used for: Rotating word in the home page hero, and the Little Bean preview card
+  Files: bricolage-grotesque-*.woff2
+  Licence: SIL OFL 1.1, see licenses/BricolageGrotesque-OFL.txt
+
+Instrument Serif
+  Used for: Rotating word in the home page hero (italic)
+  Files: instrument-serif-italic-*.woff2
+  Licence: SIL OFL 1.1, see licenses/InstrumentSerif-OFL.txt
+
+Playfair Display
+  Used for: Rotating word in the home page hero (bold italic)
+  Files: playfair-display-italic-*.woff2
+  Licence: SIL OFL 1.1, see licenses/PlayfairDisplay-OFL.txt
+
+OpenDyslexic
+  Used for: Dyslexia-friendly font in the accessibility menu (only loads when turned on)
+  Files: opendyslexic-*.woff2
+  Licence: SIL OFL 1.1, see licenses/OpenDyslexic-OFL.txt
+

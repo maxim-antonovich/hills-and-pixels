@@ -1,4 +1,4 @@
-// Ironline Renovations — filters, slider, estimator, schedule
+// Ironline Renovations: filters, slider, estimator, schedule
 const money = (n) => "$" + (Math.round(n / 500) * 500).toLocaleString("en-CA");
 
 /* ---------- project filters ---------- */
@@ -56,10 +56,6 @@ const estimate = () => {
 document.querySelectorAll('input[name="type"]').forEach((i) => i.addEventListener("change", () => setType(i.value)));
 [size, finish].forEach((i) => i.addEventListener("input", estimate));
 setType("kitchen");
-
-/* ---------- schedule bars draw in when the chart scrolls into view ---------- */
-const gantt = document.querySelector(".gantt");
-new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { gantt.classList.add("in"); obs.disconnect(); } }, { threshold: 0.3 }).observe(gantt);
 
 /* ---------- quote form ---------- */
 const form = document.querySelector(".q-form");

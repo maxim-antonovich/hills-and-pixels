@@ -3,21 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maxim Antonovich — Web Designer & Artist</title>
+  <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Maxim Antonovich | Web Designer & Artist</title>
   <meta name="description" content="Maxim Antonovich designs and builds websites for creatives and small businesses. Every project begins with a 15-minute consultation.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- extra fonts for the rotating word in the hero (see script.js) -->
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,600,0..100,0..1&display=swap" rel="stylesheet">
-  <!-- each card's preview uses the heading font of its example (only the letters it needs) -->
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Michroma&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter+Tight:wght@700&family=Fredoka:wght@600&family=Playfair:opsz,wght@5..1200,500&family=Archivo+Black&family=Big+Shoulders+Display:wght@800&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%20.%26&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
-  <!-- apply the saved light/dark choice before the page paints (no flash) -->
-  <script>
-    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
-  </script>
+  <!-- saved light/dark and accessibility choices, applied before the page paints -->
+  <script src="boot.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -50,7 +44,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Art<span class="sym" aria-hidden="true">✦</span>Design<span class="sym" aria-hidden="true">✦</span>Video</p>
+        <p class="eyebrow">Art · Design · Video</p>
         <!-- two fixed lines: only the top one moves as the word changes -->
         <h1 aria-label="Websites, graphics, videos and designs that feel like you.">
           <span class="line" aria-hidden="true"><span class="flip"><span class="flip-word">Websites</span></span> that</span>
@@ -111,14 +105,8 @@
            For images, swap <div class="thumb ..."> for
            <img src="images/your-file.jpg" alt="..."> -->
       <div class="grid">
-        <!-- shows for a few seconds when the cards first come into view (script.js) -->
-        <p class="hover-hint" aria-hidden="true">
-          <svg class="hint-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.7L9.8 18z"/></svg>
-          <span class="hint-text">Hover to view more</span>
-        </p>
-
         <!-- VIDEOS -->
-        <article class="card" data-type="video fav">
+        <article class="card" data-type="video fav" tabindex="0">
           <div class="thumb t7"></div>
           <p class="card-desc">A fast-paced reel of my favourite shots and edits from the past year, covering events, brands and personal projects. Everything here was filmed, cut and colour-graded by me.</p>
           <div class="card-body">
@@ -126,7 +114,7 @@
             <p>Videography and editing.</p>
           </div>
         </article>
-        <article class="card" data-type="video">
+        <article class="card" data-type="video" tabindex="0">
           <div class="thumb t8"></div>
           <p class="card-desc">Planned, shot and edited around the rhythm of the track. I worked with the artist from concept to final cut, including location scouting and colour grading.</p>
           <div class="card-body">
@@ -134,7 +122,7 @@
             <p>Direction, filming and edit.</p>
           </div>
         </article>
-        <article class="card" data-type="video">
+        <article class="card" data-type="video" tabindex="0">
           <div class="thumb t9"></div>
           <p class="card-desc">A short recap film capturing the energy of a live event, delivered within days so the organisers could share it while people were still talking about it.</p>
           <div class="card-body">
@@ -144,7 +132,7 @@
         </article>
 
         <!-- WEBSITES: three of the concept sites from examples.html -->
-        <article class="card" data-type="web fav">
+        <article class="card" data-type="web fav" tabindex="0">
           <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
@@ -155,7 +143,7 @@
             <a href="examples/car-dealership/index.html" class="card-link">View example →</a>
           </div>
         </article>
-        <article class="card" data-type="web">
+        <article class="card" data-type="web" tabindex="0">
           <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
@@ -166,7 +154,7 @@
             <a href="examples/restaurant/index.html" class="card-link">View example →</a>
           </div>
         </article>
-        <article class="card" data-type="web">
+        <article class="card" data-type="web" tabindex="0">
           <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
@@ -179,7 +167,7 @@
         </article>
 
         <!-- ARTWORK -->
-        <article class="card" data-type="art fav">
+        <article class="card" data-type="art fav" tabindex="0">
           <div class="thumb t2"></div>
           <p class="card-desc">An exploration of colour and texture through layered acrylic on canvas, built up over several weeks with palette knife and brush.</p>
           <div class="card-body">
@@ -187,7 +175,7 @@
             <p>Acrylic on canvas, 2026.</p>
           </div>
         </article>
-        <article class="card" data-type="art">
+        <article class="card" data-type="art" tabindex="0">
           <div class="thumb t4"></div>
           <p class="card-desc">A series of digital illustrations built around bold colour and simple shapes, made to work as prints, posters and social media posts.</p>
           <div class="card-body">
@@ -195,7 +183,7 @@
             <p>Digital illustration series.</p>
           </div>
         </article>
-        <article class="card" data-type="art">
+        <article class="card" data-type="art" tabindex="0">
           <div class="thumb t5"></div>
           <p class="card-desc">Loose, expressive ink studies drawn from life: people, places and everyday moments, captured quickly with brush pen and ink.</p>
           <div class="card-body">
@@ -205,7 +193,7 @@
         </article>
 
         <!-- DESIGN -->
-        <article class="card" data-type="design">
+        <article class="card" data-type="design" tabindex="0">
           <div class="thumb t10"></div>
           <p class="card-desc">A clean, memorable mark designed to work at any size, from a storefront sign to a social media icon. Delivered with colour and mono versions.</p>
           <div class="card-body">
@@ -213,7 +201,7 @@
             <p>Brand mark for a local business.</p>
           </div>
         </article>
-        <article class="card" data-type="design">
+        <article class="card" data-type="design" tabindex="0">
           <div class="thumb t11"></div>
           <p class="card-desc">Turnarounds, expressions and colour studies for an original character, ready to be used in animation, merch or a brand mascot.</p>
           <div class="card-body">
@@ -221,7 +209,7 @@
             <p>Character sheet and concept art.</p>
           </div>
         </article>
-        <article class="card" data-type="design">
+        <article class="card" data-type="design" tabindex="0">
           <div class="thumb t12"></div>
           <p class="card-desc">Logo, colours and typography brought together into one consistent look, with a simple guide so the brand stays recognisable everywhere it appears.</p>
           <div class="card-body">
@@ -277,7 +265,7 @@
         <!-- EDIT: your real experience, newest first -->
         <ol class="timeline">
           <li>
-            <span class="when">2026 — now</span>
+            <span class="when">2026 to now</span>
             <strong>Freelance artist &amp; designer</strong>
             <span>Artwork, video, logos and websites for clients and personal projects.</span>
           </li>
@@ -301,7 +289,7 @@
 
       <div class="services-grid">
         <article class="service art">
-          <span class="tag"><span class="sym" aria-hidden="true">◐</span>Artwork</span>
+          <span class="tag">Artwork</span>
           <h3>Original art & illustration</h3>
           <p>Original art gives your space and brand something no template can: a look that's entirely yours, and one people remember.</p>
           <ul class="benefits">
@@ -318,7 +306,7 @@
         </article>
 
         <article class="service web">
-          <span class="tag"><span class="sym" aria-hidden="true">◎</span>Web design</span>
+          <span class="tag">Web design</span>
           <h3>Websites that bring in customers</h3>
           <p>Your website works for you around the clock. I build sites that load fast, look great on phones, and make it easy for customers to call, book or buy.</p>
           <ul class="benefits">
@@ -335,7 +323,7 @@
         </article>
 
         <article class="service video">
-          <span class="tag"><span class="sym" aria-hidden="true">▷</span>Videography</span>
+          <span class="tag">Videography</span>
           <h3>Video that shows what you do</h3>
           <p>Video is the fastest way to earn someone's trust. I handle filming and editing from start to finish, so you get content that's ready to post.</p>
           <ul class="benefits">
@@ -365,9 +353,12 @@
         </p>
       </div>
 
-      <!-- EDIT: paste your Web3Forms access key in the value below (see the setup steps) -->
+      <!-- the Web3Forms access key lives in script.js, under SITE SETTINGS -->
       <form id="booking" class="form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="c2568fcd-ce91-485b-be5a-00adbe076d3f">
+        <!-- spam trap: hidden from people and screen readers; bots that tick it are ignored -->
+        <div class="trap" aria-hidden="true">
+          <label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        </div>
         <div class="row">
           <label>Your name
             <input name="name" required autocomplete="name">
@@ -409,16 +400,21 @@
         </label>
         <button type="submit" class="btn btn-primary">Request a consultation</button>
         <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-legal">By submitting, you agree to my <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </section>
 
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Maxim Antonovich<span class="sym" aria-hidden="true">✦</span>Art, design &amp; video</span>
-    <span><a href="mailto:maxim.antonovich@icloud.com">Email</a></span>
+    <span>© <span id="year"></span> Maxim Antonovich · Art, design &amp; video</span>
+    <span class="footer-end">
+      <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
+      <a class="footer-a11y" href="accessibility.html" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </span>
   </footer>
 
   <script src="script.js"></script>
+  <script src="a11y.js"></script>
 </body>
 </html>

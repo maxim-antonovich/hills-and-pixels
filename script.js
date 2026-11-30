@@ -1,3 +1,9 @@
+// ---------- SITE SETTINGS ----------
+// Web3Forms access key for the booking form. It is PUBLIC BY DESIGN: Web3Forms expects it
+// to sit in the website's code, and all it can do is deliver form messages to your own inbox.
+// It is not a password. To change it, make a new key at web3forms.com and paste it here.
+const WEB3FORMS_ACCESS_KEY = "c2568fcd-ce91-485b-be5a-00adbe076d3f";
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Always open at the top on load/refresh, even if the URL ends in #work etc.
@@ -77,6 +83,10 @@ form?.addEventListener("submit", async (e) => {
   // Every field the visitor filled in is sent as-is (name, email, about, service,
   // budget, availability, links). Add the subject and reply address on top.
   const data = new FormData(form);
+  // spam bots tick every box, including the hidden one people never see: pretend it worked
+  if (data.get("botcheck")) { form.reset(); status.textContent = "Thanks! I'll reply within 48 hours to set up your call."; return; }
+  data.delete("botcheck");
+  data.set("access_key", WEB3FORMS_ACCESS_KEY);
   data.set("subject", `New consultation request from ${data.get("name")}`);
   data.set("replyto", data.get("email")); // "Reply" in your inbox goes to the visitor
 
@@ -97,62 +107,12 @@ form?.addEventListener("submit", async (e) => {
 });
 
 // ---------- MOTION ----------
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Scroll reveal: only the section headings rise in (animating ~30 things while
-// scrolling made it stutter)
-const groups = [".section h2"];
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      const el = e.target;
-      el.classList.add("in");
-      observer.unobserve(el);
-      // once revealed, drop the reveal classes so hover transitions aren't overridden
-      setTimeout(() => el.classList.remove("reveal", "in"), 1600);
-    }
-  });
-}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-if (!reduceMotion) {
-  groups.forEach((sel) => {
-    document.querySelectorAll(sel).forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
-    });
-  });
-}
-
-// Compact nav on scroll
-const nav = document.querySelector(".nav");
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    nav.classList.toggle("scrolled", scrollY > 20);
-    ticking = false;
-  });
-}, { passive: true });
-
-// Portfolio hover panel: copy each card's title, subtitle and link into it,
-// above the longer description written in the HTML
-document.querySelectorAll(".grid .card").forEach((card) => {
-  const desc = card.querySelector(".card-desc");
-  if (!desc) return;
-  const title = document.createElement("span");
-  title.className = "desc-title";
-  title.textContent = card.querySelector(".card-body h3")?.textContent || "";
-  const meta = document.createElement("span");
-  meta.className = "desc-meta";
-  meta.textContent = card.querySelector(".card-body p")?.textContent || "";
-  desc.prepend(title, meta);
-  const link = card.querySelector(".card-body .card-link");
-  if (link) {
-    const copy = link.cloneNode(true);
-    copy.className = "desc-link";
-    desc.append(document.createElement("br"), copy);
-  }
+// true when the device asks for less motion, or the visitor turns on "Reduce motion" in the
+// accessibility menu. Read live, so the menu switch applies straight away.
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+Object.defineProperty(globalThis, "reduceMotion", {
+  get: () => motionQuery.matches || document.documentElement.classList.contains("a11y-motion"),
+  configurable: true,
 });
 
 // Tiles (portfolio cards, steps, services): the liquid-glass highlight follows
@@ -247,7 +207,7 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const REACH_Y = 3;   // px it stretches toward the cursor, up or down
   const SPRING = 0.18, DAMP = 0.7; // lower damping = more wobble
 
-  const magnets = [...document.querySelectorAll(".btn, .nav-cta, .filter, .view-more, .theme-toggle, .stack-arrow")].map((el) => {
+  const magnets = [...document.querySelectorAll(".btn, .nav-cta, .nav-home, .filter, .view-more, .theme-toggle, .stack-arrow")].map((el) => {
     el.classList.add("magnetic");
     // sx/sy: current scale, vx/vy: its speed, ox/oy: the side it stretches from (%)
     const m = { el, sx: 1, sy: 1, vx: 0, vy: 0, ox: 50, oy: 50, down: false };
@@ -506,7 +466,7 @@ const buildStack = async () => {
     else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
     const info = el("div", "tile-info"), label = el("div", "tile-label");
-    label.append(el("h3", null, p.title), el("p", "tile-meta", p.meta));
+    label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
     info.append(label);
     media.append(info);
     const more = el("div", "tile-more"), head = el("span", "more-head");
@@ -516,7 +476,7 @@ const buildStack = async () => {
     if (p.link) {
       const a = el("a", "desc-link", p.link.text);
       a.href = p.link.href;
-      if (p.link.external) { a.target = "_blank"; a.rel = "noopener"; }
+      if (p.link.external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
       more.append(a);
     }
     card.append(media, more);
@@ -767,43 +727,3 @@ if (themeToggle) {
   sync();
 }
 
-// "Hover to view more" over the portfolio: appears for a few seconds the first
-// time the cards scroll into view, and leaves as soon as someone hovers a card
-const hint = document.querySelector(".hover-hint");
-if (hint && grid) {
-  const SHOW_FOR = 3500; // ms
-  if (!matchMedia("(hover: hover)").matches) hint.querySelector(".hint-text").textContent = "Tap to view more";
-  let done = false, timer = null;
-  const hide = () => { done = true; clearTimeout(timer); hint.classList.remove("show"); };
-  const seen = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    seen.disconnect();
-    // short wait so the cards have finished sliding in first
-    setTimeout(() => {
-      if (done) return;
-      hint.classList.add("show");
-      timer = setTimeout(hide, SHOW_FOR);
-    }, 700);
-  }, { threshold: 0.5 });
-  seen.observe(grid);
-  grid.querySelectorAll(".card").forEach((card) => card.addEventListener("pointerenter", hide));
-}
-
-// Page transitions: fade the current page out before opening another one
-// (the fade-in on arrival is in styles.css)
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[href]");
-  if (!a || reduceMotion || e.defaultPrevented || e.button !== 0) return;
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === "_blank" || a.hasAttribute("download")) return;
-  const url = new URL(a.href, location.href);
-  // only links to a different page of this site
-  if (url.protocol !== location.protocol || url.host !== location.host) return;
-  if (!url.pathname.endsWith(".html") || url.pathname === location.pathname) return;
-  e.preventDefault();
-  document.body.classList.add("page-leaving");
-  setTimeout(() => { location.href = url.href; }, 320);
-});
-// coming back with the browser's Back button: make the page visible again
-window.addEventListener("pageshow", () => {
-  document.body.classList.remove("page-leaving");
-});

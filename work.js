@@ -14,7 +14,7 @@ const PATTERNS = {
   design: [[3,0,6,6], [0,0,3,3], [0,3,3,3], [9,0,3,4], [9,4,3,2], [0,6,5,4], [5,6,3,4], [8,6,4,4]],
 };
 const GAP = 14;          // px between tiles
-const SHIFT_EVERY = 4500; // ms between tiles trading places (0 = never)
+const SHIFT_EVERY = 0; // ms between tiles trading places on their own (0 = never: the grid stays still)
 
 // phones: a two-column version with uneven heights, offset per topic
 const narrowPattern = (topic, count) => {

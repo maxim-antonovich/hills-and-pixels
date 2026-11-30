@@ -1,15 +1,7 @@
-// Smile Club Dental — quiz, booking and gentle reveals
+// Smile Club Dental: quiz, booking and gentle reveals
 document.documentElement.classList.add("js");
 
 /* soft pop-in as sections arrive */
-document.querySelectorAll(".quiz, .svc, .perks li, .pair, .pay-card").forEach((el, i) => {
-  el.setAttribute("data-rise", ""); el.style.transitionDelay = `${(i % 3) * 80}ms`;
-});
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll("[data-rise]").forEach((el) => io.observe(el));
-
 /* ---------- smile quiz ---------- */
 const RESULTS = {
   emergency: { name: "An emergency visit", text: "Let's get you out of pain first. Call us and we'll fit you in today, even if you're not a patient yet." },

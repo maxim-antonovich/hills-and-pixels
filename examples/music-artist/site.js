@@ -1,4 +1,4 @@
-// saint vire — cursor, glitches, a fake play button
+// saint vire: cursor, glitches, a fake play button
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -22,7 +22,7 @@ if (fine) {
 }
 
 /* ---------- links scramble their letters on hover ---------- */
-const GLYPHS = "!<>-_\\/[]{}—=+*^?#░▒▓";
+const GLYPHS = "!<>-_\\/[]{}=+*^?#░▒▓";
 document.querySelectorAll("[data-scramble]").forEach((el) => {
   const original = el.textContent;
   let timer = null;

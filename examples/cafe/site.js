@@ -1,13 +1,7 @@
-// Little Bean — playful bits
+// Little Bean: playful bits
 document.documentElement.classList.add("js");
 
 /* things pop in as you scroll */
-document.querySelectorAll(".board, .wall, .punch-card, .sticky, .map, .address").forEach((el) => el.setAttribute("data-pop", ""));
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll("[data-pop]").forEach((el) => io.observe(el));
-
 /* ---------- sticker wall: drag stickers anywhere, click to make them pop ---------- */
 const wall = document.querySelector(".wall");
 const stickers = [...wall.querySelectorAll(".sticker")];

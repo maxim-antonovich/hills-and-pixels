@@ -1,0 +1,88 @@
+Fonts and their licences
+========================
+Every font here is stored on this website itself (shared by all the example pages), so pages never contact Google Fonts
+or any other font service. All of them are licensed under the SIL Open Font License 1.1 (OFL). Free to use, self-host and embed on websites, personal or commercial.
+The full licence text for each font is in the licenses/ folder next to this file.
+Source: Google Fonts (github.com/google/fonts), except OpenDyslexic (github.com/antijingoist/opendyslexic).
+Only the Latin character sets are included, plus only the weights the site actually uses.
+
+Manrope
+  Used for: Apex Auto House
+  Licence: SIL OFL 1.1, see licenses/Manrope-OFL.txt
+
+Unbounded
+  Used for: Apex Auto House, and its preview card
+  Licence: SIL OFL 1.1, see licenses/Unbounded-OFL.txt
+
+Michroma
+  Used for: GLOSSBOSS, and its preview card
+  Licence: SIL OFL 1.1, see licenses/Michroma-OFL.txt
+
+Sora
+  Used for: GLOSSBOSS
+  Licence: SIL OFL 1.1, see licenses/Sora-OFL.txt
+
+Fraunces
+  Used for: Vela, its preview card, and the home page hero word
+  Licence: SIL OFL 1.1, see licenses/Fraunces-OFL.txt
+
+Work Sans
+  Used for: Vela
+  Licence: SIL OFL 1.1, see licenses/WorkSans-OFL.txt
+
+Bricolage Grotesque
+  Used for: Little Bean
+  Licence: SIL OFL 1.1, see licenses/BricolageGrotesque-OFL.txt
+
+Caveat
+  Used for: Little Bean
+  Licence: SIL OFL 1.1, see licenses/Caveat-OFL.txt
+
+Inter Tight
+  Used for: Clearview Health, and its preview card
+  Licence: SIL OFL 1.1, see licenses/InterTight-OFL.txt
+
+Instrument Sans
+  Used for: Clearview Health
+  Licence: SIL OFL 1.1, see licenses/InstrumentSans-OFL.txt
+
+Figtree
+  Used for: Smile Club Dental
+  Licence: SIL OFL 1.1, see licenses/Figtree-OFL.txt
+
+Fredoka
+  Used for: Smile Club Dental, and its preview card
+  Licence: SIL OFL 1.1, see licenses/Fredoka-OFL.txt
+
+Playfair
+  Used for: Whitcombe Lyle LLP, and its preview card
+  Licence: SIL OFL 1.1, see licenses/Playfair-OFL.txt
+
+Karla
+  Used for: Whitcombe Lyle LLP
+  Licence: SIL OFL 1.1, see licenses/Karla-OFL.txt
+
+Archivo Black
+  Used for: saint vire, and its preview card
+  Licence: SIL OFL 1.1, see licenses/ArchivoBlack-OFL.txt
+
+JetBrains Mono
+  Used for: saint vire
+  Licence: SIL OFL 1.1, see licenses/JetBrainsMono-OFL.txt
+
+Barlow
+  Used for: Ironline Renovations
+  Licence: SIL OFL 1.1, see licenses/Barlow-OFL.txt
+
+Big Shoulders Display
+  Used for: Ironline Renovations, and its preview card
+  Licence: SIL OFL 1.1, see licenses/BigShouldersDisplay-OFL.txt
+
+Big Shoulders Stencil Display
+  Used for: Ironline Renovations
+  Licence: SIL OFL 1.1, see licenses/BigShouldersStencilDisplay-OFL.txt
+
+IBM Plex Mono
+  Used for: Ironline Renovations
+  Licence: SIL OFL 1.1, see licenses/IBMPlexMono-OFL.txt
+

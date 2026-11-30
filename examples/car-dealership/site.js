@@ -1,4 +1,4 @@
-// Apex Auto House — interactions
+// Apex Auto House: interactions
 document.documentElement.classList.add("js");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const money = (n) => "$" + Math.round(n).toLocaleString("en-CA");
@@ -35,12 +35,6 @@ if (!calm) {
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
 }
-
-/* ---------- scroll reveal ---------- */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
 /* ---------- inventory track: drag, arrows, progress ---------- */
 const track = document.querySelector(".track");
@@ -82,25 +76,6 @@ document.querySelectorAll(".arrow").forEach((btn) => btn.addEventListener("click
   const step = track.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
   track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: calm ? "auto" : "smooth" });
 }));
-
-/* ---------- spec sheet: numbers count up when they come into view ---------- */
-const counters = document.querySelectorAll("[data-count]");
-const countIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    countIO.unobserve(e.target);
-    const el = e.target, end = Number(el.dataset.count);
-    if (calm) { el.textContent = end; return; }
-    const start = performance.now(), dur = 2200;
-    const tick = (t) => {
-      const p = Math.min(1, (t - start) / dur);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-}, { threshold: 0.6 });
-counters.forEach((el) => { el.textContent = "0"; countIO.observe(el); });
 
 /* ---------- finance gauge ---------- */
 const APR = 0.0649, GAUGE_MAX = 3000, ARC = 575; // ARC = length of the 270° dial

@@ -1,4 +1,4 @@
-// Clearview Health — booking flow and live-looking info
+// Clearview Health: booking flow and live-looking info
 const HOURS = { 0: null, 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [9, 15] }; // Sun–Sat
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const fmtHour = (h, m = 0) => {
