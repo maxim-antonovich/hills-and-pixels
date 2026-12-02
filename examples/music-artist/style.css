@@ -212,7 +212,7 @@ p { margin: 0; }
 
 /* ---------- MERCH ---------- */
 .merch { border-bottom: 1px solid var(--white); }
-.merch-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.merch-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .item { position: relative; display: grid; border-right: 1px solid var(--white); transition: filter .15s; }
 .item:last-child { border-right: 0; }
 .item .ph { aspect-ratio: 4 / 5; }
@@ -236,6 +236,8 @@ p { margin: 0; }
   .merch-grid { grid-template-columns: 1fr 1fr; }
   .item:nth-child(2) { border-right: 0; }
   .item:nth-child(-n + 2) { border-bottom: 1px solid var(--white); }
+  .item:nth-child(3) { grid-column: 1 / -1; } /* the third item fills the row */
+  .item:nth-child(3) .ph { aspect-ratio: 8 / 5; }
   .foot-grid { grid-template-columns: 1fr; }
   .foot-grid p + p { border-left: 0; border-top: 1px solid var(--white); }
   .grid-lines { background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 3)); }

@@ -1,4 +1,4 @@
-// GLOSSBOSS: interactions
+// CHROMEJOB: interactions
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 

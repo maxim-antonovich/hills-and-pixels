@@ -332,11 +332,11 @@ const heroClock = (() => {
 })();
 
 // Hero: every 3s flip the first word to the next discipline, in the next of
-// 5 related fonts. 4 words and 5 fonts, so the pairings keep changing.
+// 5 related fonts. 3 words and 5 fonts, so the pairings keep changing.
 const flip = document.querySelector(".flip");
 if (flip && !reduceMotion) {
   const word = flip.querySelector(".flip-word");
-  const words = ["Websites", "Graphics", "Videos", "Designs"];
+  const words = ["Websites", "Graphics", "Designs"]; // add "Videos" back here to bring it back
   // EDIT: the fonts are loaded in index.html. size scales a font that looks
   // smaller or bigger than the rest, without changing the line height
   const fonts = [
@@ -441,18 +441,26 @@ const buildStack = async () => {
     meta: text(t.querySelector(".tile-meta")),
     desc: text(t.querySelector(".tile-more p")),
     link: linkOf(t.querySelector(".tile-more .desc-link")),
+    logo: t.classList.contains("logo-tile"),
+    art: t.classList.contains("art-tile"),
+    focus: t.querySelector(".art-img")?.style.objectPosition || "",
+    bg: t.style.getPropertyValue("--logo-bg").trim(),
   });
   // a card in "Selected work" on this page (used if the Work page can't be read)
   const fromCard = (c) => ({
     thumb: thumbOf(c.querySelector(".thumb")),
     poster: c.querySelector(".ex-preview")?.outerHTML,
-    img: c.querySelector(".card-media > img, :scope > img")?.getAttribute("src"),
-    alt: c.querySelector(".card-media > img, :scope > img")?.getAttribute("alt"),
+    img: c.querySelector("img")?.getAttribute("src"),
+    alt: c.querySelector("img")?.getAttribute("alt"),
     title: text(c.querySelector(".card-body h3")),
     meta: text(c.querySelector(".card-body p")),
     desc: [...(c.querySelector(".card-desc")?.childNodes || [])]
       .filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(" ").trim(),
     link: linkOf(c.querySelector(".card-body .card-link")),
+    logo: !!c.querySelector("img.logo-img"),
+    art: !!c.querySelector(".art-thumb"),
+    focus: c.querySelector(".art-img")?.style.objectPosition || "",
+    bg: c.querySelector("img.logo-img")?.style.getPropertyValue("--logo-bg").trim() || "",
   });
 
   let pool = [];
@@ -463,11 +471,14 @@ const buildStack = async () => {
       const res = await fetch("work.html");
       if (res.ok) {
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        pool = [...doc.querySelectorAll(".mosaic .tile")].map(fromTile);
+        const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
+        pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
       }
     } catch {}
   }
-  if (pool.length < 3) pool = [...document.querySelectorAll(".grid .card")].map(fromCard);
+  const real = (p) => p.img || p.poster;
+  pool = pool.filter(real);
+  if (pool.length < 3) pool = [...document.querySelectorAll(".grid .card")].map(fromCard).filter(real);
   if (pool.length < 3) return false;
 
   // pick 3 at random, with different pictures where possible
@@ -476,11 +487,16 @@ const buildStack = async () => {
     [pool[i], pool[k]] = [pool[k], pool[i]];
   }
   const picks = [], seen = new Set();
-  for (const p of pool) {
+  const take = (p) => {
     const key = p.img || p.poster || p.thumb;
     if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
-  }
+  };
+  // one of each kind (a website, a logo and a piece of artwork) when there are all three
+  const kind = (p) => (p.logo ? "logo" : p.art ? "art" : "web");
+  ["web", "logo", "art"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
+  pool.forEach(take);
   for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
+  picks.sort(() => Math.random() - 0.5); // so the same kind isn't always the front card
 
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
@@ -489,11 +505,20 @@ const buildStack = async () => {
     return e;
   };
   const makeCard = (p) => {
-    const card = el("article", "tile stack-card");
+    const card = el("article", "tile stack-card" + (p.logo ? " logo-card" : p.art ? " art-card" : ""));
     const media = el("div", "tile-media");
-    if (p.img) { const img = el("img"); img.src = p.img; img.alt = p.alt || ""; media.append(img); }
-    else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
+    if (p.img && p.art) { // artwork: fills the card, keeping its focus point in view
+      const box = el("div", "art-thumb"), img = el("img", "art-img");
+      img.src = p.img; img.alt = p.alt || ""; img.style.objectPosition = p.focus;
+      box.append(img); media.append(box);
+    } else if (p.img) {
+      const img = el("img"); img.src = p.img; img.alt = p.alt || "";
+      if (p.logo) { img.className = "logo-img"; img.style.setProperty("--logo-bg", p.bg); }
+      media.append(img);
+    } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
+    if (p.logo && !p.link) p.link = { href: "work.html?tab=design&go=work", text: "See all logos →" };
+    if (p.art && !p.link) p.link = { href: "work.html?tab=art&go=work", text: "See all artwork →" };
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
     info.append(label);

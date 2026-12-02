@@ -64,3 +64,17 @@
   addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e5; kick(); });
 })();
+
+// Demo forms: every example is a made-up business, so nothing typed into a form
+// is ever sent or saved. Each form gets a small note saying so, and submitting
+// never leaves the page (the page's security rules also block form sending,
+// with form-action 'none'). Each site's own script still shows its thank-you message.
+(() => {
+  document.querySelectorAll("form").forEach((form) => {
+    const note = document.createElement("p");
+    note.className = "mx-demo-note";
+    note.textContent = "Demo form for a made-up business: nothing you type is sent or saved.";
+    form.append(note);
+  });
+  document.addEventListener("submit", (e) => e.preventDefault());
+})();

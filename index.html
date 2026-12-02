@@ -6,12 +6,12 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Maxim Antonovich | Websites, Art & Video</title>
-  <meta name="description" content="Websites, artwork and videos for small businesses and creatives in Halton Hills and beyond. It all starts with a free 15-minute call.">
+  <title>Maxim Antonovich | Web Designer in Halton Hills, Ontario</title>
+  <meta name="description" content="Custom websites for small businesses and creatives in Halton Hills and across Ontario, plus artwork and design. It all starts with a free 15-minute call.">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.5.5">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js"></script>
+  <script src="boot.js?v=3.5.5"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -46,7 +46,7 @@
       <div class="hero-text">
         <p class="eyebrow">For small businesses &amp; creatives</p>
         <!-- two fixed lines: only the top one moves as the word changes -->
-        <h1 aria-label="Websites, graphics, videos and designs that feel like you.">
+        <h1 aria-label="Websites, graphics and designs that feel like you.">
           <span class="line" aria-hidden="true"><span class="flip"><span class="flip-word">Websites</span></span> that</span>
           <span class="line" aria-hidden="true">feel like <em>you</em>.</span>
         </h1>
@@ -86,23 +86,6 @@
       </p>
 
       <div class="services-grid">
-        <article class="service art">
-          <span class="tag">Artwork</span>
-          <h3>Art that's only yours</h3>
-          <p>A painting, mural or set of illustrations made just for your space or your brand. Something nobody else has, and something people remember.</p>
-          <ul class="benefits">
-            <li>Paintings, prints and murals that make your space stand out</li>
-            <li>Illustrations for your menu, packaging, merch or social media</li>
-            <li>Pieces made for your office, lobby, restaurant or event</li>
-            <li>Files ready for print or screen, in whatever size you need</li>
-          </ul>
-          <p class="ideal">Great for</p>
-          <ul class="chips">
-            <li>Restaurants & cafés</li><li>Retail shops</li><li>Offices & lobbies</li>
-            <li>Salons & spas</li><li>Breweries</li><li>Event venues</li>
-          </ul>
-        </article>
-
         <article class="service web">
           <span class="tag">Websites</span>
           <h3>A website that brings people to you</h3>
@@ -120,6 +103,24 @@
           </ul>
         </article>
 
+        <article class="service art">
+          <span class="tag">Artwork</span>
+          <h3>Art that's only yours</h3>
+          <p>A painting, mural or set of illustrations made just for your space or your brand. Something nobody else has, and something people remember.</p>
+          <ul class="benefits">
+            <li>Paintings, prints and murals that make your space stand out</li>
+            <li>Illustrations for your menu, packaging, merch or social media</li>
+            <li>Pieces made for your office, lobby, restaurant or event</li>
+            <li>Files ready for print or screen, in whatever size you need</li>
+          </ul>
+          <p class="ideal">Great for</p>
+          <ul class="chips">
+            <li>Restaurants & cafés</li><li>Retail shops</li><li>Offices & lobbies</li>
+            <li>Salons & spas</li><li>Breweries</li><li>Event venues</li>
+          </ul>
+        </article>
+
+        <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
         <article class="service video">
           <span class="tag">Video</span>
           <h3>Video that shows people what you do</h3>
@@ -136,6 +137,7 @@
             <li>Musicians & artists</li><li>Gyms & coaches</li><li>Local services</li>
           </ul>
         </article>
+        -->
       </div>
 
       <p class="services-cta">Not sure what you need? <a href="#contact">Book a free call</a> and we'll figure it out together.</p>
@@ -155,7 +157,9 @@
           <span class="filter-sep" aria-hidden="true">|</span>
           <!-- panel 2: the categories -->
           <div class="filter-panel">
+            <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
             <button class="filter" type="button" data-filter="video" data-more="work.html?tab=video&amp;go=work" aria-pressed="false">Videos</button>
+            -->
             <button class="filter" type="button" data-filter="web" data-more="examples.html" aria-pressed="false">Websites</button>
             <button class="filter" type="button" data-filter="art" data-more="work.html?tab=art&amp;go=work" aria-pressed="false">Artwork</button>
             <button class="filter" type="button" data-filter="design" data-more="work.html?tab=design&amp;go=work" aria-pressed="false">Design</button>
@@ -168,7 +172,170 @@
            For images, swap <div class="thumb ..."> for
            <img src="images/your-file.jpg" alt="..."> -->
       <div class="grid">
-        <!-- VIDEOS -->
+        <!-- WEBSITES: three of the concept sites from examples.html -->
+        <article class="card" data-type="web fav">
+          <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+            <span class="ex-mark">APEX</span><span class="ex-line"></span>
+          </div>
+          <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.
+            <a href="examples/car-dealership/index.html" class="desc-btn">View example</a>
+          </p>
+          <div class="card-body">
+            <h3>Apex Auto House</h3>
+            <p>Car dealership · cinematic automotive</p>
+            <a href="examples/car-dealership/index.html" class="card-link">View example →</a>
+          </div>
+        </article>
+        <article class="card" data-type="web fav">
+          <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+            <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
+          </div>
+          <p class="card-desc">A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.
+            <a href="examples/restaurant/index.html" class="desc-btn">View example</a>
+          </p>
+          <div class="card-body">
+            <h3>Vela</h3>
+            <p>Restaurant · editorial food magazine</p>
+            <a href="examples/restaurant/index.html" class="card-link">View example →</a>
+          </div>
+        </article>
+        <article class="card" data-type="web">
+          <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+            <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
+          </div>
+          <p class="card-desc">Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.
+            <a href="examples/music-artist/index.html" class="desc-btn">View example</a>
+          </p>
+          <div class="card-body">
+            <h3>saint vire</h3>
+            <p>Music artist · brutalist experimental</p>
+            <a href="examples/music-artist/index.html" class="card-link">View example →</a>
+          </div>
+        </article>
+
+        <!-- ARTWORK: digital art and photography (all 16 are on the Portfolio's Artwork tab) -->
+        <article class="card" data-type="art">
+          <div class="thumb art-thumb"><img class="art-img" style="object-position: 50% 0%" src="images/artwork/reality-exe.webp" alt="Poster of an eye watching over a city streaked with light, titled Reality.exe" width="857" height="1200"></div>
+          <p class="card-desc">An eye watching over a city streaked with light, styled like a glitchy magazine cover about living inside a screen.
+            <a href="work.html?tab=art&amp;go=work" class="desc-btn">See all artwork</a>
+          </p>
+          <div class="card-body">
+            <h3>Reality.exe</h3>
+            <p>Digital · Poster series · Aug 2026</p>
+            <a href="work.html?tab=art&amp;go=work" class="card-link">See all artwork →</a>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb art-thumb"><img class="art-img" style="object-position: 50% 35%" src="images/artwork/steeple-at-dusk.webp" alt="A brick church steeple under a teal and orange evening sky" width="900" height="1200"></div>
+          <p class="card-desc">A brick church steeple under a dramatic teal and orange sky, with blurred edges that make it feel like a miniature.
+            <a href="work.html?tab=art&amp;go=work" class="desc-btn">See all artwork</a>
+          </p>
+          <div class="card-body">
+            <h3>Steeple at Dusk</h3>
+            <p>Photography · Jun 2025</p>
+            <a href="work.html?tab=art&amp;go=work" class="card-link">See all artwork →</a>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb art-thumb"><img class="art-img" style="object-position: 50% 25%" src="images/artwork/shades-on.webp" alt="Digital illustration of a character in sunglasses, a jacket and baggy jeans on a green background" width="900" height="1200"></div>
+          <p class="card-desc">A streetwear character in shades, baggy jeans and sneakers, drawn digitally over a loose green swirl.
+            <a href="work.html?tab=art&amp;go=work" class="desc-btn">See all artwork</a>
+          </p>
+          <div class="card-body">
+            <h3>Shades On</h3>
+            <p>Digital · Illustration · May 2026</p>
+            <a href="work.html?tab=art&amp;go=work" class="card-link">See all artwork →</a>
+          </div>
+        </article>
+        <!-- hidden for now (the old placeholders):
+        <article class="card" data-type="art">
+          <div class="thumb t2"></div>
+          <p class="card-desc">Layers of acrylic built up over several weeks with a palette knife and brush, to get the colour and texture just right.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Acrylic on canvas, 2026.</p>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb t4"></div>
+          <p class="card-desc">A series of bold, simple digital illustrations that work as prints, posters and social media posts.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Digital illustration series.</p>
+          </div>
+        </article>
+        <article class="card" data-type="art">
+          <div class="thumb t5"></div>
+          <p class="card-desc">Quick ink drawings of people, places and everyday moments, drawn from life with a brush pen.</p>
+          <div class="card-body">
+            <h3>Artwork title</h3>
+            <p>Ink on paper, 2025.</p>
+          </div>
+        </article>
+        -->
+
+        <!-- DESIGN: concept logos (all 20 are on the Portfolio's Design tab) -->
+        <article class="card" data-type="design fav">
+          <img class="logo-img" src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200" style="--logo-bg: #1c1917">
+          <p class="card-desc">A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.
+            <a href="work.html?tab=design&amp;go=work" class="desc-btn">See all logos</a>
+          </p>
+          <div class="card-body">
+            <h3>Ember &amp; Oak</h3>
+            <p>Concept logo · Wood-fired restaurant · Mar 2026</p>
+            <a href="work.html?tab=design&amp;go=work" class="card-link">See all logos →</a>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <img class="logo-img" src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo" width="1200" height="1200" style="--logo-bg: #eaf7f3">
+          <p class="card-desc">A tooth outline with a fresh green leaf inside, to make a dental visit feel clean and gentle instead of clinical.
+            <a href="work.html?tab=design&amp;go=work" class="desc-btn">See all logos</a>
+          </p>
+          <div class="card-body">
+            <h3>Brightleaf Dental</h3>
+            <p>Concept logo · Dental studio · Feb 2026</p>
+            <a href="work.html?tab=design&amp;go=work" class="card-link">See all logos →</a>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <img class="logo-img" src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo" width="1200" height="1200" style="--logo-bg: #0f3d3e">
+          <p class="card-desc">A house outline that turns into a key, so the mark says “your new home” at a glance.
+            <a href="work.html?tab=design&amp;go=work" class="desc-btn">See all logos</a>
+          </p>
+          <div class="card-body">
+            <h3>Keystone Realty</h3>
+            <p>Concept logo · Real estate · Jul 2026</p>
+            <a href="work.html?tab=design&amp;go=work" class="card-link">See all logos →</a>
+          </div>
+        </article>
+        <!-- hidden for now, until there are images to show:
+        <article class="card" data-type="design">
+          <div class="thumb t10"></div>
+          <p class="card-desc">A simple, memorable logo that works at any size, from a storefront sign to a social media icon. Comes in colour and black-and-white versions. The business is made up, to show what I can do.</p>
+          <div class="card-body">
+            <h3>Logo design</h3>
+            <p>Concept logo for a made-up business.</p>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <div class="thumb t11"></div>
+          <p class="card-desc">An original character drawn from every angle, with expressions and colour studies, ready for animation, merch or a mascot.</p>
+          <div class="card-body">
+            <h3>Character design</h3>
+            <p>Character sheet and concept art.</p>
+          </div>
+        </article>
+        <article class="card" data-type="design">
+          <div class="thumb t12"></div>
+          <p class="card-desc">A logo, colours and fonts that all work together, plus a simple guide so the business looks the same everywhere it shows up. Made for a made-up business, as an example.</p>
+          <div class="card-body">
+            <h3>Brand identity</h3>
+            <p>Concept brand: logo, colours and fonts.</p>
+          </div>
+        </article>
+        -->
+
+        <!-- VIDEOS: hidden for now. Remove the comment marks to bring them back
         <article class="card" data-type="video fav">
           <div class="thumb t7"></div>
           <p class="card-desc">A quick look at the kind of video I can make for you, from events and brands to personal projects. Everything was filmed, edited and colour-graded by me.</p>
@@ -193,93 +360,7 @@
             <p>Filming and editing.</p>
           </div>
         </article>
-
-        <!-- WEBSITES: three of the concept sites from examples.html -->
-        <article class="card" data-type="web fav">
-          <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
-            <span class="ex-mark">APEX</span><span class="ex-line"></span>
-          </div>
-          <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.</p>
-          <div class="card-body">
-            <h3>Apex Auto House</h3>
-            <p>Car dealership · cinematic automotive</p>
-            <a href="examples/car-dealership/index.html" class="card-link">View example →</a>
-          </div>
-        </article>
-        <article class="card" data-type="web">
-          <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
-            <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
-          </div>
-          <p class="card-desc">A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.</p>
-          <div class="card-body">
-            <h3>Vela</h3>
-            <p>Restaurant · editorial food magazine</p>
-            <a href="examples/restaurant/index.html" class="card-link">View example →</a>
-          </div>
-        </article>
-        <article class="card" data-type="web">
-          <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
-            <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
-          </div>
-          <p class="card-desc">Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.</p>
-          <div class="card-body">
-            <h3>saint vire</h3>
-            <p>Music artist · brutalist experimental</p>
-            <a href="examples/music-artist/index.html" class="card-link">View example →</a>
-          </div>
-        </article>
-
-        <!-- ARTWORK -->
-        <article class="card" data-type="art fav">
-          <div class="thumb t2"></div>
-          <p class="card-desc">Layers of acrylic built up over several weeks with a palette knife and brush, to get the colour and texture just right.</p>
-          <div class="card-body">
-            <h3>Artwork title</h3>
-            <p>Acrylic on canvas, 2026.</p>
-          </div>
-        </article>
-        <article class="card" data-type="art">
-          <div class="thumb t4"></div>
-          <p class="card-desc">A series of bold, simple digital illustrations that work as prints, posters and social media posts.</p>
-          <div class="card-body">
-            <h3>Artwork title</h3>
-            <p>Digital illustration series.</p>
-          </div>
-        </article>
-        <article class="card" data-type="art">
-          <div class="thumb t5"></div>
-          <p class="card-desc">Quick ink drawings of people, places and everyday moments, drawn from life with a brush pen.</p>
-          <div class="card-body">
-            <h3>Artwork title</h3>
-            <p>Ink on paper, 2025.</p>
-          </div>
-        </article>
-
-        <!-- DESIGN -->
-        <article class="card" data-type="design">
-          <div class="thumb t10"></div>
-          <p class="card-desc">A simple, memorable logo that works at any size, from a storefront sign to a social media icon. Comes in colour and black-and-white versions.</p>
-          <div class="card-body">
-            <h3>Logo design</h3>
-            <p>Logo for a local business.</p>
-          </div>
-        </article>
-        <article class="card" data-type="design">
-          <div class="thumb t11"></div>
-          <p class="card-desc">An original character drawn from every angle, with expressions and colour studies, ready for animation, merch or a mascot.</p>
-          <div class="card-body">
-            <h3>Character design</h3>
-            <p>Character sheet and concept art.</p>
-          </div>
-        </article>
-        <article class="card" data-type="design">
-          <div class="thumb t12"></div>
-          <p class="card-desc">A logo, colours and fonts that all work together, plus a simple guide so the business looks the same everywhere it shows up.</p>
-          <div class="card-body">
-            <h3>Brand identity</h3>
-            <p>Logo, colours and fonts.</p>
-          </div>
-        </article>
+        -->
 
       </div>
 
@@ -331,13 +412,15 @@
           <li>
             <span class="when">2026 to now</span>
             <strong>Freelance artist &amp; designer</strong>
-            <span>Websites, logos, artwork and videos for clients, plus my own projects.</span>
+            <span>Websites, logos and artwork for clients, plus my own projects.</span>
           </li>
+          <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
           <li>
             <span class="when">2026</span>
             <strong>Dexign Matter Studios</strong>
             <span>Filmed and edited videos for an interior design studio.</span>
           </li>
+          -->
         </ol>
       </div>
     </section>
@@ -375,7 +458,9 @@
             <select name="type">
               <option>Website design</option>
               <option>Commissioned artwork</option>
+              <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
               <option>Videography</option>
+              -->
               <option>Photography</option>
               <option>Logo design</option>
               <option>Character design</option>
@@ -407,14 +492,14 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Maxim Antonovich · Art, design &amp; video</span>
+    <span>© <span id="year"></span> Maxim Antonovich · Websites, art &amp; design</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility.html" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js"></script>
-  <script src="a11y.js"></script>
+  <script src="script.js?v=3.5.5"></script>
+  <script src="a11y.js?v=3.5.5"></script>
 </body>
 </html>

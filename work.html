@@ -6,12 +6,12 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Portfolio | Maxim Antonovich</title>
-  <meta name="description" content="Who I am, how I work and what I've made: videos, websites, artwork and design for small businesses and creatives.">
+  <title>Portfolio | Maxim Antonovich, Web Designer</title>
+  <meta name="description" content="Websites, artwork and design I've made for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.5.5">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js"></script>
+  <script src="boot.js?v=3.5.5"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -45,25 +45,27 @@
     <!-- ABOUT ME -->
     <section class="page-head about-hero">
       <figure class="picbox tall">
-        <div class="thumb t7"></div>
-        <!-- EDIT: Your portrait. Replace this box with <img src="images/about-portrait.jpg" alt="Describe the photo"> -->
+        <!-- EDIT: Your portrait. Swap the file in images/ to change it -->
+        <img src="images/about-portrait.jpg" alt="Portrait of Maxim in a light grey shirt against a dark backdrop" width="1500" height="1850">
       </figure>
       <div>
         <p class="eyebrow">Portfolio · Nice to meet you</p>
         <h1>Hi, I'm Maxim</h1>
-        <p>I'm an artist and designer from Halton Hills, Ontario. I make websites, logos, artwork and videos for small businesses and creative people. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
+        <p>I'm an artist and designer from Halton Hills, Ontario. I make websites, logos and artwork for small businesses and creative people. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
       </div>
     </section>
 
     <!-- PORTFOLIO -->
     <section class="work-page" id="work">
-      <p class="eyebrow">Projects · Videos, websites, artwork &amp; design</p>
+      <p class="eyebrow">Projects · Websites, artwork &amp; design</p>
       <h2>My work</h2>
       <p class="services-intro" style="margin-bottom:1.75rem">See something you like? Tell me when we talk. Showing me what you like is the easiest way to explain what you want, even if you can't put it into words.</p>
       <div class="section-head">
         <div class="filters">
+          <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
           <button class="filter active" type="button" data-topic="video" aria-pressed="true">Videos</button>
-          <button class="filter" type="button" data-topic="web" aria-pressed="false">Websites</button>
+          -->
+          <button class="filter active" type="button" data-topic="web" aria-pressed="true">Websites</button>
           <button class="filter" type="button" data-topic="art" aria-pressed="false">Artwork</button>
           <button class="filter" type="button" data-topic="design" aria-pressed="false">Design</button>
         </div>
@@ -74,6 +76,7 @@
            (keep it inside <div class="tile-media">).
            The tile sizes for each topic are set in work.js -->
       <!-- VIDEOS -->
+      <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
       <div class="mosaic" data-topic="video" aria-label="Videos">
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb t7"></div>
@@ -137,8 +140,9 @@
         </article>
       </div>
 
+      -->
       <!-- WEBSITES -->
-      <div class="mosaic" data-topic="web" aria-label="Websites" hidden>
+      <div class="mosaic" data-topic="web" aria-label="Websites">
         <!-- these are the concept sites from examples.html; screenshots can replace the colour thumbs -->
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
@@ -155,11 +159,11 @@
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-gloss" style="--shot: url('images/examples/car-detailing.jpg')" aria-hidden="true">
-            <span class="ex-pill"></span><span class="ex-mark">GLOSSBOSS</span>
+            <span class="ex-pill"></span><span class="ex-mark">CHROMEJOB</span>
           </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>GLOSSBOSS</h3>
+              <h3>CHROMEJOB</h3>
               <p class="tile-meta">Car detailing · Y2K chrome</p>
             </div>
           </div></div>
@@ -194,11 +198,11 @@
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-clear" style="--shot: url('images/examples/medical-clinic.jpg')" aria-hidden="true">
-            <span class="ex-side"></span><span class="ex-mark">Clearview</span><span class="ex-blocks"><i></i><i></i><i></i></span>
+            <span class="ex-side"></span><span class="ex-mark">Northpine</span><span class="ex-blocks"><i></i><i></i><i></i></span>
           </div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Clearview Health</h3>
+              <h3>Northpine Health</h3>
               <p class="tile-meta">Medical clinic · Swiss minimal</p>
             </div>
           </div></div>
@@ -259,183 +263,398 @@
         </article>
       </div>
 
-      <!-- ARTWORK -->
-      <div class="mosaic" data-topic="art" aria-label="Artwork" hidden>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t2"></div>
+      <!-- ARTWORK: digital art and photography. The 7 below are on screen first;
+           work.js swaps them with the ones in <template id="art-pool"> every few
+           seconds (picking pieces that suit each box's shape), and pauses while
+           someone hovers over or tabs to one.
+           EDIT: to add a piece, copy one <article> into the pool and change it
+           object-position on the <img> chooses which part stays when it's cropped. -->
+      <div class="cycle-bar" data-for="art" hidden>
+        <p><b>16 pieces</b> of digital art and photography. They change every few seconds; hover over one to pause.</p>
+        <button class="cycle-pause" type="button" aria-pressed="false"><span class="cycle-pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="10.5"/><circle class="ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="bars" d="M9.6 8.4v7.2M14.4 8.4v7.2"/><path class="play" d="M10 8.2l6 3.8-6 3.8z"/></svg></span><span class="cycle-pause-text">Pause</span></button>
+      </div>
+      <div class="mosaic" data-topic="art" data-pool="art-pool" aria-label="Artwork" hidden>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 0%" src="images/artwork/reality-exe.webp" alt="Poster of an eye watching over a city streaked with light, titled Reality.exe" width="857" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Artwork title</h3>
-              <p class="tile-meta">Acrylic on canvas, 2026.</p>
+              <h3>Reality.exe</h3>
+              <p class="tile-meta">Digital · Poster series · <time>Aug 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Layered colour and texture, built up with palette knife and brush.</p></div>
+          <div class="tile-more"><p>An eye watching over a city streaked with light, styled like a glitchy magazine cover about living inside a screen.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t4"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 25% 35%" src="images/artwork/home-run-skyline.webp" alt="Bronze statue of a baseball player with arms raised, in front of Toronto&#x27;s glass towers" width="1200" height="900"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Artwork title</h3>
-              <p class="tile-meta">Digital illustration series.</p>
+              <h3>Home Run Skyline</h3>
+              <p class="tile-meta">Photography · <time>Mar 2024</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Bold colour and simple shapes, made for prints and posters.</p></div>
+          <div class="tile-more"><p>A bronze ballplayer celebrating against Toronto’s glass towers, shot from low so the statue stands taller than the city.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t5"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 35%" src="images/artwork/steeple-at-dusk.webp" alt="A brick church steeple under a teal and orange evening sky" width="900" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Artwork title</h3>
-              <p class="tile-meta">Ink on paper, 2025.</p>
+              <h3>Steeple at Dusk</h3>
+              <p class="tile-meta">Photography · <time>Jun 2025</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Quick ink drawings of people and places, drawn from life.</p></div>
+          <div class="tile-more"><p>A brick church steeple under a dramatic teal and orange sky, with blurred edges that make it feel like a miniature.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t11"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 65% 55%" src="images/artwork/delivery-scooter.webp" alt="A delivery scooter parked at a downtown crosswalk" width="1200" height="900"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Delivery Scooter</h3>
+              <p class="tile-meta">Photography · <time>Jan 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A delivery scooter parked at a downtown crosswalk, sharp up close while the street melts into blur behind it.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t8"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 25%" src="images/artwork/shades-on.webp" alt="Digital illustration of a character in sunglasses, a jacket and baggy jeans on a green background" width="900" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Shades On</h3>
+              <p class="tile-meta">Digital · Illustration · <time>May 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A streetwear character in shades, baggy jeans and sneakers, drawn digitally over a loose green swirl.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t6"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 45% 65%" src="images/artwork/locked-up.webp" alt="Two bicycles locked to posts outside glass office towers" width="960" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Locked Up</h3>
+              <p class="tile-meta">Photography · <time>Mar 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Two bikes locked up outside glass office towers, warmed up with a vintage colour grade.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t1"></div>
+        <article class="tile cycle-tile art-tile" tabindex="0">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 40%" src="images/artwork/sunburst-facade.webp" alt="Looking up at an old brick building as the sun breaks over its roof" width="900" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Sunburst Facade</h3>
+              <p class="tile-meta">Photography · <time>Feb 2025</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
-        </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t9"></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
-        </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t3"></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>Looking straight up an old brick facade as the sun breaks over the roofline, with a soft pink flare.</p></div>
         </article>
       </div>
+      <template id="art-pool">
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 60% 50%" src="images/artwork/washed-ashore.webp" alt="Surreal collage of a figure in a helmet half-sunk into sand, with a glowing light, waves and trees" width="1102" height="704" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Washed Ashore</h3>
+                <p class="tile-meta">Digital · Photo collage · <time>May 2024</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A dreamlike collage: a figure in a helmet half-sunk into the sand while a glowing light tears through the sea and trees.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 50%" src="images/artwork/ethereal.webp" alt="Surreal collage of a face melting into a skull and then a glowing figure" width="602" height="338" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Ethereal</h3>
+                <p class="tile-meta">Digital · Photo collage · <time>Jul 2024</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A face that melts into a skull and then into a glowing figure, layered with colour glitches and soft light.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 30% 50%" src="images/artwork/on-the-move.webp" alt="A rider dressed in black on an e-bike, riding down a sunlit road" width="1200" height="1000" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>On the Move</h3>
+                <p class="tile-meta">Photography · <time>Sep 2024</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A rider in black on an e-bike heading down a sunlit road, with a warm, faded grade like an old film still.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 70% 70%" src="images/artwork/stepped.webp" alt="A stepped modern condo building against a deep blue sky" width="900" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Stepped</h3>
+                <p class="tile-meta">Photography · <time>Nov 2024</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A stepped condo building against a deep blue sky, framed from below so its balconies stack up like stairs.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 35% 50%" src="images/artwork/street-vendor.webp" alt="Black and white photo of a street vendor with a snack cart on a bridge" width="1200" height="900" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Street Vendor</h3>
+                <p class="tile-meta">Photography · <time>Apr 2025</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A street vendor and her snack cart on a bridge, in black and white with the city falling away behind her.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 30%" src="images/artwork/girls-trip.webp" alt="A group of women with suitcases laughing in front of a red shutter" width="1036" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Girls’ Trip</h3>
+                <p class="tile-meta">Photography · <time>Aug 2025</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A group of women with suitcases sharing a big laugh in front of a red shutter, edited in bold red and blue.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 60% 45%" src="images/artwork/find-peace.webp" alt="Poster of a cyborg profile in steel and circuitry, titled Find Peace" width="857" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Find Peace</h3>
+                <p class="tile-meta">Digital · Poster series · <time>Jun 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>The first of four posters imagining ads from a future where people upgrade their bodies: a cyborg profile in steel and circuitry.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 45%" src="images/artwork/no-longer-human.webp" alt="Poster of a robotic hand under red circles, reading This future is no longer human" width="857" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>No Longer Human</h3>
+                <p class="tile-meta">Digital · Poster series · <time>Jul 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A robotic hand under circling red lines, with retro lettering that turns a cheerful slogan into a warning.</p></div>
+          </article>
+          <article class="tile cycle-tile art-tile" tabindex="0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 20%" src="images/artwork/seeing-through-the-camera.webp" alt="Poster of a huge pixelated eye, titled Seeing Through the Camera" width="857" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Seeing Through the Camera</h3>
+                <p class="tile-meta">Digital · Poster series · <time>Sep 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A huge eye broken into pixels and glassy swirls: your eyes show you reality, technology shows you what it could be.</p></div>
+          </article>
+      </template>
 
       <!-- DESIGN -->
-      <div class="mosaic" data-topic="design" aria-label="Design" hidden>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t10"></div>
+      <!-- DESIGN: concept logos. The 8 below are on screen first; work.js swaps
+           them with the ones in <template id="logo-pool"> every few seconds, and
+           pauses while someone hovers over or tabs to a logo.
+           EDIT: to add a logo, copy one <article> into the pool and change it.
+           --logo-bg is the logo's background colour, so it fills the whole box. -->
+      <div class="cycle-bar" data-for="design" hidden>
+        <p><b>20 concept logos</b> for made-up businesses. They change every few seconds; hover over one to pause.</p>
+        <button class="cycle-pause" type="button" aria-pressed="false"><span class="cycle-pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="10.5"/><circle class="ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="bars" d="M9.6 8.4v7.2M14.4 8.4v7.2"/><path class="play" d="M10 8.2l6 3.8-6 3.8z"/></svg></span><span class="cycle-pause-text">Pause</span></button>
+      </div>
+      <div class="mosaic" data-topic="design" data-pool="logo-pool" aria-label="Design" hidden>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1c1917">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Logo design</h3>
-              <p class="tile-meta">Logo for a local business.</p>
+              <h3>Ember &amp; Oak</h3>
+              <p class="tile-meta">Concept · Wood-fired restaurant · <time>Mar 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>A simple logo that works at any size, from a storefront sign to a social media icon.</p></div>
+          <div class="tile-more"><p>A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t11"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #eaf7f3">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Character design</h3>
-              <p class="tile-meta">Character sheet and concept art.</p>
+              <h3>Brightleaf Dental</h3>
+              <p class="tile-meta">Concept · Dental studio · <time>Feb 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>An original character drawn from every angle, with expressions and colours.</p></div>
+          <div class="tile-more"><p>A tooth outline with a fresh green leaf inside, to make a dental visit feel clean and gentle instead of clinical.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t12"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffc400">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/11-ironclad-builders.webp" alt="Ironclad Builders and Contractors logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Brand identity</h3>
-              <p class="tile-meta">Logo, colours and fonts.</p>
+              <h3>Ironclad Builders</h3>
+              <p class="tile-meta">Concept · Construction · <time>Apr 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>A logo, colours and fonts that work together, so the business looks the same everywhere.</p></div>
+          <div class="tile-more"><p>Bold condensed type and a hexagon house on safety yellow, made to stand out on job-site signs and truck doors.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t3"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1b2340">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/24-night-owl-books.webp" alt="Night Owl Bookshop and Café logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Night Owl</h3>
+              <p class="tile-meta">Concept · Bookshop &amp; café · <time>Nov 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>An owl peeking over an open book, for a cosy bookshop café that stays open late.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t5"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #efe6da">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/12-maison-lune-interiors.webp" alt="Maison Lune Interior Design logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Maison Lune</h3>
+              <p class="tile-meta">Concept · Interior design · <time>May 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A thin arched doorway with a crescent moon inside, in soft clay tones that match the calm rooms the studio designs.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t1"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #0e0f12">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/08-apex-motors.webp" alt="Apex Motors logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Apex Motors</h3>
+              <p class="tile-meta">Concept · Car dealership · <time>Apr 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A brushed-chrome A with a red speed stripe, built to look sharp on a showroom wall and on a licence-plate frame.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t6"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f7e9e4">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/13-fernwood-florals.webp" alt="Fernwood Florals and Events logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Fernwood</h3>
+              <p class="tile-meta">Concept · Florist &amp; events · <time>May 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A single hand-drawn bloom and flowing script, delicate enough for wedding invitations and still clear on a shopfront.</p></div>
         </article>
-        <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb t8"></div>
+        <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #0f3d3e">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
-              <h3>Project name</h3>
-              <p class="tile-meta">Short subtitle.</p>
+              <h3>Keystone Realty</h3>
+              <p class="tile-meta">Concept · Real estate · <time>Jul 2026</time></p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Add a sentence or two about this piece.</p></div>
+          <div class="tile-more"><p>A house outline that turns into a key, so the mark says “your new home” at a glance.</p></div>
         </article>
       </div>
+      <template id="logo-pool">
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #14213d">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/01-whitmore-kane-law.webp" alt="Whitmore &amp; Kane, barristers and solicitors logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Whitmore &amp; Kane</h3>
+                <p class="tile-meta">Concept · Law firm · <time>Jan 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A gold-ringed monogram and wide-spaced serif lettering on deep navy, so the firm feels established and trustworthy from the first glance.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f5f1e8">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/02-vantage-legal.webp" alt="Vantage Legal logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Vantage Legal</h3>
+                <p class="tile-meta">Concept · Legal services · <time>Jan 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>The scales of justice double as the V, so the name and the profession read as one simple mark.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffffff">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/05-northpoint-family-health.webp" alt="Northpoint Family Health Clinic logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Northpoint</h3>
+                <p class="tile-meta">Concept · Family health clinic · <time>Feb 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A medical cross built from soft squares, with the top piece pointing north, for a clinic that feels modern and easy to visit.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f6f1e7">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/07-sora-izakaya.webp" alt="Sora Izakaya logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Sora Izakaya</h3>
+                <p class="tile-meta">Concept · Japanese izakaya · <time>Mar 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A brush-painted ensō circle around a rising red sun, signed with a small 空 (sora, “sky”) seal like a painter’s stamp.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f3ebdd">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/15-sharp-and-co-barbershop.webp" alt="Sharp &amp; Co. Barbershop logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Sharp &amp; Co.</h3>
+                <p class="tile-meta">Concept · Barbershop · <time>Jun 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A classic crest with a barber pole at its centre, for a shop that feels traditional but freshly made.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #fff3d9">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/16-golden-crumb-bakery.webp" alt="Golden Crumb Artisan Bakery logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Golden Crumb</h3>
+                <p class="tile-meta">Concept · Bakery · <time>Jun 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A golden scored loaf above warm serif lettering, like the label on a fresh paper bag.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f1f5ec">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/18-evergreen-lawn-landscape.webp" alt="Evergreen Lawn and Landscape logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Evergreen</h3>
+                <p class="tile-meta">Concept · Landscaping · <time>Aug 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A round badge of layered pines under a low sun, built to read clearly on lawn signs, uniforms and trucks.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f6f0fa">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/19-lotus-and-breath-yoga.webp" alt="Lotus &amp; Breath yoga studio logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Lotus &amp; Breath</h3>
+                <p class="tile-meta">Concept · Yoga studio · <time>Aug 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A line-drawn lotus with soft breath lines below it. No words needed: light and quiet, like the studio itself.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #e6f7f8">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/20-paws-and-bubbles.webp" alt="Paws &amp; Bubbles Pet Grooming Spa logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Paws &amp; Bubbles</h3>
+                <p class="tile-meta">Concept · Pet grooming · <time>Sep 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A happy pup surrounded by bubbles, with rounded type that feels friendly to kids and pet owners alike.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f2f2f0">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/21-aperture-photo-studio.webp" alt="Aperture Photography Studio logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Aperture</h3>
+                <p class="tile-meta">Concept · Photography studio · <time>Sep 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>Shutter blades around a red centre, like looking through a lens, with spaced-out lettering for a gallery feel.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1f3a2e">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/22-hop-hollow-brewing.webp" alt="Hop Hollow Brewing Company logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Hop Hollow</h3>
+                <p class="tile-meta">Concept · Brewery · <time>Oct 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A hop cone framed in an arched window, in deep green and cream, ready for cans, tap handles and merch.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffffff">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/23-flowright-plumbing.webp" alt="FlowRight Plumbing and Heating logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>FlowRight</h3>
+                <p class="tile-meta">Concept · Plumbing &amp; heating · <time>Oct 2026</time></p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A check mark made from a pipe and a water drop, so “done right” and “plumbing” show up in one simple mark.</p></div>
+          </article>
+      </template>
+      <!-- hidden for now, until there are images to show:
+        Character design (character sheet and concept art) and Brand identity
+        (logo, colours and fonts). Copy any logo tile above to bring them back. -->
 
     </section>
 
@@ -443,7 +662,7 @@
     <section class="section split">
       <div>
         <h2>My story</h2>
-        <p>I started with pencil, paper and paint. Since then I've picked up digital art, photography, filming, photo and video editing, graphic design and character design.</p>
+        <p>I started with pencil, paper and paint. Since then I've picked up digital art, photography, photo editing, graphic design, character design and web design.</p>
         <p>Building my own website showed me how much good design can do for a business. Now I really enjoy helping local business owners look as good as the work they do. I'm always looking back at my past work to see what I can do better, and I get a lot of my ideas from music and film.</p>
         <p>I'll be studying Media and Arts at Sheridan College. I want to keep getting better as an artist, grow this freelance business and one day work in film and TV.</p>
       </div>
@@ -462,22 +681,9 @@
     <section class="section">
       <h2>Experience</h2>
       <ol class="timeline">
-        <li><span class="when">2026 to now</span><strong>Freelance artist &amp; designer</strong><span>Websites, logos, artwork and videos for clients, plus my own projects.</span></li>
+        <li><span class="when">2026 to now</span><strong>Freelance artist &amp; designer</strong><span>Websites, logos and artwork for clients, plus my own projects.</span></li>
         <li><span class="when">2026</span><strong>Dexign Matter Studios</strong><span>Filmed and edited videos for an interior design studio.</span></li>
       </ol>
-    </section>
-
-    <section class="page-block">
-      <div class="photo-row">
-          <figure class="picbox ">
-            <div class="thumb t9"></div>
-            <!-- EDIT: My tools and sketchbook. Use images/about-tools.jpg -->
-          </figure>
-          <figure class="picbox ">
-            <div class="thumb t2"></div>
-            <!-- EDIT: A piece in progress. Use images/about-process.jpg -->
-          </figure>
-      </div>
     </section>
 
     <section class="section">
@@ -492,7 +698,8 @@
     <section class="section">
       <h2>What I use</h2>
       <ul class="chips" style="margin-top:1rem">
-        <li>Pencil, pen &amp; paper</li><li>Acrylic painting</li><li>Procreate</li><li>Adobe Photoshop</li><li>Adobe After Effects</li><li>Blender 3D</li><li>Visual Studio Code</li><li>iPhone 17 (photo &amp; video)</li><li>Video editing</li><li>Colour grading</li><li>Web design</li>
+        <li>Web design</li><li>Visual Studio Code</li><li>Adobe Photoshop</li><li>Procreate</li><li>Blender 3D</li><li>Acrylic painting</li><li>Pencil, pen &amp; paper</li><li>iPhone 17 (photography)</li>
+        <!-- VIDEO: hidden for now <li>Adobe After Effects</li><li>Video editing</li><li>Colour grading</li> -->
       </ul>
     </section>
 
@@ -502,15 +709,15 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Maxim Antonovich · Art, design &amp; video</span>
+    <span>© <span id="year"></span> Maxim Antonovich · Websites, art &amp; design</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility.html" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js"></script>
-  <script src="a11y.js"></script>
-  <script src="work.js"></script>
+  <script src="script.js?v=3.5.5"></script>
+  <script src="a11y.js?v=3.5.5"></script>
+  <script src="work.js?v=3.5.5"></script>
 </body>
 </html>

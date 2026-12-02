@@ -9,15 +9,18 @@ const PATTERNS = {
   // browser windows: one big landscape with a stepped column beside it
   web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
   // gallery wall: staggered portraits and canvases
-  art:    [[0,0,4,6], [4,0,5,4], [9,0,3,3], [9,3,3,5], [4,4,5,7], [0,6,4,3], [0,9,4,4], [9,8,3,5], [4,11,5,2]],
+  // gallery wall: portrait and landscape frames that suit posters and photos
+  art:    [[0,0,5,7], [5,0,7,5], [5,5,3,4], [8,5,4,3], [0,7,5,6], [8,8,4,5], [5,9,3,4]],
   // design board: a big centrepiece framed by small squares
-  design: [[3,0,6,6], [0,0,3,3], [0,3,3,3], [9,0,3,4], [9,4,3,2], [0,6,5,4], [5,6,3,4], [8,6,4,4]],
+  design: [[0,0,6,6], [6,0,3,3], [9,0,3,3], [6,3,3,3], [9,3,3,3], [0,6,4,4], [4,6,4,4], [8,6,4,4]],
 };
 const GAP = 14;          // px between tiles
 const SHIFT_EVERY = 0; // ms between tiles trading places on their own (0 = never: the grid stays still)
 
 // phones: a two-column version with uneven heights, offset per topic
 const narrowPattern = (topic, count) => {
+  // logos are square, so on phones they sit in a simple grid of squares, two per row
+  if (topic === "design") return Array.from({ length: count }, (_, i) => [(i % 2) * 6, Math.floor(i / 2) * 6, 6, 6]);
   const heights = [4, 3, 5, 3, 4];
   const offset = Object.keys(PATTERNS).indexOf(topic);
   const cols = [5, 5]; // the first tile is full width, 5 rows tall
@@ -58,7 +61,7 @@ const layout = (wall) => {
 };
 
 const show = (topic) => {
-  if (!PATTERNS[topic]) topic = "video";
+  if (!PATTERNS[topic] || !walls.some((w) => w.dataset.topic === topic)) topic = "web";
   tabs.forEach((t) => {
     const on = t.dataset.topic === topic;
     t.classList.toggle("active", on);
@@ -66,6 +69,7 @@ const show = (topic) => {
   });
   document.querySelectorAll(".tile.active").forEach((t) => t.blur());
   walls.forEach((w) => { w.classList.remove("focusing"); w.hidden = w.dataset.topic !== topic; w.classList.remove("live"); });
+  document.querySelectorAll(".work-page [data-for]").forEach((el) => { el.hidden = el.dataset.for !== topic; });
   const wall = current();
   wall.classList.add("placed");
   layout(wall);
@@ -197,4 +201,120 @@ walls.forEach((wall) => {
       run();
     }));
   });
+});
+
+// Design and Artwork tabs: cycling walls. A few pieces are on screen; every few
+// seconds one box swaps what it shows for the next piece waiting in the wall's
+// <template> (data-pool in work.html), so they all come round in turn. Artwork
+// boxes pick a waiting piece that suits their shape. A wall holds still while
+// someone hovers over or tabs to a piece, while the tab is in the background or
+// scrolled away, and whenever its Pause button is on. Reduced motion: starts paused.
+const CYCLE_EVERY = 3200; // ms between changes
+document.querySelectorAll(".mosaic[data-pool]").forEach((wall) => {
+  const poolEl = document.getElementById(wall.dataset.pool);
+  const btn = document.querySelector(`.cycle-bar[data-for="${wall.dataset.topic}"] .cycle-pause`);
+  const tiles = [...wall.querySelectorAll(".cycle-tile")];
+  if (!poolEl || !btn || !tiles.length) return;
+
+  // everything needed to show a piece in any box
+  const read = (t) => {
+    const frame = t.querySelector(".cycle-frame").cloneNode(true);
+    frame.classList.remove("is-entering", "is-leaving");
+    frame.querySelectorAll("img").forEach((im) => im.removeAttribute("loading"));
+    const main = frame.querySelector("img");
+    return {
+      frame, bg: t.style.getPropertyValue("--logo-bg"),
+      ratio: (+main.getAttribute("width") || 1) / (+main.getAttribute("height") || 1),
+      width: +main.getAttribute("width") || 1200,
+      title: t.querySelector(".tile-label h3").textContent,
+      meta: t.querySelector(".tile-meta").innerHTML,
+      desc: t.querySelector(".tile-more p").textContent,
+    };
+  };
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  const queue = shuffle([...poolEl.content.querySelectorAll(".cycle-tile")].map(read));
+  if (!queue.length) { btn.closest(".cycle-bar").querySelector("button").remove(); return; }
+  const shown = new Map(tiles.map((t) => [t, read(t)]));
+
+  // which waiting piece goes in this box: among the next few in line, the one
+  // whose shape is closest to the box's (and not too small for a big box)
+  const LOOK = wall.querySelector(".art-tile") ? 4 : 1;
+  const pick = (tile) => {
+    const boxRatio = tile.offsetWidth / Math.max(1, tile.offsetHeight);
+    const need = tile.offsetWidth * Math.min(2, devicePixelRatio || 1);
+    let best = 0, bestScore = Infinity;
+    queue.slice(0, LOOK).forEach((p, i) => {
+      const score = Math.abs(Math.log(p.ratio / boxRatio)) + (p.width < need * 0.6 ? 1 : 0) + i * 0.05;
+      if (score < bestScore) { bestScore = score; best = i; }
+    });
+    return queue.splice(best, 1)[0];
+  };
+  const warm = () => queue.slice(0, LOOK).forEach((p) => p.frame.querySelectorAll("img").forEach((im) => { new Image().src = im.getAttribute("src"); }));
+
+  const swap = async (tile) => {
+    const next = pick(tile);
+    queue.push(shown.get(tile));
+    shown.set(tile, next);
+    warm();
+    const art = tile.querySelector(".cycle-art");
+    const old = [...art.querySelectorAll(".cycle-frame:not(.is-leaving)")];
+    const frame = document.importNode(next.frame, true); // (pieces from the <template> only load once they belong to the page)
+    frame.classList.add("is-entering");
+    // a random direction: the new piece comes in from one side, the old one leaves by the other
+    const angle = Math.random() * Math.PI * 2, dist = 28; // dist: % of the box
+    const dx = (Math.cos(angle) * dist).toFixed(1), dy = (Math.sin(angle) * dist).toFixed(1);
+    const tilt = ((Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 4)).toFixed(1); // 2 to 6 degrees
+    frame.style.setProperty("--from", `${dx}% ${dy}%`);
+    frame.style.setProperty("--from-r", `${tilt}deg`);
+    old.forEach((o) => { o.style.setProperty("--to", `${-dx}% ${-dy}%`); o.style.setProperty("--to-r", `${-tilt}deg`); });
+    await Promise.all([...frame.querySelectorAll("img")].map((im) => im.decode().catch(() => {})));
+    art.append(frame);
+    if (next.bg) tile.style.setProperty("--logo-bg", next.bg);
+    tile.classList.add("is-swapping");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      frame.classList.remove("is-entering");
+      old.forEach((o) => o.classList.add("is-leaving"));
+    }));
+    setTimeout(() => { // the name changes while its label is faded out
+      tile.querySelector(".tile-label h3").textContent = next.title;
+      tile.querySelector(".tile-meta").innerHTML = next.meta;
+      tile.querySelector(".more-title").textContent = next.title;
+      tile.querySelector(".more-meta").textContent = tile.querySelector(".tile-meta").textContent;
+      tile.querySelector(".tile-more p").textContent = next.desc;
+      tile.classList.remove("is-swapping");
+    }, 350);
+    setTimeout(() => old.forEach((o) => o.remove()), 1200);
+  };
+
+  // which box changes next: every box once per round, in a new order each round,
+  // never the same box twice in a row
+  let order = [], last = null;
+  const nextTile = () => {
+    if (!order.length) { order = shuffle([...tiles]); if (order[0] === last && order.length > 1) order.push(order.shift()); }
+    return (last = order.shift());
+  };
+
+  let paused = reduceMotion;
+  const setPaused = (p) => {
+    paused = p;
+    btn.setAttribute("aria-pressed", String(p));
+    btn.querySelector(".cycle-pause-text").textContent = p ? "Play" : "Pause";
+  };
+  setPaused(paused);
+  btn.addEventListener("click", () => setPaused(!paused));
+
+  const held = () => paused || document.hidden || wall.hidden || !wallOnScreen ||
+    !!wall.querySelector(".tile.active, .tile:hover") || wall.contains(document.activeElement);
+
+  // a simple clock that only counts while nothing is holding it, so a hover
+  // pauses the countdown and it carries on from the same point afterwards
+  const STEP = 100;
+  let elapsed = 0;
+  warm();
+  setInterval(() => {
+    if (held()) return;
+    elapsed += STEP;
+    if (elapsed >= CYCLE_EVERY) { elapsed = 0; swap(nextTile()); }
+    btn.style.setProperty("--p", (elapsed / CYCLE_EVERY).toFixed(3));
+  }, STEP);
 });
