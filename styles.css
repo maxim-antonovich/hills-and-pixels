@@ -935,7 +935,9 @@ body:has(.work-page) { overflow-x: clip; }
 .ex-clear .ex-mark { align-self: center; padding-left: 1.2rem; font: 700 min(10.3cqw, 16.4cqh) "Inter Tight", sans-serif; color: #111; letter-spacing: -.04em; }
 .ex-clear .ex-blocks { position: absolute; left: calc(22% + 1.2rem); right: 1.2rem; bottom: 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ex-clear .ex-blocks i { height: 26px; background: #f2f4f7; }
-.ex-clear .ex-blocks i:first-child { background: #0057ff; }
+/* the blue cross logo, beside the name */
+.ex-clear .ex-mark::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .25em; background: #0057ff;
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
 
 .ex-smile { background: #fff6ef; }
 .ex-smile .ex-mark { font: 600 min(12.1cqw, 19.4cqh) "Fredoka", sans-serif; color: #2d1e40; }

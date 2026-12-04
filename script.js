@@ -102,6 +102,76 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   });
 }
 
+// Selected work: a new random set on every load, taken from the Work page like the
+// featured stack. Each tab gets 3 pieces, and Favourites shows one of each kind.
+// The cards written in index.html stay if the Work page can't be read (for
+// example when the file is opened straight from your computer).
+const shuffleSelectedWork = async () => {
+  if (location.protocol === "file:") return;
+  let doc;
+  try {
+    const res = await fetch("work.html");
+    if (!res.ok) return;
+    doc = new DOMParser().parseFromString(await res.text(), "text/html");
+  } catch { return; }
+
+  const tilesFor = (topic, poolId) => [
+    ...doc.querySelectorAll(`.mosaic[data-topic="${topic}"] .tile`),
+    ...(doc.getElementById(poolId)?.content.querySelectorAll(".tile") || []),
+  ];
+  const kinds = {
+    web: { tiles: tilesFor("web"), picture: ".ex-preview" },
+    art: { tiles: tilesFor("art", "art-pool"), picture: "img", link: ["work.html?tab=art&go=work", "See all artwork"] },
+    design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["work.html?tab=design&go=work", "See all logos"] },
+  };
+  const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
+
+  Object.entries(kinds).forEach(([type, kind]) => {
+    const cards = [...document.querySelectorAll(".grid .card")].filter((c) => c.dataset.type.split(" ").includes(type));
+    const pool = kind.tiles.filter((t) => t.querySelector(`.tile-media ${kind.picture}`));
+    if (pool.length < cards.length) return;
+    for (let i = pool.length - 1; i > 0; i--) {
+      const k = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[k]] = [pool[k], pool[i]];
+    }
+    cards.forEach((card, i) => {
+      const tile = pool[i];
+      const picture = document.importNode(tile.querySelector(`.tile-media ${kind.picture}`), true);
+      let media = picture;
+      if (type === "web") picture.classList.add("thumb");
+      if (type === "art") {
+        media = Object.assign(document.createElement("div"), { className: "thumb art-thumb" });
+        media.append(picture);
+      }
+      if (type === "design") {
+        picture.className = "logo-img";
+        picture.style.setProperty("--logo-bg", tile.style.getPropertyValue("--logo-bg"));
+      }
+      card.querySelector(".card-media > *, :scope > .thumb, :scope > img").replaceWith(media);
+
+      const [href, label] = kind.link ||
+        [tile.querySelector(".desc-link").getAttribute("href"), "View example"];
+      const desc = card.querySelector(".card-desc");
+      desc.firstChild.textContent = `${text(tile, ".tile-more p")} `;
+      const button = desc.querySelector(".desc-btn") || desc.appendChild(Object.assign(document.createElement("a"), { className: "desc-btn" }));
+      button.setAttribute("href", href);
+      button.textContent = label;
+
+      const body = card.querySelector(".card-body");
+      body.querySelector("h3").textContent = text(tile, ".tile-label h3");
+      body.querySelector("p").textContent = text(tile, ".tile-meta");
+      const link = body.querySelector(".card-link") || body.appendChild(Object.assign(document.createElement("a"), { className: "card-link" }));
+      link.setAttribute("href", href);
+      link.textContent = `${label} →`;
+
+      card.dataset.type = i === 0 ? `${type} fav` : type; // the first of each kind is a favourite
+    });
+  });
+  // show the right cards for whichever tab is open by now
+  showCategory(document.querySelector(".filter.active"), false);
+};
+if (viewMore) shuffleSelectedWork();
+
 // Booking form
 const form = document.getElementById("booking");
 const status = form?.querySelector(".form-status");

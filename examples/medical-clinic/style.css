@@ -171,7 +171,8 @@ p { margin: 0; }
   border-right: 1px solid var(--line); background: var(--white); overflow-y: auto;
 }
 .logo { display: flex; align-items: flex-start; gap: .75rem; text-decoration: none; font: 700 1.35rem/1.05 var(--head); letter-spacing: -.04em; }
-.logo-mark { width: 1.6rem; height: 1.6rem; background: var(--blue); flex: none; margin-top: .1rem; }
+.logo-mark { width: 1.6rem; height: 1.6rem; background: var(--blue); flex: none; margin-top: .1rem; /* cut into a medical cross */
+  clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
 .menu-toggle { display: none; }
 .side-body { display: flex; flex-direction: column; flex: 1; margin-top: 3rem; }
 .side nav { display: grid; border-top: 1px solid var(--ink); }
