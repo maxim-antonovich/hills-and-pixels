@@ -1,6 +1,4 @@
 // CHROMEJOB: interactions
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /* ---------- before / after squeegee wipe ---------- */
 const wipe = document.querySelector(".wipe");
@@ -24,27 +22,6 @@ wipe.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
 wipe.addEventListener("pointerup", () => { dragging = false; });
 wipe.addEventListener("pointercancel", () => { dragging = false; });
 range.addEventListener("input", () => { wipe.classList.remove("idle"); setX(Number(range.value)); });
-
-/* ---------- package cards tilt toward the mouse ---------- */
-if (finePointer && !calm) {
-  document.querySelectorAll(".pkg").forEach((card) => {
-    const inner = card.querySelector(".pkg-in");
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.classList.add("tilting");
-      card.style.setProperty("--ry", `${(x - 0.5) * 16}deg`);
-      card.style.setProperty("--rx", `${(0.5 - y) * 14}deg`);
-      inner.style.setProperty("--gx", `${x * 100}%`);
-      inner.style.setProperty("--gy", `${y * 100}%`);
-    });
-    card.addEventListener("pointerleave", () => {
-      card.classList.remove("tilting");
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
-    });
-  });
-}
 
 /* choosing a package fills in the booking form */
 const pkgSelect = document.getElementById("pkg-select");

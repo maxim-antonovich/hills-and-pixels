@@ -3,7 +3,6 @@ Photos for GLOSSBOSS
 Save each photo here with exactly this file name. It shows up on the page automatically.
 Use photos you have the rights to (your own, or free stock from sites like Unsplash or Pexels).
 
-hero.jpg       Water beading on glossy black car paint, macro       Search: "water beading black car paint macro"
 before.jpg     A dirty, dusty, muddy car                            Search: "dirty muddy car before detailing"
 after.jpg      The SAME car, spotless (same angle as before.jpg)   Search: "clean glossy car detailing after"
 foam.jpg       Car covered in thick snow foam                       Search: "snow foam car wash"

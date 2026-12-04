@@ -22,16 +22,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); menuBtn.focus(); }
 });
 
-/* ---------- hero parallax: the word drifts slower than the page, the car a touch ---------- */
+/* ---------- hero parallax: the word drifts slower than the page ---------- */
 const word = document.querySelector(".hero-word");
-const car = document.querySelector(".hero-car");
 if (!calm) {
   let ticking = false;
   const move = () => {
     ticking = false;
     const y = Math.min(scrollY, innerHeight * 1.2);
     word.style.setProperty("--py", `${y * 0.35}px`);
-    car.style.setProperty("--cy", `${y * -0.08}px`);
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
 }

@@ -328,7 +328,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   /* the hover tilt is written by script.js only while it's moving, so cards
      at rest are flat and need no extra graphics layer */
   transform-origin: 50% 0;
-  transition: scale .7s var(--ease), filter .5s var(--ease), opacity .5s var(--ease),
+  transition: scale .7s var(--ease), opacity .5s var(--ease),
               box-shadow .5s var(--ease), border-color .3s, --spec .5s var(--ease);
 }
 .card:hover { scale: 1.02; }
@@ -618,10 +618,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .mosaic .tile { --pop: 1.08; }
 .mosaic.live .tile {
   transition: left 1.1s var(--ease), top 1.1s var(--ease), width 1.1s var(--ease), height 1.1s var(--ease),
-              scale .7s var(--ease), filter .5s var(--ease), opacity .5s var(--ease),
+              scale .7s var(--ease), opacity .5s var(--ease),
               box-shadow .5s var(--ease), border-color .3s;
 }
-.mosaic.focusing .tile:not(.active) { filter: blur(1.5px); opacity: .72; scale: .985; }
+.mosaic.focusing .tile:not(.active) { opacity: .72; scale: .985; }
+/* the blur goes on what's inside the tile's clipped boxes, not on the tile itself:
+   blurring the whole tile can leave a purple line around its edges */
+.mosaic .tile-media > *, .mosaic .tile-label { transition: filter .5s var(--ease), scale .7s var(--ease); }
+.mosaic.focusing .tile:not(.active) :is(.tile-media > *, .tile-label) { filter: blur(1.5px); }
 .mosaic .tile.active {
   z-index: 3; scale: var(--pop); border-color: var(--glass-edge-hover);
   box-shadow:
@@ -866,6 +870,9 @@ body:has(.work-page) { overflow-x: clip; }
 
 /* ---------- WEBSITE EXAMPLES PAGE ---------- */
 
+.ex-note { max-width: 60ch; margin: 1.25rem 0 0; color: var(--muted); }
+.ex-note a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.ex-note a:hover { color: var(--accent); }
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
 .ex-card {
   display: flex; flex-direction: column; text-decoration: none; color: inherit;
@@ -908,12 +915,10 @@ body:has(.work-page) { overflow-x: clip; }
 .ex-car .ex-mark { font: 800 min(16.8cqw, 26.9cqh) "Unbounded", sans-serif; color: #c9ccd1; filter: url(#outline); letter-spacing: .02em; }
 .ex-car .ex-line { position: absolute; left: 12%; right: 12%; bottom: 22%; height: 2px; background: linear-gradient(90deg, transparent, #ff5a1f, transparent); }
 
-.ex-gloss { background: radial-gradient(70% 90% at 50% 120%, #8a5cff55, transparent 60%), #050505; }
-.ex-gloss .ex-mark {
-  font: 400 min(8.9cqw, 14.2cqh) "Michroma", sans-serif; letter-spacing: .04em;
-  background: linear-gradient(100deg, #00e5ff, #8a5cff 50%, #ff4fd8); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.ex-gloss .ex-pill { position: absolute; top: 12%; width: 46%; height: 12%; border-radius: 99px; border: 1px solid #ffffff33; background: #ffffff12; }
+.ex-gloss { background: #050505; }
+.ex-gloss .ex-mark { font: 400 min(8.9cqw, 14.2cqh) "Michroma", sans-serif; letter-spacing: .04em; color: #fff; }
+.ex-gloss .ex-pill { position: absolute; top: 12%; width: 46%; height: 12%; border-radius: 6px; border: 1px solid #ffffff24; background: #111a13; }
+.ex-gloss .ex-pill::after { content: ""; position: absolute; right: 4%; top: 18%; bottom: 18%; width: 24%; border-radius: 4px; background: #ffe42e; }
 
 .ex-vela { background: #f4efe6; color: #1b1b1b; place-items: start; padding: 1.4rem 1.6rem; }
 .ex-vela .ex-mark { font: italic 500 min(20.5cqw, 32.9cqh) "Fraunces", serif; letter-spacing: -.03em; }
