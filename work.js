@@ -8,9 +8,6 @@ const PATTERNS = {
   video:  [[0,0,12,5], [0,5,7,4], [7,5,5,4], [0,9,3,5], [3,9,6,5], [9,9,3,5]],
   // browser windows: one big landscape with a stepped column beside it
   web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
-  // gallery wall: staggered portraits and canvases
-  // gallery wall: portrait and landscape frames that suit posters and photos
-  art:    [[0,0,5,7], [5,0,7,5], [5,5,3,4], [8,5,4,3], [0,7,5,6], [8,8,4,5], [5,9,3,4]],
   // design board: a big centrepiece framed by small squares
   design: [[0,0,6,6], [6,0,3,3], [9,0,3,3], [6,3,3,3], [9,3,3,3], [0,6,4,4], [4,6,4,4], [8,6,4,4]],
 };
@@ -203,10 +200,9 @@ walls.forEach((wall) => {
   });
 });
 
-// Design and Artwork tabs: cycling walls. A few pieces are on screen; every few
+// Design tab: a cycling wall. A few pieces are on screen; every few
 // seconds one box swaps what it shows for the next piece waiting in the wall's
-// <template> (data-pool in work.html), so they all come round in turn. Artwork
-// boxes pick a waiting piece that suits their shape. A wall holds still while
+// <template> (data-pool in work.html), so they all come round in turn. A wall holds still while
 // someone hovers over or tabs to a piece, while the tab is in the background or
 // scrolled away, and whenever its Pause button is on. Reduced motion: starts paused.
 const CYCLE_EVERY = 3200; // ms between changes
@@ -221,11 +217,8 @@ document.querySelectorAll(".mosaic[data-pool]").forEach((wall) => {
     const frame = t.querySelector(".cycle-frame").cloneNode(true);
     frame.classList.remove("is-entering", "is-leaving");
     frame.querySelectorAll("img").forEach((im) => im.removeAttribute("loading"));
-    const main = frame.querySelector("img");
     return {
       frame, bg: t.style.getPropertyValue("--logo-bg"),
-      ratio: (+main.getAttribute("width") || 1) / (+main.getAttribute("height") || 1),
-      width: +main.getAttribute("width") || 1200,
       title: t.querySelector(".tile-label h3").textContent,
       meta: t.querySelector(".tile-meta").innerHTML,
       desc: t.querySelector(".tile-more p").textContent,
@@ -236,23 +229,13 @@ document.querySelectorAll(".mosaic[data-pool]").forEach((wall) => {
   if (!queue.length) { btn.closest(".cycle-bar").querySelector("button").remove(); return; }
   const shown = new Map(tiles.map((t) => [t, read(t)]));
 
-  // which waiting piece goes in this box: among the next few in line, the one
-  // whose shape is closest to the box's (and not too small for a big box)
-  const LOOK = wall.querySelector(".art-tile") ? 4 : 1;
-  const pick = (tile) => {
-    const boxRatio = tile.offsetWidth / Math.max(1, tile.offsetHeight);
-    const need = tile.offsetWidth * Math.min(2, devicePixelRatio || 1);
-    let best = 0, bestScore = Infinity;
-    queue.slice(0, LOOK).forEach((p, i) => {
-      const score = Math.abs(Math.log(p.ratio / boxRatio)) + (p.width < need * 0.6 ? 1 : 0) + i * 0.05;
-      if (score < bestScore) { bestScore = score; best = i; }
-    });
-    return queue.splice(best, 1)[0];
-  };
+  // the next logo in line
+  const LOOK = 1;
+  const pick = () => queue.shift();
   const warm = () => queue.slice(0, LOOK).forEach((p) => p.frame.querySelectorAll("img").forEach((im) => { new Image().src = im.getAttribute("src"); }));
 
   const swap = async (tile) => {
-    const next = pick(tile);
+    const next = pick();
     queue.push(shown.get(tile));
     shown.set(tile, next);
     warm();

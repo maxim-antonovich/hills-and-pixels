@@ -84,11 +84,11 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   showCategory(document.querySelector(".filter.active"), false);
 
   // Clicking a card's picture opens the matching page: websites go to Examples,
-  // videos, artwork and design open that tab of the Portfolio. It uses the same
+  // videos and design open that tab of the Portfolio. It uses the same
   // address as each tab's "View more" link (data-more on the tab buttons)
   const moreFor = {};
   document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
-  const names = { video: "videos", art: "artwork", design: "design work" };
+  const names = { video: "videos", design: "design work" };
   document.querySelectorAll(".grid .card").forEach((card) => {
     const type = card.dataset.type.split(" ").find((t) => t !== "fav");
     const media = card.querySelector(":scope > .thumb, :scope > img");
@@ -103,7 +103,7 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
 }
 
 // Selected work: a new random set on every load, taken from the Work page like the
-// featured stack. Each tab gets 3 pieces, and Favourites shows one of each kind.
+// featured stack. Each tab gets 3 pieces, and Favourites shows two websites and a logo.
 // The cards written in index.html stay if the Work page can't be read (for
 // example when the file is opened straight from your computer).
 const shuffleSelectedWork = async () => {
@@ -121,7 +121,6 @@ const shuffleSelectedWork = async () => {
   ];
   const kinds = {
     web: { tiles: tilesFor("web"), picture: ".ex-preview" },
-    art: { tiles: tilesFor("art", "art-pool"), picture: "img", link: ["work.html?tab=art&go=work", "See all artwork"] },
     design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["work.html?tab=design&go=work", "See all logos"] },
   };
   const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
@@ -139,10 +138,6 @@ const shuffleSelectedWork = async () => {
       const picture = document.importNode(tile.querySelector(`.tile-media ${kind.picture}`), true);
       let media = picture;
       if (type === "web") picture.classList.add("thumb");
-      if (type === "art") {
-        media = Object.assign(document.createElement("div"), { className: "thumb art-thumb" });
-        media.append(picture);
-      }
       if (type === "design") {
         picture.className = "logo-img";
         picture.style.setProperty("--logo-bg", tile.style.getPropertyValue("--logo-bg"));
@@ -164,7 +159,8 @@ const shuffleSelectedWork = async () => {
       link.setAttribute("href", href);
       link.textContent = `${label} →`;
 
-      card.dataset.type = i === 0 ? `${type} fav` : type; // the first of each kind is a favourite
+      const favourite = i === 0 || (type === "web" && i === 1); // two websites and a logo
+      card.dataset.type = favourite ? `${type} fav` : type;
     });
   });
   // show the right cards for whichever tab is open by now
@@ -512,8 +508,6 @@ const buildStack = async () => {
     desc: text(t.querySelector(".tile-more p")),
     link: linkOf(t.querySelector(".tile-more .desc-link")),
     logo: t.classList.contains("logo-tile"),
-    art: t.classList.contains("art-tile"),
-    focus: t.querySelector(".art-img")?.style.objectPosition || "",
     bg: t.style.getPropertyValue("--logo-bg").trim(),
   });
   // a card in "Selected work" on this page (used if the Work page can't be read)
@@ -528,8 +522,6 @@ const buildStack = async () => {
       .filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(" ").trim(),
     link: linkOf(c.querySelector(".card-body .card-link")),
     logo: !!c.querySelector("img.logo-img"),
-    art: !!c.querySelector(".art-thumb"),
-    focus: c.querySelector(".art-img")?.style.objectPosition || "",
     bg: c.querySelector("img.logo-img")?.style.getPropertyValue("--logo-bg").trim() || "",
   });
 
@@ -561,9 +553,9 @@ const buildStack = async () => {
     const key = p.img || p.poster || p.thumb;
     if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
   };
-  // one of each kind (a website, a logo and a piece of artwork) when there are all three
-  const kind = (p) => (p.logo ? "logo" : p.art ? "art" : "web");
-  ["web", "logo", "art"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
+  // one of each kind (a website and a logo) when there are both
+  const kind = (p) => (p.logo ? "logo" : "web");
+  ["web", "logo"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
   pool.forEach(take);
   for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
   picks.sort(() => Math.random() - 0.5); // so the same kind isn't always the front card
@@ -575,20 +567,15 @@ const buildStack = async () => {
     return e;
   };
   const makeCard = (p) => {
-    const card = el("article", "tile stack-card" + (p.logo ? " logo-card" : p.art ? " art-card" : ""));
+    const card = el("article", "tile stack-card" + (p.logo ? " logo-card" : ""));
     const media = el("div", "tile-media");
-    if (p.img && p.art) { // artwork: fills the card, keeping its focus point in view
-      const box = el("div", "art-thumb"), img = el("img", "art-img");
-      img.src = p.img; img.alt = p.alt || ""; img.style.objectPosition = p.focus;
-      box.append(img); media.append(box);
-    } else if (p.img) {
+    if (p.img) {
       const img = el("img"); img.src = p.img; img.alt = p.alt || "";
       if (p.logo) { img.className = "logo-img"; img.style.setProperty("--logo-bg", p.bg); }
       media.append(img);
     } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
     if (p.logo && !p.link) p.link = { href: "work.html?tab=design&go=work", text: "See all logos →" };
-    if (p.art && !p.link) p.link = { href: "work.html?tab=art&go=work", text: "See all artwork →" };
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
     info.append(label);

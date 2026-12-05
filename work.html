@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Portfolio | Maxim Antonovich, Web Designer</title>
-  <meta name="description" content="Websites, artwork and design I've made for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <meta name="description" content="Websites and logo design I've made for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css?v=3.5.6">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
@@ -51,13 +51,13 @@
       <div>
         <p class="eyebrow">Portfolio · Nice to meet you</p>
         <h1>Hi, I'm Maxim</h1>
-        <p>I'm an artist and designer from Halton Hills, Ontario. I make websites, logos and artwork for small businesses and creative people. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
+        <p>I'm a web and graphic designer from Halton Hills, Ontario. I make websites and logos for small businesses and creative people. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
       </div>
     </section>
 
     <!-- PORTFOLIO -->
     <section class="work-page" id="work">
-      <p class="eyebrow">Projects · Websites, artwork &amp; design</p>
+      <p class="eyebrow">Projects · Websites &amp; design</p>
       <h2>My work</h2>
       <p class="services-intro" style="margin-bottom:1.75rem">See something you like? Tell me when we talk. Showing me what you like is the easiest way to explain what you want, even if you can't put it into words.</p>
       <div class="section-head">
@@ -66,7 +66,6 @@
           <button class="filter active" type="button" data-topic="video" aria-pressed="true">Videos</button>
           -->
           <button class="filter active" type="button" data-topic="web" aria-pressed="true">Websites</button>
-          <button class="filter" type="button" data-topic="art" aria-pressed="false">Artwork</button>
           <button class="filter" type="button" data-topic="design" aria-pressed="false">Design</button>
         </div>
       </div>
@@ -262,171 +261,6 @@
             <a class="desc-link" href="examples/contractor/index.html">View example →</a></div>
         </article>
       </div>
-
-      <!-- ARTWORK: digital art and photography. The 7 below are on screen first;
-           work.js swaps them with the ones in <template id="art-pool"> every few
-           seconds (picking pieces that suit each box's shape), and pauses while
-           someone hovers over or tabs to one.
-           EDIT: to add a piece, copy one <article> into the pool and change it
-           object-position on the <img> chooses which part stays when it's cropped. -->
-      <div class="cycle-bar" data-for="art" hidden>
-        <p><b>15 pieces</b> of digital art and photography. They change every few seconds; hover over one to pause.</p>
-        <button class="cycle-pause" type="button" aria-pressed="false"><span class="cycle-pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="10.5"/><circle class="ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="bars" d="M9.6 8.4v7.2M14.4 8.4v7.2"/><path class="play" d="M10 8.2l6 3.8-6 3.8z"/></svg></span><span class="cycle-pause-text">Pause</span></button>
-      </div>
-      <div class="mosaic" data-topic="art" data-pool="art-pool" aria-label="Artwork" hidden>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 0%" src="images/artwork/reality-exe.webp" alt="Poster of an eye watching over a city streaked with light, titled Reality.exe" width="857" height="1200"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Reality.exe</h3>
-              <p class="tile-meta">Digital · Poster series · <time>Aug 2026</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>An eye watching over a city streaked with light, styled like a glitchy magazine cover about living inside a screen.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 25% 35%" src="images/artwork/home-run-skyline.webp" alt="Bronze statue of a baseball player with arms raised, in front of Toronto&#x27;s glass towers" width="1200" height="900"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Home Run Skyline</h3>
-              <p class="tile-meta">Photography · <time>Mar 2024</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>A bronze ballplayer celebrating against Toronto’s glass towers, shot from low so the statue stands taller than the city.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 35%" src="images/artwork/steeple-at-dusk.webp" alt="A brick church steeple under a teal and orange evening sky" width="900" height="1200"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Steeple at Dusk</h3>
-              <p class="tile-meta">Photography · <time>Jun 2025</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>A brick church steeple under a dramatic teal and orange sky, with blurred edges that make it feel like a miniature.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 65% 55%" src="images/artwork/delivery-scooter.webp" alt="A delivery scooter parked at a downtown crosswalk" width="1200" height="900"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Delivery Scooter</h3>
-              <p class="tile-meta">Photography · <time>Jan 2026</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>A delivery scooter parked at a downtown crosswalk, sharp up close while the street melts into blur behind it.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 60% 45%" src="images/artwork/find-peace.webp" alt="Poster of a cyborg profile in steel and circuitry, titled Find Peace" width="857" height="1200"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Find Peace</h3>
-              <p class="tile-meta">Digital · Poster series · <time>Jun 2026</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>The first of four posters imagining ads from a future where people upgrade their bodies: a cyborg profile in steel and circuitry.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 45% 65%" src="images/artwork/locked-up.webp" alt="Two bicycles locked to posts outside glass office towers" width="960" height="1200"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Locked Up</h3>
-              <p class="tile-meta">Photography · <time>Mar 2026</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>Two bikes locked up outside glass office towers, warmed up with a vintage colour grade.</p></div>
-        </article>
-        <article class="tile cycle-tile art-tile" tabindex="0">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 40%" src="images/artwork/sunburst-facade.webp" alt="Looking up at an old brick building as the sun breaks over its roof" width="900" height="1200"></div></div>
-          <div class="tile-info">
-            <div class="tile-label">
-              <h3>Sunburst Facade</h3>
-              <p class="tile-meta">Photography · <time>Feb 2025</time></p>
-            </div>
-          </div></div>
-          <div class="tile-more"><p>Looking straight up an old brick facade as the sun breaks over the roofline, with a soft pink flare.</p></div>
-        </article>
-      </div>
-      <template id="art-pool">
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 60% 50%" src="images/artwork/washed-ashore.webp" alt="Surreal collage of a figure in a helmet half-sunk into sand, with a glowing light, waves and trees" width="1102" height="704" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Washed Ashore</h3>
-                <p class="tile-meta">Digital · Photo collage · <time>May 2024</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A dreamlike collage: a figure in a helmet half-sunk into the sand while a glowing light tears through the sea and trees.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 50%" src="images/artwork/ethereal.webp" alt="Surreal collage of a face melting into a skull and then a glowing figure" width="602" height="338" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Ethereal</h3>
-                <p class="tile-meta">Digital · Photo collage · <time>Jul 2024</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A face that melts into a skull and then into a glowing figure, layered with colour glitches and soft light.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 30% 50%" src="images/artwork/on-the-move.webp" alt="A rider dressed in black on an e-bike, riding down a sunlit road" width="1200" height="1000" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>On the Move</h3>
-                <p class="tile-meta">Photography · <time>Sep 2024</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A rider in black on an e-bike heading down a sunlit road, with a warm, faded grade like an old film still.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 70% 70%" src="images/artwork/stepped.webp" alt="A stepped modern condo building against a deep blue sky" width="900" height="1200" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Stepped</h3>
-                <p class="tile-meta">Photography · <time>Nov 2024</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A stepped condo building against a deep blue sky, framed from below so its balconies stack up like stairs.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 35% 50%" src="images/artwork/street-vendor.webp" alt="Black and white photo of a street vendor with a snack cart on a bridge" width="1200" height="900" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Street Vendor</h3>
-                <p class="tile-meta">Photography · <time>Apr 2025</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A street vendor and her snack cart on a bridge, in black and white with the city falling away behind her.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 30%" src="images/artwork/girls-trip.webp" alt="A group of women with suitcases laughing in front of a red shutter" width="1036" height="1200" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Girls’ Trip</h3>
-                <p class="tile-meta">Photography · <time>Aug 2025</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A group of women with suitcases sharing a big laugh in front of a red shutter, edited in bold red and blue.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 45%" src="images/artwork/no-longer-human.webp" alt="Poster of a robotic hand under red circles, reading This future is no longer human" width="857" height="1200" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>No Longer Human</h3>
-                <p class="tile-meta">Digital · Poster series · <time>Jul 2026</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A robotic hand under circling red lines, with retro lettering that turns a cheerful slogan into a warning.</p></div>
-          </article>
-          <article class="tile cycle-tile art-tile" tabindex="0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img class="art-img" style="object-position: 50% 20%" src="images/artwork/seeing-through-the-camera.webp" alt="Poster of a huge pixelated eye, titled Seeing Through the Camera" width="857" height="1200" loading="lazy"></div></div>
-            <div class="tile-info">
-              <div class="tile-label">
-                <h3>Seeing Through the Camera</h3>
-                <p class="tile-meta">Digital · Poster series · <time>Sep 2026</time></p>
-              </div>
-            </div></div>
-            <div class="tile-more"><p>A huge eye broken into pixels and glassy swirls: your eyes show you reality, technology shows you what it could be.</p></div>
-          </article>
-      </template>
 
       <!-- DESIGN -->
       <!-- DESIGN: concept logos. The 8 below are on screen first; work.js swaps
@@ -642,9 +476,6 @@
             <div class="tile-more"><p>A check mark made from a pipe and a water drop, so “done right” and “plumbing” show up in one simple mark.</p></div>
           </article>
       </template>
-      <!-- hidden for now, until there are images to show:
-        Character design (character sheet and concept art) and Brand identity
-        (logo, colours and fonts). Copy any logo tile above to bring them back. -->
 
     </section>
 
@@ -652,15 +483,15 @@
     <section class="section split">
       <div>
         <h2>My story</h2>
-        <p>I started with pencil, paper and paint. Since then I've picked up digital art, photography, photo editing, graphic design, character design and web design.</p>
-        <p>Building my own website showed me how much good design can do for a business. Now I really enjoy helping local business owners look as good as the work they do. I'm always looking back at my past work to see what I can do better, and I get a lot of my ideas from music and film.</p>
-        <p>I'll be studying Media and Arts at Sheridan College. I want to keep getting better as an artist, grow this freelance business and one day work in film and TV.</p>
+        <p>My focus is web design and graphic design, from full websites to logos and brand looks.</p>
+        <p>Building my own website showed me how much good design can do for a business. Now I really enjoy helping local business owners look as good as the work they do. I'm always looking back at my past work to see what I can do better, and I get a lot of my ideas from music.</p>
+        <p>I'll be studying Media and Arts at Sheridan College. I want to keep getting better as a designer and grow this freelance business.</p>
       </div>
       <div>
         <h2>Quick facts</h2>
         <ul class="facts">
           <li>Based in: Halton Hills, Ontario, Canada</li>
-          <li>Open to: freelance projects, commissions, collaborations and jobs</li>
+          <li>Open to: freelance projects, collaborations and jobs</li>
           <li>Replies: within 48 hours</li>
           <li>Languages: English, Russian</li>
           <li>Studying: Media and Arts, Sheridan College 2027</li>
@@ -671,8 +502,7 @@
     <section class="section">
       <h2>Experience</h2>
       <ol class="timeline">
-        <li><span class="when">2026 to now</span><strong>Freelance artist &amp; designer</strong><span>Websites, logos and artwork for clients, plus my own projects.</span></li>
-        <li><span class="when">2026</span><strong>Dexign Matter Studios</strong><span>Filmed and edited videos for an interior design studio.</span></li>
+        <li><span class="when">2026 to now</span><strong>Freelance web &amp; graphic designer</strong><span>Websites and logos for clients, plus my own projects.</span></li>
       </ol>
     </section>
 
@@ -688,7 +518,7 @@
     <section class="section">
       <h2>What I use</h2>
       <ul class="chips" style="margin-top:1rem">
-        <li>Web design</li><li>Visual Studio Code</li><li>Adobe Photoshop</li><li>Procreate</li><li>Blender 3D</li><li>Acrylic painting</li><li>Pencil, pen &amp; paper</li><li>iPhone 17 (photography)</li>
+        <li>Web design</li><li>Visual Studio Code</li><li>Adobe Photoshop</li>
         <!-- VIDEO: hidden for now <li>Adobe After Effects</li><li>Video editing</li><li>Colour grading</li> -->
       </ul>
     </section>
@@ -699,7 +529,7 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Maxim Antonovich · Websites, art &amp; design</span>
+    <span>© <span id="year"></span> Maxim Antonovich · Websites &amp; design</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility.html" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
