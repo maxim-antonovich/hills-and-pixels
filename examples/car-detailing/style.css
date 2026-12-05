@@ -325,7 +325,6 @@ input[type="date"] { color-scheme: dark; }
   .wipe { aspect-ratio: 4 / 5; }
   .reel .ph-cap { display: none; }
   .wipe-before figcaption { top: 3.6rem; bottom: auto; }
-  .wipe .ph-find { display: none; }
 }
 @media (max-width: 560px) {
   .pkg-grid { grid-template-columns: 1fr; }

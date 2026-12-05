@@ -361,7 +361,7 @@ main > section:not(.hero):not(.quote) { padding: clamp(4rem, 8vw, 6.5rem) var(--
 .ba { position: relative; aspect-ratio: 16 / 8; touch-action: pan-y; cursor: ew-resize; user-select: none; border: 1px solid var(--grey); }
 .ba .ph { position: absolute; inset: 0; border: 0; }
 .ba-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); background: linear-gradient(45deg, transparent 49.6%, rgb(191 197 204 / .2) 49.8% 50.2%, transparent 50.4%), #2a3340; }
-.ba-after .ph-what, .ba-after .ph-find, .ba-after code { align-self: flex-end; text-align: right; }
+.ba-after .ph-what, .ba-after code { align-self: flex-end; text-align: right; }
 .ba-lbl { position: absolute; top: 1rem; z-index: 3; padding: .2rem .6rem; font: 600 .78rem var(--mono); letter-spacing: .14em; text-transform: uppercase; background: var(--navy); border: 1px solid var(--grey); }
 .ba-lbl.l { left: 1rem; } .ba-lbl.r { right: 1rem; color: var(--yellow); border-color: var(--yellow); }
 .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--x); z-index: 4; width: 4px; translate: -50% 0; background: var(--yellow); }

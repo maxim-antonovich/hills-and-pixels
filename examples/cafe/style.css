@@ -398,7 +398,6 @@ h2 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
   .hang-grid { grid-template-columns: 1fr; }
   .polaroids { --pw: 150px; }
   .p-board { right: .6rem; }
-  .polaroids .ph-find, .p-board .ph-find { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

@@ -319,7 +319,6 @@ h2 { font-size: clamp(2.2rem, 5.5vw, 4rem); text-align: center; text-wrap: balan
 .pair-ph code { font-size: .66rem; }
 .pair figcaption { padding: .9rem .6rem .3rem; text-align: center; color: var(--plum-soft); }
 .pair figcaption b { font: 600 1.1rem var(--round); color: var(--plum); }
-.results-note { margin: 1.4rem 0 0; text-align: center; font-size: .85rem; color: var(--plum-soft); }
 
 /* ---------- PAYMENT ---------- */
 .pay { padding: clamp(3rem, 7vw, 6rem) var(--pad); max-width: 1180px; margin: 0 auto; }
