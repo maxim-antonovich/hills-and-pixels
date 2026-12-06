@@ -4,7 +4,10 @@
 (function () {
   var root = document.documentElement;
   try {
-    if (localStorage.getItem("theme") === "light") root.dataset.theme = "light";
+    // a choice made with the switch wins; otherwise follow the device's light/dark setting
+    var saved = localStorage.getItem("theme");
+    var light = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+    if (light) root.dataset.theme = "light";
     var a = JSON.parse(localStorage.getItem("a11y") || "{}");
     if (a.text && a.text !== "default") root.dataset.text = a.text;
     ["contrast", "motion", "dyslexic", "links", "cursor"].forEach(function (k) {

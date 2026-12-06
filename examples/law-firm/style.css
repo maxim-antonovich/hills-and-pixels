@@ -148,13 +148,13 @@ em { font-style: italic; }
 }
 .credit:hover { color: var(--green); }
 
-/* ---------- PLACEHOLDERS (shown in black and white) ---------- */
+/* ---------- PLACEHOLDERS ---------- */
 .ph {
   position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .1rem;
   padding: 1.2rem 1.4rem; font-size: .8rem; color: #8a867e;
-  background: linear-gradient(160deg, #2a2a28, #121211); filter: grayscale(1);
+  background: linear-gradient(160deg, #2a2a28, #121211);
 }
-.ph::after { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat; filter: grayscale(1) contrast(1.05); }
+.ph::after { content: ""; position: absolute; inset: 0; background: var(--img) center / cover no-repeat; }
 .ph-what { font: italic 400 1.05rem/1.3 var(--serif); color: #e9e4d8; }
 .ph code { font: 500 .72rem ui-monospace, Menlo, monospace; color: #cbb991; letter-spacing: .04em; }
 

@@ -818,8 +818,9 @@ document.querySelectorAll(".btn, .nav-cta").forEach((btn) => {
   });
 });
 
-// Light / dark switch. Dark is the default; the choice is remembered, and the
-// <script> in index.html's <head> applies it before the page paints.
+// Light / dark switch. It starts on the device's own light/dark setting (and follows
+// it if that changes), until the visitor uses the switch: after that their choice is
+// remembered. boot.js in each page's <head> applies it before the page paints.
 const themeToggle = document.querySelector(".theme-toggle");
 if (themeToggle) {
   const root = document.documentElement;
@@ -836,5 +837,15 @@ if (themeToggle) {
     else apply();
   });
   sync();
+
+  // no saved choice yet: follow the device when it switches between light and dark
+  const device = window.matchMedia("(prefers-color-scheme: light)");
+  device.addEventListener("change", () => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    if (saved) return;
+    if (device.matches) root.dataset.theme = "light"; else delete root.dataset.theme;
+    sync();
+  });
 }
 
