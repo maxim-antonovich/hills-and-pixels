@@ -8,10 +8,19 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Website Examples | Maxim Antonovich</title>
   <meta name="description" content="Concept homepages I designed for made-up businesses, from a café to a law firm, each in its own style, to show how a website can feel like your business.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- what shows when someone shares a link to this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxim Antonovich">
+  <meta property="og:title" content="Website Examples | Maxim Antonovich">
+  <meta property="og:description" content="Concept homepages I designed for made-up businesses, from a café to a law firm, each in its own style, to show how a website can feel like your business.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=3.5.6">
+  <link rel="stylesheet" href="styles.css?v=4.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=3.5.6"></script>
+  <script src="boot.js?v=4.1.0"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -50,13 +59,14 @@
     </section>
 
     <section class="page-block">
-      <!-- EDIT: each preview shows a screenshot automatically once you save one as
-           images/examples/<folder name>.jpg (for example images/examples/restaurant.jpg).
-           Until then it shows a small poster in that example's colours and font. -->
+      <!-- EDIT: each preview is a small poster in that example's colours and font.
+           To show a screenshot instead, save it as images/examples/<folder name>.jpg and add
+           style="--shot: url('images/examples/<folder name>.jpg')" to the preview's <div>
+           (here, and on the same example's tile in work.html). -->
       <h2 class="visually-hidden">All examples</h2>
       <div class="ex-grid">
         <a class="ex-card" href="examples/car-dealership/index.html">
-          <div class="ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-car" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
           <div class="ex-body">
@@ -68,7 +78,7 @@
         </a>
 
         <a class="ex-card" href="examples/car-detailing/index.html">
-          <div class="ex-preview ex-gloss" style="--shot: url('images/examples/car-detailing.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-gloss" aria-hidden="true">
             <span class="ex-pill"></span><span class="ex-mark">CHROMEJOB</span>
           </div>
           <div class="ex-body">
@@ -80,7 +90,7 @@
         </a>
 
         <a class="ex-card" href="examples/restaurant/index.html">
-          <div class="ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-vela" aria-hidden="true">
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
           <div class="ex-body">
@@ -92,7 +102,7 @@
         </a>
 
         <a class="ex-card" href="examples/cafe/index.html">
-          <div class="ex-preview ex-bean" style="--shot: url('images/examples/cafe.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-bean" aria-hidden="true">
             <span class="ex-polaroid"></span><span class="ex-mark">Little Bean</span><span class="ex-tape"></span>
           </div>
           <div class="ex-body">
@@ -104,7 +114,7 @@
         </a>
 
         <a class="ex-card" href="examples/medical-clinic/index.html">
-          <div class="ex-preview ex-clear" style="--shot: url('images/examples/medical-clinic.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-clear" aria-hidden="true">
             <span class="ex-side"></span><span class="ex-mark">Northpine</span><span class="ex-blocks"><i></i><i></i><i></i></span>
           </div>
           <div class="ex-body">
@@ -116,7 +126,7 @@
         </a>
 
         <a class="ex-card" href="examples/dental-clinic/index.html">
-          <div class="ex-preview ex-smile" style="--shot: url('images/examples/dental-clinic.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-smile" aria-hidden="true">
             <span class="ex-blob b1"></span><span class="ex-blob b2"></span><span class="ex-blob b3"></span><span class="ex-mark">Smile Club</span>
           </div>
           <div class="ex-body">
@@ -128,7 +138,7 @@
         </a>
 
         <a class="ex-card" href="examples/law-firm/index.html">
-          <div class="ex-preview ex-law" style="--shot: url('images/examples/law-firm.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-law" aria-hidden="true">
             <span class="ex-mark">Whitcombe Lyle</span><span class="ex-gold"></span><span class="ex-sub">I · II · III</span>
           </div>
           <div class="ex-body">
@@ -140,7 +150,7 @@
         </a>
 
         <a class="ex-card" href="examples/music-artist/index.html">
-          <div class="ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-vire" aria-hidden="true">
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
           <div class="ex-body">
@@ -152,7 +162,7 @@
         </a>
 
         <a class="ex-card" href="examples/contractor/index.html">
-          <div class="ex-preview ex-iron" style="--shot: url('images/examples/contractor.jpg')" aria-hidden="true">
+          <div class="ex-preview ex-iron" aria-hidden="true">
             <span class="ex-mark">IRONLINE</span><span class="ex-dim"><b>4.2 m</b></span>
           </div>
           <div class="ex-body">
@@ -178,7 +188,7 @@
     </span>
   </footer>
 
-  <script src="script.js?v=3.5.6"></script>
-  <script src="a11y.js?v=3.5.6"></script>
+  <script src="script.js?v=4.1.0"></script>
+  <script src="a11y.js?v=4.1.0"></script>
 </body>
 </html>

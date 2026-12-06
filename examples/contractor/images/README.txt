@@ -2,6 +2,7 @@ Photos for Ironline Renovations
 ===============================
 Save each photo here with exactly this file name. It shows up on the page automatically.
 Use photos you have the rights to (your own job photos are best, or free stock from Unsplash or Pexels).
+To keep the page quick to load, export them as JPEGs no wider than about 2000 px, at around 75% quality.
 
 hero.jpg       Bright, finished modern kitchen
 kitchen-2.jpg  Finished kitchen with a large island

@@ -8,10 +8,19 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Maxim Antonovich | Web Designer in Halton Hills, Ontario</title>
   <meta name="description" content="Custom websites for small businesses and creatives in Halton Hills and across Ontario, plus logo and brand design. It all starts with a free 15-minute call.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- what shows when someone shares a link to this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxim Antonovich">
+  <meta property="og:title" content="Maxim Antonovich | Web Designer in Halton Hills, Ontario">
+  <meta property="og:description" content="Custom websites for small businesses and creatives in Halton Hills and across Ontario, plus logo and brand design. It all starts with a free 15-minute call.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=3.5.6">
+  <link rel="stylesheet" href="styles.css?v=4.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=3.5.6"></script>
+  <script src="boot.js?v=4.1.0"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -62,7 +71,7 @@
 
       <!-- FEATURED WORK: 3 random projects from the Work page, as a stack of
            cards that moves on with the rotating word (script.js) -->
-      <div class="hero-stack" aria-roledescription="carousel" aria-label="Featured work">
+      <div class="hero-stack" role="region" aria-roledescription="carousel" aria-label="Featured work">
         <div class="stack-stage">
           <button class="stack-arrow prev" type="button" aria-label="Previous project">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -80,8 +89,8 @@
     <section id="services" class="section services" data-accent="yellow">
       <h2>What I can do for you</h2>
       <p class="services-intro">
-        Whether you run a café, a clinic, a trades business or an online store, or you're only
-        just getting started, the way you look is usually the first thing people notice. Here's how
+        Whether you run a café, a clinic, a trades business or an online store, or you're just
+        getting started, the way you look is usually the first thing people notice. Here's how
         I can help you make it count.
       </p>
 
@@ -146,7 +155,7 @@
       <div class="section-head">
         <h2>Some of my work</h2>
         <!-- EDIT: data-more is where "View more +" goes for each tab -->
-        <div class="filters" role="tablist">
+        <div class="filters" role="group" aria-label="Filter my work">
           <!-- panel 1: favourites, a hollow star in a circle -->
           <div class="filter-panel">
             <button class="filter filter-star active" type="button" data-filter="fav" data-more="work.html?go=work" aria-label="Favourites" aria-pressed="true">
@@ -174,7 +183,7 @@
       <div class="grid">
         <!-- WEBSITES: three of the concept sites from examples.html -->
         <article class="card" data-type="web fav">
-          <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+          <div class="thumb ex-preview ex-car" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
           <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.
@@ -187,7 +196,7 @@
           </div>
         </article>
         <article class="card" data-type="web fav">
-          <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+          <div class="thumb ex-preview ex-vela" aria-hidden="true">
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
           <p class="card-desc">A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.
@@ -200,7 +209,7 @@
           </div>
         </article>
         <article class="card" data-type="web">
-          <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+          <div class="thumb ex-preview ex-vire" aria-hidden="true">
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
           <p class="card-desc">Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.
@@ -380,10 +389,10 @@
           <label>Rough budget (optional)
             <select name="budget">
               <option>Not sure</option>
-              <option>Under $300 CAD</option>
-              <option>$300 – $800 CAD</option>
-              <option>$800 – $1,500 CAD</option>
-              <option>$1,500+ CAD</option>
+              <option>Under $500 CAD</option>
+              <option>$500 – $1,000 CAD</option>
+              <option>$1,000 – $1,500 CAD</option>
+              <option>Over $1,500 CAD</option>
             </select>
           </label>
         </div>
@@ -409,7 +418,7 @@
     </span>
   </footer>
 
-  <script src="script.js?v=3.5.6"></script>
-  <script src="a11y.js?v=3.5.6"></script>
+  <script src="script.js?v=4.1.0"></script>
+  <script src="a11y.js?v=4.1.0"></script>
 </body>
 </html>

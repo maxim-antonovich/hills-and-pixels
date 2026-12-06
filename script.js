@@ -102,18 +102,28 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   });
 }
 
+// The home page reads work.html once, for both the featured stack and Selected work.
+// Browsers won't let a page read other files when it's opened straight from your
+// computer, so this only works once the site is online.
+let workPage = null;
+const getWorkPage = () => {
+  if (!workPage) {
+    workPage = location.protocol === "file:" ? Promise.resolve(null) :
+      fetch("work.html")
+        .then((res) => (res.ok ? res.text() : null))
+        .then((html) => (html ? new DOMParser().parseFromString(html, "text/html") : null))
+        .catch(() => null);
+  }
+  return workPage;
+};
+
 // Selected work: a new random set on every load, taken from the Work page like the
 // featured stack. Each tab gets 3 pieces, and Favourites shows two websites and a logo.
 // The cards written in index.html stay if the Work page can't be read (for
 // example when the file is opened straight from your computer).
 const shuffleSelectedWork = async () => {
-  if (location.protocol === "file:") return;
-  let doc;
-  try {
-    const res = await fetch("work.html");
-    if (!res.ok) return;
-    doc = new DOMParser().parseFromString(await res.text(), "text/html");
-  } catch { return; }
+  const doc = await getWorkPage();
+  if (!doc) return;
 
   const tilesFor = (topic, poolId) => [
     ...doc.querySelectorAll(`.mosaic[data-topic="${topic}"] .tile`),
@@ -185,6 +195,9 @@ form?.addEventListener("submit", async (e) => {
   data.set("subject", `New consultation request from ${data.get("name")}`);
   data.set("replyto", data.get("email")); // "Reply" in your inbox goes to the visitor
 
+  // the button stays off until the message has gone, so a double click can't send it twice
+  const sendBtn = form.querySelector('button[type="submit"]');
+  sendBtn.disabled = true;
   status.textContent = "Sending…";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
@@ -198,6 +211,8 @@ form?.addEventListener("submit", async (e) => {
     status.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
   } catch {
     status.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
+  } finally {
+    sendBtn.disabled = false;
   }
 });
 
@@ -526,16 +541,11 @@ const buildStack = async () => {
   });
 
   let pool = [];
-  // Browsers won't let a page read other files when it's opened straight from
-  // your computer, so this only works once the site is online
-  if (location.protocol !== "file:") {
+  const doc = await getWorkPage(); // null when the file is opened straight from your computer
+  if (doc) {
     try {
-      const res = await fetch("work.html");
-      if (res.ok) {
-        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
-        pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
-      }
+      const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
+      pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
     } catch {}
   }
   const real = (p) => p.img || p.poster;
@@ -849,3 +859,36 @@ if (themeToggle) {
   });
 }
 
+// Phones: the page links don't fit in the top bar, so a Menu button opens them,
+// with "Book a call", in a panel under the bar (see .nav-menu in styles.css)
+const navList = document.querySelector(".nav nav");
+if (navList) {
+  const menuBtn = document.createElement("button");
+  menuBtn.type = "button";
+  menuBtn.className = "nav-menu";
+  menuBtn.textContent = "Menu";
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.setAttribute("aria-controls", "nav-panel");
+  const panel = document.createElement("div");
+  panel.className = "nav-panel";
+  panel.id = "nav-panel";
+  panel.hidden = true;
+  navList.querySelectorAll(":scope > a").forEach((a) => panel.append(a.cloneNode(true)));
+  navList.append(menuBtn, panel);
+  navList.closest(".nav").classList.add("has-menu");
+  const setMenu = (open) => {
+    panel.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+  };
+  menuBtn.addEventListener("click", () => setMenu(panel.hidden));
+  panel.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !navList.contains(e.target)) setMenu(false); });
+  navList.addEventListener("focusout", (e) => {
+    if (!panel.hidden && e.relatedTarget && !navList.contains(e.relatedTarget)) setMenu(false);
+  });
+  matchMedia("(min-width: 641px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+}

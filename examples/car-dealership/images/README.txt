@@ -2,6 +2,7 @@ Photos for Apex Auto House
 ==========================
 Save each photo here with exactly this file name. It shows up on the page automatically.
 Use photos you have the rights to (your own, or free stock from sites like Unsplash or Pexels).
+To keep the page quick to load, export them as JPEGs no wider than about 2000 px, at around 75% quality.
 
 car-1.jpg    Sports sedan, three-quarter view, black background
 car-2.jpg    Luxury SUV, side profile, dark studio

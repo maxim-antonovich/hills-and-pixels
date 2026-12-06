@@ -7,11 +7,20 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Portfolio | Maxim Antonovich, Web Designer</title>
-  <meta name="description" content="Websites and logo design I've made for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <meta name="description" content="Websites and logos I've designed for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- what shows when someone shares a link to this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maxim Antonovich">
+  <meta property="og:title" content="Portfolio | Maxim Antonovich, Web Designer">
+  <meta property="og:description" content="Websites and logos I've designed for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=3.5.6">
+  <link rel="stylesheet" href="styles.css?v=4.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=3.5.6"></script>
+  <script src="boot.js?v=4.1.0"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -141,10 +150,10 @@
 
       -->
       <!-- WEBSITES -->
-      <div class="mosaic" data-topic="web" aria-label="Websites">
+      <div class="mosaic" data-topic="web" role="group" aria-label="Websites">
         <!-- these are the concept sites from examples.html; screenshots can replace the colour thumbs -->
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-car" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
           <div class="tile-info">
@@ -157,7 +166,7 @@
             <a class="desc-link" href="examples/car-dealership/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-gloss" style="--shot: url('images/examples/car-detailing.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-gloss" aria-hidden="true">
             <span class="ex-pill"></span><span class="ex-mark">CHROMEJOB</span>
           </div>
           <div class="tile-info">
@@ -166,11 +175,11 @@
               <p class="tile-meta">Car detailing · bold green and yellow</p>
             </div>
           </div></div>
-          <div class="tile-more"><p>Shiny and loud like a fresh detail job, with a before-and-after slider so customers can see the difference for themselves.</p>
+          <div class="tile-more"><p>Bold and clean, like a fresh detail job, with a before-and-after slider so customers can see the difference for themselves.</p>
             <a class="desc-link" href="examples/car-detailing/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-vela" aria-hidden="true">
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
           <div class="tile-info">
@@ -183,7 +192,7 @@
             <a class="desc-link" href="examples/restaurant/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-bean" style="--shot: url('images/examples/cafe.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-bean" aria-hidden="true">
             <span class="ex-polaroid"></span><span class="ex-mark">Little Bean</span><span class="ex-tape"></span>
           </div>
           <div class="tile-info">
@@ -196,7 +205,7 @@
             <a class="desc-link" href="examples/cafe/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-clear" style="--shot: url('images/examples/medical-clinic.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-clear" aria-hidden="true">
             <span class="ex-side"></span><span class="ex-mark">Northpine</span><span class="ex-blocks"><i></i><i></i><i></i></span>
           </div>
           <div class="tile-info">
@@ -209,7 +218,7 @@
             <a class="desc-link" href="examples/medical-clinic/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-smile" style="--shot: url('images/examples/dental-clinic.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-smile" aria-hidden="true">
             <span class="ex-blob b1"></span><span class="ex-blob b2"></span><span class="ex-blob b3"></span><span class="ex-mark">Smile Club</span>
           </div>
           <div class="tile-info">
@@ -222,7 +231,7 @@
             <a class="desc-link" href="examples/dental-clinic/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-law" style="--shot: url('images/examples/law-firm.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-law" aria-hidden="true">
             <span class="ex-mark">Whitcombe Lyle</span><span class="ex-gold"></span><span class="ex-sub">I · II · III</span>
           </div>
           <div class="tile-info">
@@ -235,7 +244,7 @@
             <a class="desc-link" href="examples/law-firm/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-vire" aria-hidden="true">
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
           <div class="tile-info">
@@ -248,7 +257,7 @@
             <a class="desc-link" href="examples/music-artist/index.html">View example →</a></div>
         </article>
         <article class="tile" tabindex="0">
-          <div class="tile-media"><div class="thumb ex-preview ex-iron" style="--shot: url('images/examples/contractor.jpg')" aria-hidden="true">
+          <div class="tile-media"><div class="thumb ex-preview ex-iron" aria-hidden="true">
             <span class="ex-mark">IRONLINE</span><span class="ex-dim"><b>4.2 m</b></span>
           </div>
           <div class="tile-info">
@@ -272,7 +281,7 @@
         <p><b>20 concept logos</b> for made-up businesses. They change every few seconds; hover over one to pause.</p>
         <button class="cycle-pause" type="button" aria-pressed="false"><span class="cycle-pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="10.5"/><circle class="ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="bars" d="M9.6 8.4v7.2M14.4 8.4v7.2"/><path class="play" d="M10 8.2l6 3.8-6 3.8z"/></svg></span><span class="cycle-pause-text">Pause</span></button>
       </div>
-      <div class="mosaic" data-topic="design" data-pool="logo-pool" aria-label="Design" hidden>
+      <div class="mosaic" data-topic="design" data-pool="logo-pool" role="group" aria-label="Design" hidden>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1c1917">
           <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200"></div></div>
           <div class="tile-info">
@@ -536,8 +545,8 @@
     </span>
   </footer>
 
-  <script src="script.js?v=3.5.6"></script>
-  <script src="a11y.js?v=3.5.6"></script>
-  <script src="work.js?v=3.5.6"></script>
+  <script src="script.js?v=4.1.0"></script>
+  <script src="a11y.js?v=4.1.0"></script>
+  <script src="work.js?v=4.1.0"></script>
 </body>
 </html>
