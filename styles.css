@@ -502,14 +502,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .footer a { transition: color .25s; }
 .footer a:hover { color: var(--accent); }
 
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .nav nav > a:not(.nav-cta) { display: none; }
 }
 
 /* phones: a Menu button opens the page links and "Book a call" in a panel under
    the top bar (script.js adds the button and the panel) */
 .nav-menu, .nav-panel { display: none; }
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .nav { gap: .75rem; }
   .nav nav { gap: .6rem; flex-wrap: nowrap; }
   .nav.has-menu nav > .nav-cta { display: none; }

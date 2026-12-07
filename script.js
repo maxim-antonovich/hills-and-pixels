@@ -890,5 +890,5 @@ if (navList) {
   navList.addEventListener("focusout", (e) => {
     if (!panel.hidden && e.relatedTarget && !navList.contains(e.relatedTarget)) setMenu(false);
   });
-  matchMedia("(min-width: 641px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+  matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 }
