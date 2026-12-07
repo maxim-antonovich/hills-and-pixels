@@ -757,18 +757,19 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   background: #0b0b0c; border: 1.5px solid var(--edge);
   translate: 0 0 0; rotate: 0deg; scale: 1;
   box-shadow: 0 30px 60px -28px var(--sh);
+  /* only moves here: a changing shadow has to be repainted on every frame */
   transition: translate .8s var(--ease), rotate .8s var(--ease), scale .8s var(--ease),
-              opacity .45s var(--ease), box-shadow .5s var(--ease), border-color .3s;
+              opacity .45s var(--ease), border-color .3s;
 }
 .stack-cards .stack-card[data-pos="1"] { translate: 4% -4.5% -60px; rotate: 3deg; scale: .95; --shade: .32; }
 .stack-cards .stack-card[data-pos="2"] { translate: 8% -9% -120px; rotate: 6deg; scale: .9; --shade: .55; }
 /* the card being shuffled follows its own path (script.js), so its glide is
    switched off; it darkens once it's behind the others */
-.stack-cards .stack-card.shuffling { transition: box-shadow .5s var(--ease), border-color .3s; }
+.stack-cards .stack-card.shuffling { transition: border-color .3s; }
 .stack-card.shuffling .tile-media::after { transition: opacity .55s var(--ease) .4s; }
 /* a still, invisible layer over the stack picks up the mouse, so the moving,
    tilting cards can't slip out from under the cursor and flicker */
-.stack-hit { position: absolute; inset: 0; z-index: 4; }
+.stack-hit { position: absolute; inset: 0; z-index: 4; touch-action: pan-y; } /* sideways swipes flip the cards (script.js) */
 /* light that follows the cursor (moved by transform, script.js) */
 .stack-card::after { display: none; }
 .stack-glare {
@@ -783,51 +784,35 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 }
 /* hover: same as the Work page. It grows a touch,
    label slides away, description rises below */
-.stack-cards .stack-card[data-pos="0"].active {
-  scale: 1.03; border-color: var(--edge-hover);
-  box-shadow:
-    0 40px 70px -24px var(--sh);
-}
+.stack-cards .stack-card[data-pos="0"].active { scale: 1.03; border-color: var(--edge-hover); }
+/* the description panel fades and slides in without the blur used elsewhere:
+   blurring inside the 3D stack is slow to draw */
+.stack-card .tile-more, .stack-card.active .tile-more { filter: none; }
 .stack-card .tile-label .tile-title { font-size: 1.05rem; }
 .stack-cards .stack-card { --tile-inner: 16.5px; } /* 18px card minus its 1.5px border */
 .stack-cards .stack-card .tile-media { border-radius: var(--tile-inner); }
 .stack-cards .stack-card:focus-visible { border-color: var(--accent); }
 
-/* arrows on both sides */
+/* arrows on both sides: solid and easy to spot, since they're how the cards move */
 .stack-arrow {
   position: absolute; top: 50%; z-index: 5; translate: 0 -50%;
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
-  border-radius: 50%; cursor: pointer; color: var(--ink);
-  background: var(--panel); border: 1px solid var(--glass-edge);
-  box-shadow: inset 0 1px 0 var(--rim);
-  transition: color .25s, border-color .25s;
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--bg); background: var(--strong);
+  box-shadow: 0 10px 24px -8px var(--sh);
+  transition: color .25s, background .25s;
 }
-.stack-arrow.prev { left: -1.4rem; }
-.stack-arrow.next { right: -1.4rem; }
-.stack-arrow svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.stack-arrow:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, var(--glass-edge)); }
+.stack-arrow.prev { left: -1.6rem; }
+.stack-arrow.next { right: -1.6rem; }
+.stack-arrow svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.stack-arrow:hover { color: #fff; background: var(--accent); }
 .stack-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-/* three dots; the current one stretches into a bar that fills up while
-   its card is showing (same length as the word cycle) */
-.stack-dots { position: relative; z-index: 1; display: flex; justify-content: center; gap: .5rem; margin-top: 1.6rem; }
-.stack-dot {
-  position: relative; width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
-  background: color-mix(in srgb, var(--ink) 25%, transparent); overflow: hidden;
-  transition: width .45s var(--ease), background .3s;
-}
-.stack-dot::before { content: ""; position: absolute; inset: -8px; } /* bigger tap area */
-.stack-dot.active { width: 2.2rem; }
-.stack-dot span { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.stack-dot.run span { animation: dot-fill var(--every, 3000ms) linear forwards; }
-.hero-stack.paused .stack-dot span { animation-play-state: paused; }
-.hero-stack.static .stack-dot.active span { transform: none; } /* reduced motion: no timer */
-@keyframes dot-fill { to { transform: scaleX(1); } }
 
 /* tablets and phones: the stack goes under the text */
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-stack { width: min(100% - 2rem, 380px); justify-self: center; margin-top: 1.5rem; } /* room for the cards behind, which sit a little to the right */
+  .stack-arrow { width: 2.75rem; height: 2.75rem; }
   .stack-arrow.prev { left: .4rem; }
   .stack-arrow.next { right: .4rem; }
 }
