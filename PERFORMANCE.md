@@ -1,5 +1,7 @@
 # Performance
 
+Work done December 7, 2026. Each group of changes is its own git commit, so any one can be undone on its own.
+
 ## The stack
 
 | | |
@@ -8,16 +10,139 @@
 | Build tool / package manager | None. No `package.json`, files are served exactly as written |
 | Hosting | GitHub Pages (remote `maxim-antonovich/my-website2`). The README also mentions Netlify |
 | Rendering | Static HTML. Small scripts add effects. The home page builds its featured cards and "Selected work" from `work.html` in the browser |
-| CSS | One shared `styles.css` (69 KB, 17 KB gzipped), plus one `style.css` per example site |
-| JavaScript | `boot.js` (theme, in `<head>`), `script.js`, `a11y.js`, `work.js` (Portfolio only). No libraries |
-| Third parties | Only Web3Forms, called when the booking form is sent. Nothing loads from other sites |
-| Fonts | Self-hosted WOFF2 with `font-display: swap`, split into Latin and Latin-extended files |
+| CSS | One shared `styles.css` (font rules included), plus one `style.css` per example site |
+| JavaScript | `boot.js` (theme, in `<head>`), `script.js`, `a11y.js`, `work.js` (Portfolio only), `examples/back-button.js` (example sites). No libraries |
+| Third parties | Web3Forms (when the booking form is sent) and Google Fonts (the home page's rotating word only) |
+| Fonts | Self-hosted WOFF2 with `font-display: swap`, except the rotating word's four fonts from Google Fonts |
 | Backend / database | None |
 
-## Phase 1 baseline (December 7, 2026)
+## Results: before and after
 
 ### How it was measured
-- **Lighthouse could not be run.** Node.js isn't installed on this Mac, and Lighthouse needs it.
+- **Tool:** Lighthouse 13 in headless Chrome.
+- **Server:** a local server set up like GitHub Pages: gzip for text files, a 10-minute cache.
+- **Conditions:** "Mobile" is Lighthouse's default: a slow 4G connection and a slowed-down phone processor. "Desktop" is its desktop preset.
+- **What the scores leave out:** they don't include GitHub's real response time.
+- **Home page:** its featured cards and "Selected work" are random on every load, so its mobile figures are the median of 5 runs.
+- **Page weight:** what downloads while the page opens, before any scrolling.
+
+**Before** = commit `c1a3586`, after the hero change and before the speed work. **After** = commit `001dadb`.
+
+| Page | Mobile score | Mobile LCP | CLS (worst of mobile/desktop) | Desktop score | Desktop LCP | Page weight |
+|---|---|---|---|---|---|---|
+| Home | 93–96 → **99–100** | 3.15 s → **1.95 s** | 0.060 → **0.003** | 100 → 100 | 0.6 s → 0.4 s | 550–660 KB → **≈300 KB** |
+| Portfolio | 65 → **94** | 4.7 s → **3.0 s** | 0.367 → **0.001** | 98 → **100** | 0.9 s → 0.6 s | 1,036 KB → **547 KB** |
+| Examples | 98 → **100** | 1.2 s → 1.2 s | 0.079 → **0.002** | 100 → 100 | 0.3 s → 0.3 s | 569 KB → **209 KB** |
+| Services | 100 → 100 | 1.2 s → 1.2 s | 0.003 → 0.001 | 100 → 100 | 0.3 s → 0.3 s | 63 KB → 63 KB |
+| Music artist | 75 → 77 | 17.1 s → **7.1 s** | 0.197 → **0.000** | 75 → **95** | 2.8 s → **1.5 s** | 4,836 KB → **1,617 KB** |
+| Restaurant | 68 → **87** | 9.8 s → **4.1 s** | 0.165 → **0.052** | 93 → **99** | 1.7 s → **0.8 s** | 2,716 KB → **569 KB** |
+| Law firm | 75 → **96** | 8.8 s → **2.8 s** | 0.012 → 0.012 | 95 → **100** | 1.5 s → **0.6 s** | 2,288 KB → **459 KB** |
+| Contractor | 100 → 100 | 1.0 s → 1.0 s | 0.001 → 0.001 | 97 → **100** | 1.3 s → **0.5 s** | 3,199 KB → **238 KB** |
+| Dental clinic | 94 → **100** | 3.1 s → **1.5 s** | 0.013 → 0.013 | 100 → 100 | 0.2 s → 0.2 s | 1,102 KB → **116 KB** |
+| Car dealership | 99 → **100** | 2.2 s → **1.7 s** | 0.008 → 0.008 | 100 → 100 | 0.5 s → 0.5 s | 729 KB → **227 KB** |
+| Car detailing | 100 → 100 | 0.9 s → 0.9 s | 0.109 → **0.022** | 97 → **100** | 0.2 s → 0.2 s | 1,387 KB → **167 KB** |
+| Café | 100 → 100 | 1.1 s → 0.9 s | 0.005 → 0.005 | 100 → 100 | 0.2 s → 0.2 s | 1,789 KB → **666 KB** |
+| Medical clinic | 100 → 100 | 1.0 s → 1.0 s | 0.014 → 0.014 | 100 → 100 | 0.2 s → 0.2 s | 554 KB → **134 KB** |
+
+- **Total Blocking Time** (how long scripts freeze the page) was 0–8 ms before and is 0–64 ms after on every page. The site's scripts are small, and none of them blocks the page long enough to matter.
+- **Example sites after a full scroll** (everything downloaded), measured in Safari's engine:
+  - music artist 4.8 MB → 3.5 MB
+  - contractor 3.2 MB → 0.77 MB
+  - restaurant 2.7 MB → 1.2 MB
+  - law firm 2.3 MB → 0.93 MB
+  - café 1.8 MB → 0.82 MB
+  - car detailing 1.4 MB → 0.45 MB
+  - dental 1.1 MB → 0.39 MB
+  - car dealership 0.73 MB → 0.29 MB
+  - medical 0.55 MB → 0.24 MB
+- **Files on disk:** example photos 17.3 MB of JPEG, plus 7.0 MB of AVIF copies (the JPEGs stay as the fallback). Main-site fonts: 1.0 MB → 0.6 MB, and most of what's left is the OpenDyslexic font, which only loads when a visitor turns it on.
+
+### Checks after the changes
+- **Pixel comparison:** every page (8 main pages, 9 example sites) was screenshotted top to bottom at 1440 px and 390 px, before and after, in Safari's engine and in Chrome, and compared pixel by pixel.
+  - The only differences: the new Google Fonts paragraph in the Privacy Policy, the random cards on the home page, and animations caught at a different moment.
+  - The restaurant's booking dropdowns had grown 3 px in Chrome; that was found this way and fixed.
+- **Hero word:** shown in its four fonts. The Google Fonts versions match the old local copies pixel for pixel.
+- **Features clicked through in Chrome:**
+  - Home: the card arrows, the light/dark switch, the rotating word and its fonts, and the booking form (it still refuses to send when empty).
+  - Phones: the Menu panel, with all five links.
+  - Portfolio: the AVIF portrait and the tiles.
+  - Example sites: photos load as you scroll, in AVIF.
+  - The dyslexia-friendly font still loads.
+- **Errors:** no script errors, blocked requests or failed downloads on any page, and no sideways scrolling.
+
+## What changed
+
+### Images
+- **Example-site photos:** all 59 now have an AVIF copy next to the JPEG.
+  - Quality 0.85: it keeps fine detail like the line hatching in the restaurant drawings, which lower settings softened.
+  - Browsers that can choose a format get the AVIF; others get the JPEG.
+- **Photos load as their section nears the screen.** They used to all download when the page opened.
+  - Photo boxes now name their picture in `data-img` (plus `data-avif`), and `examples/back-button.js` loads it when the box's section comes within a screen of view.
+  - It watches the section, not the box, so sliding galleries are ready before they slide in.
+  - Visitors with JavaScript turned off see the empty photo boxes (these are demo pages).
+- **First photo:** each example site preloads its first photo, so the top of the page isn't held up.
+- **Portfolio portrait:** a 1100 px AVIF copy (113 KB instead of 231 KB) through `<picture>`, with high download priority. It also holds its space while loading.
+- **Removed:** `examples/car-detailing/images/hero.jpg`, which nothing used.
+
+### Fonts
+- **The rotating word's fonts** (Instrument Serif, Fraunces, Bricolage Grotesque, Playfair Display) now come from Google Fonts, as you asked.
+  - Only the letters of "Websites / Graphics / Designs" are requested: 17 KB instead of 257 KB.
+  - `script.js` adds the stylesheet, so it never holds up the first paint (the first word change is 3 s in).
+  - The home page's security rule allows Google Fonts, and the Privacy Policy says that Google receives visitors' IP addresses.
+- **Preview card fonts:** the names on the small website previews use cut-down copies of their fonts in `fonts/previews` (plain English characters, one weight each): 505 KB → 144 KB.
+- **One less file blocking the first paint:** `fonts/fonts.css` was merged into the top of `styles.css`, and Space Grotesk is preloaded.
+- **No jump when fonts arrive.** While a font loads, text shows in a common system font resized to take up the same space:
+  - main site: Arial in place of Space Grotesk
+  - music artist, restaurant and car detailing: Arial Black, Courier New, Georgia or Arial, plus a capitals-sized one for the restaurant's all-caps labels
+  - This removed most of the layout shift.
+- **Phone top bar:** it keeps one height before and after the Menu button is added. It used to shrink 10 px and jolt the page.
+
+### Loading order
+- **Featured cards:** the home page starts fetching `work.html` (which the cards are built from) straight away, and the front card's image gets high priority.
+- **Prefetch on hover:** links to other pages of the site start downloading when the pointer rests on them, or a finger touches them. That works in Chrome, Edge and Firefox. Safari doesn't support it and skips it.
+
+### Smoothness (earlier the same day, plus one fix)
+- **Hero:** manual card deck. The shared 3-second clock, the countdown dots, the card-shadow animation and the blur inside the 3D stack are gone.
+- **Buttons that swell toward the cursor:** they measure themselves once per frame, not several times, and do nothing on scroll when the mouse is off the page.
+- **Portfolio:** the tile layout is recalculated at most once per frame while the window resizes.
+
+### Keeping it fast
+- **`size-check.py`:** it fails if a page's HTML, CSS or JS, a font or a photo grows past its budget, or if a photo box marked `data-avif` is missing its `.avif`. Run it with `python3 size-check.py` before putting changes online. The README says so too.
+
+## Skipped, and why
+- **Build step (minifying HTML, CSS and JS):** it would save about 8–10 KB gzipped. In return the site would need Node and a build command before every upload. That's not worth it for a hand-edited site.
+- **Bundle analysis, tree-shaking, code splitting, unused dependencies:** there's no bundler and no libraries.
+- **Framework image components, re-render tuning, hydration:** there's no framework.
+- **Third-party scripts, embeds, Partytown, video, GIFs, icon fonts:** there are none (icons are already inline SVG).
+- **Backend, database, API speed:** it's a static site.
+- **`content-visibility: auto`:** pages have fewer than 520 elements, so the gain is tiny. It could also make the scroll bar jump and break returning to your place with Back.
+- **Inlining the critical CSS:** `styles.css` is 19 KB gzipped and is shared, so it's cached from the second page on. Inlining it would make every page heavier on every visit.
+- **Smaller photo versions for phones:** on Retina iPhones the music artist's full-width photos are displayed at about 1200 px, which is their actual size. A smaller copy would only help lower-resolution phones (and the Lighthouse score), at a visible cost on iPhones.
+- **The music-artist photos stay heavy** (1.6 MB on opening, phone score 77). They are deliberately grainy, and random grain hardly compresses, even as AVIF. The real fix is a content change (see next steps).
+- **Logos:** the logos are WebP, 15–50 KB each. Converting them would save about 100 KB on Portfolio, but the logo cards are built by script in three places, so the change isn't worth the risk yet.
+- **Service worker:** it doesn't fit a small portfolio site. Repeat visits are already quick, and a service worker can serve stale pages after an update.
+- **Speculation Rules:** they would need the inline-script permission added to every page's security rule. The hover prefetch does the same job without that.
+
+## Next steps that need you
+1. **Hosting.** GitHub Pages caches every file for only 10 minutes, uses gzip (not Brotli), and doesn't allow custom headers. Moving to Cloudflare Pages or Netlify (both free) would allow:
+   - Brotli
+   - a one-year cache for fonts and images (`Cache-Control: public, max-age=31536000, immutable`; the `?v=` numbers already handle updates)
+   - a short cache for HTML
+
+   I can add the `_headers` file if you switch.
+2. **Custom domain.** When hillsandpixels.ca is connected, run Lighthouse or PageSpeed Insights on the live site. The numbers above are from a local server and don't include GitHub's real response time.
+3. **Music-artist photos.** For a faster page, save these with less grain or at a smaller size (they're shown black-and-white with extra contrast, so softer originals would still look the part). Then make new `.avif` copies.
+4. **New example photos.** Add a `.avif` copy next to each new `.jpg` and keep `data-avif` on its box, or remove `data-avif`. `size-check.py` catches a missing copy.
+5. **Optional:** convert the logos to AVIF (about 100 KB saved on Portfolio). I'd do it as a separate change.
+
+---
+
+## Appendix: Phase 1 baseline (December 7, 2026, measured in Safari's engine)
+
+This was recorded before Node.js and Lighthouse were installed; the Lighthouse "before" figures in the table above were taken afterwards, on the same version of the site.
+
+### How it was measured
+- **Lighthouse could not be run yet.** Node.js wasn't installed on this Mac, and Lighthouse needs it.
 - **Instead:** every page was loaded in WebKit, Safari's engine, from a local server.
   - Viewports: 1440×900 (desktop) and 390×844 (phone), with Retina scaling.
   - Each page was scrolled top to bottom so that anything lazy-loaded would load.
@@ -90,7 +215,10 @@ On the main site the largest files are:
 - `examples/fonts/playfair-latin.woff2`: 107 KB.
 - `fonts/bricolage-grotesque-latin.woff2`: 73 KB.
 
-## Biggest problems, ranked by expected impact
+
+## Appendix: problems found in Phase 1, ranked by expected impact
+
+What happened to each is under "What changed" and "Skipped, and why" above.
 
 1. **Example-site photos are saved at a very high quality.** They add up to about 20 MB across the 9 sites, and 4.8 MB on the music-artist page alone. Most are already about the right pixel size, so the problem is how they're compressed, not their dimensions.
    - Test with macOS's own encoder:
@@ -112,10 +240,3 @@ On the main site the largest files are:
 9. **Text can shift when fonts load.** With `font-display: swap`, headings first appear in a fallback font and move slightly when the real font arrives. Fallback size settings (`size-adjust`) would reduce that. It couldn't be measured here (WebKit doesn't report layout shift). Low–medium.
 10. **A few remaining effects cost drawing time.** The blurred word flip, the blur on non-hovered cards in "Selected work", and the highlight that follows the cursor on the cards are the leftovers. They measured smooth (60 fps) here. Low.
 
-## Not applicable to this site
-- **Bundle analysis, tree-shaking, code splitting, removing unused dependencies:** there's no bundler and no libraries; three small scripts load where they're needed.
-- **Framework image components, re-render tuning, hydration:** there's no framework.
-- **Third-party scripts, YouTube/map embeds, Partytown:** there are none.
-- **Animated GIFs, video, icon fonts:** there are none (icons are already inline SVG).
-- **Backend, database, API speed:** there are none. It's a static site.
-- **HTML rendering strategy:** pages are already static HTML.
