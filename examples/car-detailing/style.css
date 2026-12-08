@@ -92,6 +92,12 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* While the fonts above load, text shows in a common system font resized to take up
+   the same space, so nothing jumps when the real fonts arrive */
+@font-face { font-family: "Michroma Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 140.45%; ascent-override: 82.33%; descent-override: 18.91%; line-gap-override: 0.00%; }
+@font-face { font-family: "Sora Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 113.63%; ascent-override: 85.37%; descent-override: 25.52%; line-gap-override: 0.00%; }
+
+
 
 :root {
   --black: #050505;
@@ -100,8 +106,8 @@
   --panel: #111a13;
   --edge: rgb(255 255 255 / .14);
   --dim: #a7b5a6;
-  --wide: "Michroma", system-ui, sans-serif;
-  --body: "Sora", system-ui, sans-serif;
+  --wide: "Michroma", "Michroma Fallback", system-ui, sans-serif;
+  --body: "Sora", "Sora Fallback", system-ui, sans-serif;
   --pad: clamp(1rem, 4vw, 3.5rem);
 }
 

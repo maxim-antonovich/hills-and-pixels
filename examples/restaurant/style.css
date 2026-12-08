@@ -110,6 +110,13 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* While the fonts above load, text shows in a common system font resized to take up
+   the same space, so nothing jumps when the real fonts arrive */
+@font-face { font-family: "Fraunces Fallback"; src: local("Georgia"); size-adjust: 92.14%; ascent-override: 106.14%; descent-override: 27.68%; line-gap-override: 0.00%; }
+@font-face { font-family: "Work Sans Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 113.19%; ascent-override: 82.17%; descent-override: 21.47%; line-gap-override: 0.00%; }
+@font-face { font-family: "Work Sans Caps Fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 99.50%; ascent-override: 93.47%; descent-override: 24.42%; line-gap-override: 0.00%; } /* for the all-capitals labels */
+
+
 
 :root {
   --paper: #f4efe6;
@@ -121,8 +128,9 @@
   --olive: #6b6b3a;
   --rule: rgb(27 27 27 / .85);
   --hair: rgb(27 27 27 / .22);
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "Work Sans", system-ui, sans-serif;
+  --serif: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  --sans: "Work Sans", "Work Sans Fallback", system-ui, sans-serif;
+  --sans-caps: "Work Sans", "Work Sans Caps Fallback", system-ui, sans-serif; /* the all-capitals labels */
   --ease: cubic-bezier(.25, .8, .25, 1);
   --pad: clamp(1.1rem, 4.5vw, 4.5rem);
 }
@@ -146,7 +154,7 @@ em { font-style: italic; }
 /* folio line + concept credit */
 .folio {
   display: flex; justify-content: space-between; gap: 1rem; padding: .7rem var(--pad);
-  font: 500 .66rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft);
+  font: 500 .66rem var(--sans-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft);
 }
 .credit { text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .3s, color .3s; }
 .credit:hover { color: var(--tomato); border-color: var(--tomato); }
@@ -170,7 +178,7 @@ em { font-style: italic; }
 .mast-meta {
   display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0;
   border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hair);
-  font: 500 .68rem var(--sans); letter-spacing: .22em; text-transform: uppercase;
+  font: 500 .68rem var(--sans-caps); letter-spacing: .22em; text-transform: uppercase;
 }
 .mast-name {
   font: 400 clamp(6rem, 30.5vw, 34rem)/.78 var(--serif);
@@ -187,7 +195,7 @@ em { font-style: italic; }
 .issue em { color: var(--tomato); }
 .mast-bar nav { display: flex; gap: clamp(.9rem, 2.5vw, 2rem); flex-wrap: wrap; }
 .mast-bar nav a {
-  text-decoration: none; font: 500 .7rem var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  text-decoration: none; font: 500 .7rem var(--sans-caps); letter-spacing: .2em; text-transform: uppercase;
   background: linear-gradient(var(--tomato), var(--tomato)) 0 100% / 0 1px no-repeat; padding-bottom: 2px;
   transition: background-size .5s var(--ease), color .3s;
 }
@@ -195,13 +203,13 @@ em { font-style: italic; }
 
 /* ---------- SHARED ---------- */
 main > section, .back { position: relative; padding: clamp(3.5rem, 8vw, 7rem) var(--pad); }
-.kicker { margin: 0 0 1.4rem; font: 600 .7rem var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--tomato); }
+.kicker { margin: 0 0 1.4rem; font: 600 .7rem var(--sans-caps); letter-spacing: .25em; text-transform: uppercase; color: var(--tomato); }
 .page-no { font: italic 400 .95rem var(--serif); color: var(--ink-soft); }
 .sec-rule {
   display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1.2rem;
   padding-bottom: .7rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--ink);
 }
-.sec-label { font: 600 .72rem var(--sans); letter-spacing: .25em; text-transform: uppercase; }
+.sec-label { font: 600 .72rem var(--sans-caps); letter-spacing: .25em; text-transform: uppercase; }
 .sec-sub { font: 400 1rem var(--serif); color: var(--ink-soft); }
 
 /* ---------- OPENING SPREAD ---------- */
@@ -213,11 +221,11 @@ main > section, .back { position: relative; padding: clamp(3.5rem, 8vw, 7rem) va
 }
 .open-head em { display: block; padding-left: .9em; font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; color: var(--tomato); }
 .dek { max-width: 34ch; margin: 2.2rem 0 1.4rem; font: 300 clamp(1.15rem, 1.8vw, 1.45rem)/1.5 var(--serif); }
-.byline { margin: 0; font: 500 .68rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
+.byline { margin: 0; font: 500 .68rem var(--sans-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--olive); }
 .open-photo { grid-column: 8 / 13; margin: 0; }
 .ph.tall { aspect-ratio: 3 / 4.4; }
 figcaption { margin-top: .7rem; font: italic 300 .95rem/1.45 var(--serif); color: var(--ink-soft); }
-figcaption span { font: 600 .62rem var(--sans); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--tomato); margin-right: .5em; }
+figcaption span { font: 600 .62rem var(--sans-caps); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--tomato); margin-right: .5em; }
 .opening .page-no { position: absolute; left: var(--pad); bottom: 1.2rem; }
 
 /* ---------- THIS WEEK ---------- */
@@ -244,10 +252,10 @@ figcaption span { font: 600 .62rem var(--sans); font-style: normal; letter-spaci
   outline: 1px solid var(--ink); outline-offset: -10px;
   box-shadow: 0 30px 60px -40px rgb(27 27 27 / .5);
 }
-.menu-top { margin: 0; font: 500 .68rem var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--olive); }
+.menu-top { margin: 0; font: 500 .68rem var(--sans-caps); letter-spacing: .3em; text-transform: uppercase; color: var(--olive); }
 .menu-title { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; margin: .4rem 0 .6rem; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
 .menu-note { margin: 0 auto 2rem; max-width: 32ch; font: italic 300 .95rem var(--serif); color: var(--ink-soft); }
-.course { display: flex; align-items: center; gap: 1rem; margin: 2.4rem 0 1.1rem; font: 600 .74rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--tomato); }
+.course { display: flex; align-items: center; gap: 1rem; margin: 2.4rem 0 1.1rem; font: 600 .74rem var(--sans-caps); letter-spacing: .32em; text-transform: uppercase; color: var(--tomato); }
 .course::before, .course::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
 .dishes { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; text-align: left; }
 .dishes li { display: flex; align-items: baseline; gap: .5rem; }
@@ -289,7 +297,7 @@ figcaption span { font: 600 .62rem var(--sans); font-style: normal; letter-spaci
 .card-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 1.6rem; font: italic 400 1.5rem var(--serif); }
 .card-head span { font: 500 .66rem var(--sans); letter-spacing: .2em; color: var(--ink-soft); font-style: normal; }
 .line { display: flex; align-items: baseline; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--hair); }
-.line span { flex: none; font: 500 .7rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.line span { flex: none; font: 500 .7rem var(--sans-caps); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .line input, .line select {
   flex: 1; min-width: 0; border: 0; background: transparent; padding: .2rem 0; color: var(--ink);
   font: italic 400 1.25rem var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: #26345e;
@@ -303,7 +311,7 @@ input[type="date"] { color-scheme: light; }
 .card button {
   margin-top: 2rem; padding: .9rem 1.6rem; cursor: pointer;
   background: var(--ink); color: var(--paper); border: 0;
-  font: 500 .72rem var(--sans); letter-spacing: .24em; text-transform: uppercase;
+  font: 500 .72rem var(--sans-caps); letter-spacing: .24em; text-transform: uppercase;
   transition: background .4s var(--ease), letter-spacing .5s var(--ease);
 }
 .card button:hover { background: var(--tomato); letter-spacing: .3em; }
@@ -311,7 +319,7 @@ input[type="date"] { color-scheme: light; }
 .stamp {
   position: absolute; right: 1.6rem; top: 4.2rem; padding: .35rem .9rem; rotate: 9deg;
   border: 2px solid var(--tomato); color: var(--tomato); border-radius: 4px;
-  font: 600 .8rem var(--sans); letter-spacing: .3em; text-transform: uppercase;
+  font: 600 .8rem var(--sans-caps); letter-spacing: .3em; text-transform: uppercase;
   display: none; /* only appears (stamped down) once the card is sent */
 }
 .sent .line, .sent .pair, .sent button { display: none; }
@@ -326,15 +334,15 @@ input[type="date"] { color-scheme: light; }
 .back-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
 .back-photo { margin: 0; }
 .back-photo .ph { aspect-ratio: 4 / 3; }
-.back-col h3 { font: 600 .7rem var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--tomato); margin: 0 0 .8rem; }
+.back-col h3 { font: 600 .7rem var(--sans-caps); letter-spacing: .25em; text-transform: uppercase; color: var(--tomato); margin: 0 0 .8rem; }
 .back-col h3:not(:first-child) { margin-top: 1.8rem; }
 .back-col p { margin: 0; font: 400 1.2rem/1.45 var(--serif); }
 .back-col p.small { font: italic 300 1rem/1.5 var(--serif); color: var(--ink-soft); }
 .back-col dl { margin: 0; }
 .back-col dl div { padding: .6rem 0; border-bottom: 1px solid var(--hair); }
-.back-col dt { font: 500 .7rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.back-col dt { font: 500 .7rem var(--sans-caps); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .back-col dd { margin: .15rem 0 0; font: 400 1.25rem var(--serif); }
-.imprint { margin: 3.5rem 0 0; padding-top: .8rem; border-top: 1px solid var(--ink); font: 500 .64rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+.imprint { margin: 3.5rem 0 0; padding-top: .8rem; border-top: 1px solid var(--ink); font: 500 .64rem var(--sans-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
 
 
 /* ---------- PHONES ---------- */
