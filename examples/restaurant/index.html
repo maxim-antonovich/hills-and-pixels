@@ -8,16 +8,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Vela Restaurant | Concept Website by Maxim Antonovich at Hills &amp; Pixels</title>
   <meta name="description" content="A concept homepage for a made-up Italian restaurant that reads like a food magazine, with a dotted-line menu and a reservation form. Designed by Maxim Antonovich at Hills &amp; Pixels.">
-  <link rel="stylesheet" href="style.css?v=4.3.0">
-  <link rel="stylesheet" href="../back-button.css?v=4.3.0">
-  <!-- the first photo on screen starts downloading straight away -->
-  <link rel="preload" as="image" href="images/hero.avif" type="image/avif" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=4.1.0">
+  <link rel="stylesheet" href="../back-button.css?v=4.1.0">
 </head>
 <body>
   <!--
     PHOTOS: each photo box names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
-    (data-avif means a smaller .avif copy of it sits next to it; remove data-avif if there isn't one.)
   -->
   <a class="mx-back" href="../../examples.html">
     <span class="mx-back-arrow" aria-hidden="true">←</span>
@@ -53,7 +50,7 @@
         <p class="byline">Words from the kitchen · Photograph, Fig. 1</p>
       </div>
       <figure class="open-photo" data-reveal>
-        <div class="ph tall" data-img="images/hero.jpg" data-avif role="img" aria-label="Fresh pasta being made by hand on a floured wooden table">
+        <div class="ph tall" style="--img: url('images/hero.jpg')" role="img" aria-label="Fresh pasta being made by hand on a floured wooden table">
           <span class="ph-what">Fresh pasta made by hand on a floured table</span>
           <code>images/hero.jpg</code>
         </div>
@@ -131,21 +128,21 @@
       </header>
       <div class="collage">
         <figure class="c1" data-reveal>
-          <div class="ph" data-img="images/dish-1.jpg" data-avif role="img" aria-label="A plate of pasta photographed from above">
+          <div class="ph" style="--img: url('images/dish-1.jpg')" role="img" aria-label="A plate of pasta photographed from above">
             <span class="ph-what">Plate of pasta from directly above</span>
             <code>images/dish-1.jpg</code>
           </div>
           <span class="c-num">1</span>
         </figure>
         <figure class="c2" data-reveal>
-          <div class="ph" data-img="images/dish-2.jpg" data-avif role="img" aria-label="Roasted vegetables on a ceramic platter">
+          <div class="ph" style="--img: url('images/dish-2.jpg')" role="img" aria-label="Roasted vegetables on a ceramic platter">
             <span class="ph-what">Roasted vegetables on a ceramic platter</span>
             <code>images/dish-2.jpg</code>
           </div>
           <span class="c-num">2</span>
         </figure>
         <figure class="c3" data-reveal>
-          <div class="ph" data-img="images/dish-3.jpg" data-avif role="img" aria-label="A glass of red wine on a linen tablecloth">
+          <div class="ph" style="--img: url('images/dish-3.jpg')" role="img" aria-label="A glass of red wine on a linen tablecloth">
             <span class="ph-what">Glass of red wine on linen</span>
             <code>images/dish-3.jpg</code>
           </div>
@@ -202,7 +199,7 @@
     </header>
     <div class="back-grid">
       <figure class="back-photo">
-        <div class="ph" data-img="images/room.jpg" data-avif role="img" aria-label="A candlelit dining room">
+        <div class="ph" style="--img: url('images/room.jpg')" role="img" aria-label="A candlelit dining room">
           <span class="ph-what">Candlelit dining room, warm and low</span>
           <code>images/room.jpg</code>
         </div>
@@ -229,7 +226,7 @@
     <p class="imprint">VELA · Issue No. 12 · A concept website by Maxim Antonovich at Hills &amp; Pixels. Vela is not a real restaurant.</p>
   </footer>
 
-  <script src="site.js?v=4.3.0"></script>
-  <script src="../back-button.js?v=4.3.0"></script>
+  <script src="site.js?v=4.1.0"></script>
+  <script src="../back-button.js?v=4.1.0"></script>
 </body>
 </html>

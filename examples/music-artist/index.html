@@ -8,16 +8,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>saint vire | Concept Website by Maxim Antonovich at Hills &amp; Pixels</title>
   <meta name="description" content="A brutalist concept homepage for a made-up underground music artist, with giant type, grid lines and a custom cursor. Designed by Maxim Antonovich at Hills &amp; Pixels.">
-  <link rel="stylesheet" href="style.css?v=4.3.0">
-  <link rel="stylesheet" href="../back-button.css?v=4.3.0">
-  <!-- the first photo on screen starts downloading straight away -->
-  <link rel="preload" as="image" href="images/hero.avif" type="image/avif" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=4.1.0">
+  <link rel="stylesheet" href="../back-button.css?v=4.1.0">
 </head>
 <body>
   <!--
     PHOTOS: each box names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
-    (data-avif means a smaller .avif copy of it sits next to it; remove data-avif if there isn't one.)
   -->
   <a class="mx-back" href="../../examples.html">
     <span class="mx-back-arrow" aria-hidden="true">←</span>
@@ -38,7 +35,7 @@
   <main>
     <!-- HERO -->
     <section class="hero" id="top">
-      <div class="ph hero-ph" data-img="images/hero.jpg" data-avif role="img" aria-label="Grainy black-and-white portrait of a performer">
+      <div class="ph hero-ph" style="--img: url('images/hero.jpg')" role="img" aria-label="Grainy black-and-white portrait of a performer">
         <span class="ph-what">grainy b&amp;w portrait of a performer, hard light</span>
         <code>images/hero.jpg</code>
       </div>
@@ -59,7 +56,7 @@
       <p class="sec-tag">01 / release</p>
       <div class="release-grid">
         <div class="cover-box">
-          <div class="ph cover" data-img="images/cover.jpg" data-avif role="img" aria-label="Abstract square album artwork">
+          <div class="ph cover" style="--img: url('images/cover.jpg')" role="img" aria-label="Abstract square album artwork">
             <span class="ph-what">abstract square album art</span>
             <code>images/cover.jpg</code>
           </div>
@@ -85,7 +82,7 @@
     <section class="video-sec" id="video">
       <p class="sec-tag">02 / video</p>
       <div class="video">
-        <div class="ph vid" data-img="images/video.jpg" data-avif role="img" aria-label="Dark cinematic still from the music video">
+        <div class="ph vid" style="--img: url('images/video.jpg')" role="img" aria-label="Dark cinematic still from the music video">
           <span class="ph-what">dark cinematic still, single light source</span>
           <code>images/video.jpg</code>
         </div>
@@ -117,15 +114,15 @@
       <p class="sec-tag">04 / merch</p>
       <div class="merch-grid">
         <a class="item" href="#">
-          <div class="ph" data-img="images/merch-2.jpg" data-avif role="img" aria-label="White t-shirt on a plain background"><span class="ph-what">white tee, plain background</span><code>images/merch-2.jpg</code></div>
+          <div class="ph" style="--img: url('images/merch-2.jpg')" role="img" aria-label="White t-shirt on a plain background"><span class="ph-what">white tee, plain background</span><code>images/merch-2.jpg</code></div>
           <span class="item-name">see you in the dark tee</span><span class="tag">[cad 40]</span>
         </a>
         <a class="item" href="#">
-          <div class="ph" data-img="images/merch-3.jpg" data-avif role="img" aria-label="Vinyl record on a plain background"><span class="ph-what">vinyl record, plain background</span><code>images/merch-3.jpg</code></div>
+          <div class="ph" style="--img: url('images/merch-3.jpg')" role="img" aria-label="Vinyl record on a plain background"><span class="ph-what">vinyl record, plain background</span><code>images/merch-3.jpg</code></div>
           <span class="item-name">static heart 12" vinyl</span><span class="tag">[cad 35]</span>
         </a>
         <a class="item" href="#">
-          <div class="ph" data-img="images/merch-4.jpg" data-avif role="img" aria-label="Poster on a plain background"><span class="ph-what">poster, plain background</span><code>images/merch-4.jpg</code></div>
+          <div class="ph" style="--img: url('images/merch-4.jpg')" role="img" aria-label="Poster on a plain background"><span class="ph-what">poster, plain background</span><code>images/merch-4.jpg</code></div>
           <span class="item-name">tour poster, signed</span><span class="tag">[cad 20]</span>
         </a>
       </div>
@@ -143,7 +140,7 @@
     <p class="legal">© 2026 saint vire · a concept site by maxim antonovich at hills &amp; pixels · not a real artist (yet)</p>
   </footer>
 
-  <script src="site.js?v=4.3.0"></script>
-  <script src="../back-button.js?v=4.3.0"></script>
+  <script src="site.js?v=4.1.0"></script>
+  <script src="../back-button.js?v=4.1.0"></script>
 </body>
 </html>

@@ -85,11 +85,7 @@ const show = (topic) => {
 };
 
 tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.topic)));
-// re-place the tiles at most once per frame while the window is being resized
-let resizeFrame = 0;
-window.addEventListener("resize", () => {
-  if (!resizeFrame) resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; layout(current()); });
-});
+window.addEventListener("resize", () => layout(current()));
 show(new URLSearchParams(location.search).get("tab"));
 
 // Every few seconds three tiles trade places. They fade out completely, jump to

@@ -22,9 +22,7 @@ To change it, make a new key at web3forms.com and paste it there.
 - Buy a domain (e.g. yourname.com, ~$10–15/yr) and connect it in Netlify's settings.
 
 ## 4. Good to know
-- Fonts are stored in `fonts/` and `examples/fonts/`, except the four fonts of the rotating word in the home page hero, which `script.js` loads from Google Fonts (only the letters it needs). The font rules for the main site are at the top of `styles.css`. Licences are in `LICENSES.txt` in each folder.
-- Each page has a security rule (Content-Security-Policy) that only allows files from this site, plus Web3Forms for the booking form (and, on the home page, Google Fonts for the hero's rotating word). If you ever add something from another website (a video player, a map, analytics), that rule needs updating, or it will be blocked.
-- Before putting changes online, run `python3 size-check.py`. It warns if a file has grown past its size budget, or if a photo is missing its smaller `.avif` copy. `PERFORMANCE.md` has the measurements behind it.
-- New photos for an example site: save the `.jpg`; if you also make an `.avif` copy (smaller and sharper per KB), keep `data-avif` on its box, otherwise remove it.
+- Fonts are stored in `fonts/` and `examples/fonts/`, not loaded from Google. Their licences are in `LICENSES.txt` in each folder.
+- Each page has a security rule (Content-Security-Policy) that only allows files from this site, plus Web3Forms for the booking form. If you ever add something from another website (a video player, a map, analytics), that rule needs updating, or it will be blocked.
 - After changing `styles.css` or a script, raise the `?v=` number on its links in every page (for example `?v=4.1.0` to `?v=4.1.1`), so visitors' browsers fetch the new file instead of an old saved copy.
 - `.gitignore` keeps private files (.env, notes, anything named "secret" or "private", .DS_Store) out of GitHub.

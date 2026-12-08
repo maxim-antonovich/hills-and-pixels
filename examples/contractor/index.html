@@ -8,16 +8,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Ironline Renovations | Concept Website by Maxim Antonovich at Hills &amp; Pixels</title>
   <meta name="description" content="An industrial blueprint concept homepage for a made-up renovation company, with a cost estimator and a project timeline. Designed by Maxim Antonovich at Hills &amp; Pixels.">
-  <link rel="stylesheet" href="style.css?v=4.3.0">
-  <link rel="stylesheet" href="../back-button.css?v=4.3.0">
-  <!-- the first photo on screen starts downloading straight away -->
-  <link rel="preload" as="image" href="images/hero.avif" type="image/avif" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=4.1.0">
+  <link rel="stylesheet" href="../back-button.css?v=4.1.0">
 </head>
 <body>
   <!--
     PHOTOS: each placeholder names a file (for example images/hero.jpg).
     Save a photo in the images folder with that name and it appears automatically.
-    (data-avif means a smaller .avif copy of it sits next to it; remove data-avif if there isn't one.)
   -->
   <a class="mx-back" href="../../examples.html">
     <span class="mx-back-arrow" aria-hidden="true">←</span>
@@ -55,7 +52,7 @@
       </div>
 
       <div class="plan">
-        <div class="ph plan-photo" data-img="images/hero.jpg" data-avif role="img" aria-label="Bright, finished modern kitchen">
+        <div class="ph plan-photo" style="--img: url('images/hero.jpg')" role="img" aria-label="Bright, finished modern kitchen">
           <span class="ph-what">Bright, finished modern kitchen</span>
           <code>images/hero.jpg</code>
         </div>
@@ -126,27 +123,27 @@
       </header>
       <div class="files">
         <article class="file" data-type="kitchen">
-          <div class="ph" data-img="images/kitchen-2.jpg" data-avif role="img" aria-label="Finished kitchen with a large island"><span class="ph-what">Finished kitchen, large island</span><code>images/kitchen-2.jpg</code></div>
+          <div class="ph" style="--img: url('images/kitchen-2.jpg')" role="img" aria-label="Finished kitchen with a large island"><span class="ph-what">Finished kitchen, large island</span><code>images/kitchen-2.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 031 · KITCHEN</p><h3>Two-tone kitchen, Georgetown</h3><dl><div><dt>Timeline</dt><dd>7 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$60k–$75k</dd></div></dl></div>
         </article>
         <article class="file" data-type="bath">
-          <div class="ph" data-img="images/bath.jpg" data-avif role="img" aria-label="Finished bathroom with walk-in shower"><span class="ph-what">Finished bathroom, walk-in shower</span><code>images/bath.jpg</code></div>
+          <div class="ph" style="--img: url('images/bath.jpg')" role="img" aria-label="Finished bathroom with walk-in shower"><span class="ph-what">Finished bathroom, walk-in shower</span><code>images/bath.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 028 · BATH</p><h3>Primary ensuite, Milton</h3><dl><div><dt>Timeline</dt><dd>4 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$32k–$38k</dd></div></dl></div>
         </article>
         <article class="file" data-type="basement">
-          <div class="ph" data-img="images/basement.jpg" data-avif role="img" aria-label="Finished basement living space"><span class="ph-what">Finished basement living space</span><code>images/basement.jpg</code></div>
+          <div class="ph" style="--img: url('images/basement.jpg')" role="img" aria-label="Finished basement living space"><span class="ph-what">Finished basement living space</span><code>images/basement.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 025 · BASEMENT</p><h3>Basement suite, Halton Hills</h3><dl><div><dt>Timeline</dt><dd>9 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$85k–$95k</dd></div></dl></div>
         </article>
         <article class="file" data-type="outdoor">
-          <div class="ph" data-img="images/deck.jpg" data-avif role="img" aria-label="New backyard deck"><span class="ph-what">New backyard deck, golden hour</span><code>images/deck.jpg</code></div>
+          <div class="ph" style="--img: url('images/deck.jpg')" role="img" aria-label="New backyard deck"><span class="ph-what">New backyard deck, golden hour</span><code>images/deck.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 022 · OUTDOOR</p><h3>Two-level composite deck, Milton</h3><dl><div><dt>Timeline</dt><dd>2 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$24k–$28k</dd></div></dl></div>
         </article>
         <article class="file" data-type="bath">
-          <div class="ph" data-img="images/bath-2.jpg" data-avif role="img" aria-label="Small powder room renovation"><span class="ph-what">Small powder room, bold tile</span><code>images/bath-2.jpg</code></div>
+          <div class="ph" style="--img: url('images/bath-2.jpg')" role="img" aria-label="Small powder room renovation"><span class="ph-what">Small powder room, bold tile</span><code>images/bath-2.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 019 · BATH</p><h3>Powder room refresh, Georgetown</h3><dl><div><dt>Timeline</dt><dd>2 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$9k–$12k</dd></div></dl></div>
         </article>
         <article class="file" data-type="outdoor">
-          <div class="ph" data-img="images/patio.jpg" data-avif role="img" aria-label="Covered patio with outdoor kitchen"><span class="ph-what">Covered patio, outdoor kitchen</span><code>images/patio.jpg</code></div>
+          <div class="ph" style="--img: url('images/patio.jpg')" role="img" aria-label="Covered patio with outdoor kitchen"><span class="ph-what">Covered patio, outdoor kitchen</span><code>images/patio.jpg</code></div>
           <div class="file-info"><p class="file-no">FILE 016 · OUTDOOR</p><h3>Pergola &amp; patio, Halton Hills</h3><dl><div><dt>Timeline</dt><dd>3 weeks</dd></div><div><dt>Budget <span class="sample">Sample</span></dt><dd>$30k–$36k</dd></div></dl></div>
         </article>
       </div>
@@ -159,8 +156,8 @@
         <h2>Same room. Six weeks apart.</h2>
       </header>
       <div class="ba" style="--x: 50%">
-        <div class="ph ba-after" data-img="images/after.jpg" data-avif role="img" aria-label="The renovated room"><span class="ph-what">AFTER: the same room, renovated</span><code>images/after.jpg</code></div>
-        <div class="ph ba-before" data-img="images/before.jpg" data-avif role="img" aria-label="An old, dated room before renovation"><span class="ph-what">BEFORE: old, dated room</span><code>images/before.jpg</code></div>
+        <div class="ph ba-after" style="--img: url('images/after.jpg')" role="img" aria-label="The renovated room"><span class="ph-what">AFTER: the same room, renovated</span><code>images/after.jpg</code></div>
+        <div class="ph ba-before" style="--img: url('images/before.jpg')" role="img" aria-label="An old, dated room before renovation"><span class="ph-what">BEFORE: old, dated room</span><code>images/before.jpg</code></div>
         <span class="ba-lbl l">Before</span><span class="ba-lbl r">After</span>
         <div class="ba-handle" aria-hidden="true"><span>◀ ▶</span></div>
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
@@ -240,7 +237,7 @@
           <p class="label">Section 06</p>
           <h2>Get a quote</h2>
           <p>Tell us what you're thinking. We'll call to book a free site visit and give you a fixed price in writing.</p>
-          <div class="ph crew" data-img="images/crew.jpg" data-avif role="img" aria-label="Contractor measuring on a job site"><span class="ph-what">Contractor measuring on a job site</span><code>images/crew.jpg</code></div>
+          <div class="ph crew" style="--img: url('images/crew.jpg')" role="img" aria-label="Contractor measuring on a job site"><span class="ph-what">Contractor measuring on a job site</span><code>images/crew.jpg</code></div>
         </div>
         <form class="q-form" data-thanks="Got it. We'll call within one business day to book your site visit. No pressure, no sales pitch.">
           <label>Name<input name="name" required autocomplete="name"></label>
@@ -275,7 +272,7 @@
     <p class="legal">© 2026 · A concept website by Maxim Antonovich at Hills &amp; Pixels. Ironline Renovations is not a real company.</p>
   </footer>
 
-  <script src="site.js?v=4.3.0"></script>
-  <script src="../back-button.js?v=4.3.0"></script>
+  <script src="site.js?v=4.1.0"></script>
+  <script src="../back-button.js?v=4.1.0"></script>
 </body>
 </html>

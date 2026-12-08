@@ -1,27 +1,33 @@
 Fonts and their licences
 ========================
-The fonts here are stored on this website itself. The one exception is the rotating word
-in the home page hero: its four fonts (Instrument Serif, Fraunces, Bricolage Grotesque and
-Playfair Display) are loaded from Google Fonts by script.js, cut down to the letters it needs.
-All fonts are licensed under the SIL Open Font License 1.1 (OFL). Free to use, self-host
-and embed on websites, personal or commercial.
-The font rules are at the top of styles.css.
+Every font here is stored on this website itself, so pages never contact Google Fonts
+or any other font service. All of them are licensed under the SIL Open Font License 1.1 (OFL). Free to use, self-host and embed on websites, personal or commercial.
+The full licence text for each font is in the licenses/ folder next to this file.
 Source: Google Fonts (github.com/google/fonts), except OpenDyslexic (github.com/antijingoist/opendyslexic).
+Only the Latin character sets are included, plus only the weights the site actually uses.
 
 Space Grotesk
   Used for: Main site text and headings
   Files: space-grotesk-*.woff2
   Licence: SIL OFL 1.1, see licenses/SpaceGrotesk-OFL.txt
 
-Preview card fonts (previews/)
-  Used for: The names on the small website previews (home page, Portfolio, Examples)
-  Files: previews/*.woff2. Each is a cut-down copy (plain English characters, one weight)
-         of a font the example sites use: Unbounded, Michroma, Fraunces, Bricolage Grotesque,
-         Inter Tight, Fredoka, Playfair, Archivo Black, Big Shoulders Display.
-  Licence: SIL OFL 1.1. Bricolage Grotesque: licenses/BricolageGrotesque-OFL.txt.
-           The others: ../examples/fonts/licenses/ (one file per font).
+Bricolage Grotesque
+  Used for: Rotating word in the home page hero, and the Little Bean preview card
+  Files: bricolage-grotesque-*.woff2
+  Licence: SIL OFL 1.1, see licenses/BricolageGrotesque-OFL.txt
+
+Instrument Serif
+  Used for: Rotating word in the home page hero (italic)
+  Files: instrument-serif-italic-*.woff2
+  Licence: SIL OFL 1.1, see licenses/InstrumentSerif-OFL.txt
+
+Playfair Display
+  Used for: Rotating word in the home page hero (bold italic)
+  Files: playfair-display-italic-*.woff2
+  Licence: SIL OFL 1.1, see licenses/PlayfairDisplay-OFL.txt
 
 OpenDyslexic
   Used for: Dyslexia-friendly font in the accessibility menu (only loads when turned on)
   Files: opendyslexic-*.woff2
   Licence: SIL OFL 1.1, see licenses/OpenDyslexic-OFL.txt
+
