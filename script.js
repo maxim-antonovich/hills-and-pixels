@@ -102,28 +102,18 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   });
 }
 
-// The home page reads work.html once, for both the featured stack and Selected work.
-// Browsers won't let a page read other files when it's opened straight from your
-// computer, so this only works once the site is online.
-let workPage = null;
-const getWorkPage = () => {
-  if (!workPage) {
-    workPage = location.protocol === "file:" ? Promise.resolve(null) :
-      fetch("work.html")
-        .then((res) => (res.ok ? res.text() : null))
-        .then((html) => (html ? new DOMParser().parseFromString(html, "text/html") : null))
-        .catch(() => null);
-  }
-  return workPage;
-};
-
 // Selected work: a new random set on every load, taken from the Work page like the
 // featured stack. Each tab gets 3 pieces, and Favourites shows two websites and a logo.
 // The cards written in index.html stay if the Work page can't be read (for
 // example when the file is opened straight from your computer).
 const shuffleSelectedWork = async () => {
-  const doc = await getWorkPage();
-  if (!doc) return;
+  if (location.protocol === "file:") return;
+  let doc;
+  try {
+    const res = await fetch("work.html");
+    if (!res.ok) return;
+    doc = new DOMParser().parseFromString(await res.text(), "text/html");
+  } catch { return; }
 
   const tilesFor = (topic, poolId) => [
     ...doc.querySelectorAll(`.mosaic[data-topic="${topic}"] .tile`),
@@ -195,9 +185,6 @@ form?.addEventListener("submit", async (e) => {
   data.set("subject", `New consultation request from ${data.get("name")}`);
   data.set("replyto", data.get("email")); // "Reply" in your inbox goes to the visitor
 
-  // the button stays off until the message has gone, so a double click can't send it twice
-  const sendBtn = form.querySelector('button[type="submit"]');
-  sendBtn.disabled = true;
   status.textContent = "Sending…";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
@@ -211,8 +198,6 @@ form?.addEventListener("submit", async (e) => {
     status.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
   } catch {
     status.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
-  } finally {
-    sendBtn.disabled = false;
   }
 });
 
@@ -333,14 +318,13 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     // read every button's position first, then move them, so the browser
     // doesn't have to redo the layout between each one
     const rects = magnets.map((m) => m.el.getBoundingClientRect());
-    const sizes = magnets.map((m) => [m.el.offsetWidth, m.el.offsetHeight]);
     magnets.forEach((m, i) => {
       const r = rects[i];
       if (!r.width) return; // hidden
       // far away and already at rest: nothing to do
       if (m.sx === 1 && m.sy === 1 && !m.vx && !m.vy && !m.down &&
           (px < r.left - RANGE || px > r.right + RANGE || py < r.top - RANGE || py > r.bottom + RANGE)) return;
-      const [w, h] = sizes[i];
+      const w = m.el.offsetWidth, h = m.el.offsetHeight;
       // undo our own scaling to find where the button really sits
       const left = r.left - (m.ox / 100) * w * (1 - m.sx);
       const top = r.top - (m.oy / 100) * h * (1 - m.sy);
@@ -375,28 +359,43 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
   window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
-  // scrolling slides buttons under a still cursor (no need when the cursor is off the page)
-  window.addEventListener("scroll", () => { if (px > -1e4) kick(); }, { passive: true });
+  window.addEventListener("scroll", kick, { passive: true });
   window.addEventListener("pointerup", () => { magnets.forEach((m) => (m.down = false)); kick(); });
   window.addEventListener("pointercancel", () => { magnets.forEach((m) => (m.down = false)); kick(); });
   document.documentElement.addEventListener("pointerleave", () => { px = py = -1e5; kick(); });
 }
 
-// Hero: the rotating word changes every 3s, but only while the top of the page is
-// on screen and the tab is open, so nothing runs that nobody can see
+// Hero clock: every 3s the rotating word and the featured-work stack move on
+// together. Hovering the stack holds both, so they always stay in step.
 const HERO_EVERY = 3000; // ms
-const heroTicker = (fn) => {
-  let timer = null, onScreen = true;
-  const sync = () => {
-    const run = onScreen && !document.hidden;
-    if (run && !timer) timer = setInterval(fn, HERO_EVERY);
-    else if (!run && timer) { clearInterval(timer); timer = null; }
+const heroClock = (() => {
+  const subs = [];
+  const holds = new Set();
+  let timer = null, due = 0, left = HERO_EVERY, running = false;
+  const emit = (e) => subs.forEach((f) => f(e));
+  const arm = (ms) => {
+    clearTimeout(timer);
+    left = ms;
+    due = performance.now() + ms;
+    if (!holds.size) timer = setTimeout(() => { emit("tick"); arm(HERO_EVERY); }, ms);
   };
-  document.addEventListener("visibilitychange", sync);
-  const hero = document.querySelector(".hero");
-  if (hero) new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(hero);
-  sync();
-};
+  return {
+    on: (f) => subs.push(f),
+    start() { running = true; arm(HERO_EVERY); emit("restart"); },
+    // start a fresh 3s (after someone clicks an arrow or a dot)
+    restart() { if (running) { arm(HERO_EVERY); emit("restart"); } },
+    hold(why) {
+      if (!running || holds.has(why)) return;
+      if (!holds.size) { clearTimeout(timer); left = Math.max(0, due - performance.now()); emit("pause"); }
+      holds.add(why);
+    },
+    release(why) {
+      if (!holds.delete(why) || holds.size) return;
+      arm(left);
+      emit("resume");
+    },
+  };
+})();
 
 // Hero: every 3s flip the first word to the next discipline, in the next of
 // 5 related fonts. 3 words and 5 fonts, so the pairings keep changing.
@@ -457,7 +456,8 @@ if (flip && !reduceMotion) {
   };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { tidy(); fit(); } });
 
-  heroTicker(() => {
+  heroClock.on((e) => {
+    if (e !== "tick") return;
     tidy();
     const show = !document.hidden; // no animation if nobody can see it
     if (show) {
@@ -490,8 +490,8 @@ if (flip && !reduceMotion) {
 }
 
 // Featured work stack (home page hero): three random projects from the Work
-// page, shown as a stack of cards. The visitor flips through them with the
-// arrows (or a swipe), and hovering the front card works like the Work page.
+// page, shown as a stack of cards. Moves on with the rotating word, has arrows
+// and progress dots, and hovering the front card works like the Work page.
 const stackEl = document.querySelector(".hero-stack");
 const buildStack = async () => {
   const text = (e) => e?.textContent.trim() || "";
@@ -526,11 +526,16 @@ const buildStack = async () => {
   });
 
   let pool = [];
-  const doc = await getWorkPage(); // null when the file is opened straight from your computer
-  if (doc) {
+  // Browsers won't let a page read other files when it's opened straight from
+  // your computer, so this only works once the site is online
+  if (location.protocol !== "file:") {
     try {
-      const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
-      pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
+      const res = await fetch("work.html");
+      if (res.ok) {
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
+        pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
+      }
     } catch {}
   }
   const real = (p) => p.img || p.poster;
@@ -591,16 +596,42 @@ const buildStack = async () => {
 
   const cards = picks.map(makeCard);
   stackEl.querySelector(".stack-cards").replaceChildren(...cards);
+  stackEl.style.setProperty("--every", `${HERO_EVERY}ms`);
   const n = cards.length;
   let front = 0, busy = false;
   const posOf = (i) => (i - front + n) % n;
   const offs = new Map(); // each card's "stop hovering" function
+
+  // dots, with a progress bar in the current one
+  const dots = picks.map((p, i) => {
+    const b = el("button", "stack-dot");
+    b.type = "button";
+    b.setAttribute("aria-label", `Project ${i + 1}: ${p.title}`);
+    b.append(el("span"));
+    b.addEventListener("click", () => {
+      const pos = posOf(i);
+      if (pos === 0) return;
+      go(pos === 1 ? 1 : -1);
+      heroClock.restart();
+    });
+    return b;
+  });
+  stackEl.querySelector(".stack-dots").replaceChildren(...dots);
+  const restartFill = () => dots.forEach((d, i) => {
+    d.classList.remove("run");
+    if (i === front) { void d.offsetWidth; d.classList.add("run"); }
+  });
 
   const settle = () => {
     cards.forEach((card, i) => {
       const isFront = posOf(i) === 0;
       card.inert = !isFront; // only the front card can be hovered, tabbed to or read out
       card.tabIndex = isFront ? 0 : -1;
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle("active", i === front);
+      d.setAttribute("aria-current", String(i === front));
+      if (i !== front) d.classList.remove("run");
     });
   };
 
@@ -726,60 +757,52 @@ const buildStack = async () => {
   };
   hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); });
   cards.forEach((c) => c.querySelector(".tile-more").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); }));
-  // touch: swipe sideways to flip through the cards, or tap to open or close the
-  // front card's description
-  let downX = 0, downY = 0;
-  hit.addEventListener("pointerdown", (e) => { downX = e.clientX; downY = e.clientY; });
+  // touch: tap the stack to open or close the front card's description
   hit.addEventListener("pointerup", (e) => {
     if (e.pointerType === "mouse") return;
-    const dx = e.clientX - downX, dy = e.clientY - downY;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); stopHint(); return; }
     if (frontCard().classList.contains("active")) offs.get(frontCard())(); else activate();
   });
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" && !stage.contains(e.target)) offs.get(frontCard())();
   });
 
-  // arrows and keyboard arrows
-  stage.querySelector(".stack-arrow.prev").addEventListener("click", () => { go(-1); stopHint(); });
-  stage.querySelector(".stack-arrow.next").addEventListener("click", () => { go(1); stopHint(); });
+  // arrows, keyboard arrows, and holding the clock while someone's looking
+  stage.querySelector(".stack-arrow.prev").addEventListener("click", () => { go(-1); heroClock.restart(); });
+  stage.querySelector(".stack-arrow.next").addEventListener("click", () => { go(1); heroClock.restart(); });
   stage.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); stopHint(); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); heroClock.restart(); }
   });
+  stage.addEventListener("pointerenter", () => heroClock.hold("hover"));
+  stage.addEventListener("pointerleave", () => heroClock.release("hover"));
+  stackEl.addEventListener("focusin", () => heroClock.hold("focus"));
+  stackEl.addEventListener("focusout", (e) => { if (!stackEl.contains(e.relatedTarget)) heroClock.release("focus"); });
 
-  // A hint that the cards can be flipped through: every few seconds the front card
-  // leans out toward the left, the way it leaves when it's sent to the back, and the
-  // "next" arrow pulses. It stops for good once the visitor flips a card, and waits
-  // while the stack is hovered or off screen.
-  const HINT_EVERY = 4500; // ms
-  let hovering = false, onScreen = false, hintTimer = null, hintAnims = [];
-  const nextArrow = stage.querySelector(".stack-arrow.next");
-  const hint = () => {
-    if (!hintTimer || hovering || busy || !onScreen || document.hidden || reduceMotion ||
-        frontCard().classList.contains("active")) return;
-    hintAnims = [frontCard().animate(
-      [
-        { translate: "0 0 0", rotate: "0deg" },
-        { translate: "-7% 1% 0", rotate: "-3deg", offset: 0.4 },
-        { translate: "1% 0 0", rotate: ".5deg", offset: 0.75 },
-        { translate: "0 0 0", rotate: "0deg" },
-      ],
-      { duration: 1100, easing: "ease-in-out" }
-    ), nextArrow.animate([{ scale: 1 }, { scale: 1.15, offset: 0.4 }, { scale: 1 }], { duration: 900, easing: "ease-in-out" })];
-  };
-  // (the cards' own moves take over at once, even halfway through a hint)
-  function stopHint() { clearInterval(hintTimer); hintTimer = null; hintAnims.forEach((a) => a.cancel()); }
-  if (!reduceMotion) {
-    hintTimer = setInterval(hint, HINT_EVERY);
-    setTimeout(hint, 2000); // the first one comes a little sooner
-    stage.addEventListener("pointerenter", () => (hovering = true));
-    stage.addEventListener("pointerleave", () => (hovering = false));
-    new IntersectionObserver(([entry]) => (onScreen = entry.isIntersecting)).observe(stage);
-  }
+  heroClock.on((e) => {
+    if (e === "tick") { go(1); restartFill(); }
+    else if (e === "restart") restartFill();
+    else stackEl.classList.toggle("paused", e === "pause");
+  });
+  if (reduceMotion) stackEl.classList.add("static");
   return true;
 };
 
-if (stackEl) buildStack();
+// start the hero clock once the stack is ready (so the first card and the
+// first word get their full 3 seconds together)
+(async () => {
+  if (stackEl) await buildStack();
+  if (!reduceMotion && (flip || stackEl)) heroClock.start();
+  // pause while the tab is in the background, so word and cards stay in step
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) heroClock.hold("hidden"); else heroClock.release("hidden");
+  });
+  // ...and while the top of the page is scrolled out of view
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
+    }).observe(hero);
+  }
+})();
 
 // Ripple on button click
 document.querySelectorAll(".btn, .nav-cta").forEach((btn) => {
@@ -826,36 +849,3 @@ if (themeToggle) {
   });
 }
 
-// Phones: the page links don't fit in the top bar, so a Menu button opens them,
-// with "Book a call", in a panel under the bar (see .nav-menu in styles.css)
-const navList = document.querySelector(".nav nav");
-if (navList) {
-  const menuBtn = document.createElement("button");
-  menuBtn.type = "button";
-  menuBtn.className = "nav-menu";
-  menuBtn.textContent = "Menu";
-  menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.setAttribute("aria-controls", "nav-panel");
-  const panel = document.createElement("div");
-  panel.className = "nav-panel";
-  panel.id = "nav-panel";
-  panel.hidden = true;
-  navList.querySelectorAll(":scope > a").forEach((a) => panel.append(a.cloneNode(true)));
-  navList.append(menuBtn, panel);
-  navList.closest(".nav").classList.add("has-menu");
-  const setMenu = (open) => {
-    panel.hidden = !open;
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.textContent = open ? "Close" : "Menu";
-  };
-  menuBtn.addEventListener("click", () => setMenu(panel.hidden));
-  panel.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !panel.hidden) { setMenu(false); menuBtn.focus(); }
-  });
-  document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !navList.contains(e.target)) setMenu(false); });
-  navList.addEventListener("focusout", (e) => {
-    if (!panel.hidden && e.relatedTarget && !navList.contains(e.relatedTarget)) setMenu(false);
-  });
-  matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
-}

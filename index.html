@@ -6,21 +6,12 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Hills &amp; Pixels | Web Designer in Halton Hills, Ontario</title>
+  <title>Maxim Antonovich | Web Designer in Halton Hills, Ontario</title>
   <meta name="description" content="Custom websites for small businesses and creatives in Halton Hills and across Ontario, plus logo and brand design. It all starts with a free 15-minute call.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <!-- what shows when someone shares a link to this page -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Hills &amp; Pixels">
-  <meta property="og:title" content="Hills &amp; Pixels | Web Designer in Halton Hills, Ontario">
-  <meta property="og:description" content="Custom websites for small businesses and creatives in Halton Hills and across Ontario, plus logo and brand design. It all starts with a free 15-minute call.">
-  <meta property="og:locale" content="en_CA">
-  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.2.0">
+  <link rel="stylesheet" href="styles.css?v=3.5.6">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=4.2.0"></script>
+  <script src="boot.js?v=3.5.6"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -34,7 +25,7 @@
   <div class="bg" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="#top" class="logo">Hills &amp; Pixels</a>
+    <a href="#top" class="logo">Maxim Antonovich</a>
     <nav>
       <a href="work.html">Portfolio</a>
       <a href="examples.html">Examples</a>
@@ -70,8 +61,8 @@
       </div>
 
       <!-- FEATURED WORK: 3 random projects from the Work page, as a stack of
-           cards the visitor flips through with the arrows (script.js) -->
-      <div class="hero-stack" role="region" aria-roledescription="carousel" aria-label="Featured work">
+           cards that moves on with the rotating word (script.js) -->
+      <div class="hero-stack" aria-roledescription="carousel" aria-label="Featured work">
         <div class="stack-stage">
           <button class="stack-arrow prev" type="button" aria-label="Previous project">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -81,6 +72,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
+        <div class="stack-dots" role="group" aria-label="Choose a project"></div>
       </div>
     </section>
 
@@ -88,8 +80,8 @@
     <section id="services" class="section services" data-accent="yellow">
       <h2>What I can do for you</h2>
       <p class="services-intro">
-        Whether you run a café, a clinic, a trades business or an online store, or you're just
-        getting started, the way you look is usually the first thing people notice. Here's how
+        Whether you run a café, a clinic, a trades business or an online store, or you're only
+        just getting started, the way you look is usually the first thing people notice. Here's how
         I can help you make it count.
       </p>
 
@@ -154,7 +146,7 @@
       <div class="section-head">
         <h2>Some of my work</h2>
         <!-- EDIT: data-more is where "View more +" goes for each tab -->
-        <div class="filters" role="group" aria-label="Filter my work">
+        <div class="filters" role="tablist">
           <!-- panel 1: favourites, a hollow star in a circle -->
           <div class="filter-panel">
             <button class="filter filter-star active" type="button" data-filter="fav" data-more="work.html?go=work" aria-label="Favourites" aria-pressed="true">
@@ -182,7 +174,7 @@
       <div class="grid">
         <!-- WEBSITES: three of the concept sites from examples.html -->
         <article class="card" data-type="web fav">
-          <div class="thumb ex-preview ex-car" aria-hidden="true">
+          <div class="thumb ex-preview ex-car" style="--shot: url('images/examples/car-dealership.jpg')" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
           <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.
@@ -195,7 +187,7 @@
           </div>
         </article>
         <article class="card" data-type="web fav">
-          <div class="thumb ex-preview ex-vela" aria-hidden="true">
+          <div class="thumb ex-preview ex-vela" style="--shot: url('images/examples/restaurant.jpg')" aria-hidden="true">
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
           <p class="card-desc">A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.
@@ -208,7 +200,7 @@
           </div>
         </article>
         <article class="card" data-type="web">
-          <div class="thumb ex-preview ex-vire" aria-hidden="true">
+          <div class="thumb ex-preview ex-vire" style="--shot: url('images/examples/music-artist.jpg')" aria-hidden="true">
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
           <p class="card-desc">Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.
@@ -335,11 +327,13 @@
             <strong>Freelance web &amp; graphic designer</strong>
             <span>Websites and logos for clients, plus my own projects.</span>
           </li>
+          <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
           <li>
             <span class="when">2026</span>
             <strong>Dexign Matter Studios</strong>
-            <span>Contract work for an interior design company: filmed videos and edited short-form content for social media.</span>
+            <span>Filmed and edited videos for an interior design studio.</span>
           </li>
+          -->
         </ol>
       </div>
     </section>
@@ -386,10 +380,10 @@
           <label>Rough budget (optional)
             <select name="budget">
               <option>Not sure</option>
-              <option>Under $500 CAD</option>
-              <option>$500 – $1,000 CAD</option>
-              <option>$1,000 – $1,500 CAD</option>
-              <option>Over $1,500 CAD</option>
+              <option>Under $300 CAD</option>
+              <option>$300 – $800 CAD</option>
+              <option>$800 – $1,500 CAD</option>
+              <option>$1,500+ CAD</option>
             </select>
           </label>
         </div>
@@ -408,14 +402,14 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Hills &amp; Pixels · Websites &amp; design by Maxim Antonovich</span>
+    <span>© <span id="year"></span> Maxim Antonovich · Websites &amp; design</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility.html" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js?v=4.2.0"></script>
-  <script src="a11y.js?v=4.2.0"></script>
+  <script src="script.js?v=3.5.6"></script>
+  <script src="a11y.js?v=3.5.6"></script>
 </body>
 </html>

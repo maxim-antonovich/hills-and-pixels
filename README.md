@@ -24,5 +24,4 @@ To change it, make a new key at web3forms.com and paste it there.
 ## 4. Good to know
 - Fonts are stored in `fonts/` and `examples/fonts/`, not loaded from Google. Their licences are in `LICENSES.txt` in each folder.
 - Each page has a security rule (Content-Security-Policy) that only allows files from this site, plus Web3Forms for the booking form. If you ever add something from another website (a video player, a map, analytics), that rule needs updating, or it will be blocked.
-- After changing `styles.css` or a script, raise the `?v=` number on its links in every page (for example `?v=4.1.0` to `?v=4.1.1`), so visitors' browsers fetch the new file instead of an old saved copy.
 - `.gitignore` keeps private files (.env, notes, anything named "secret" or "private", .DS_Store) out of GitHub.

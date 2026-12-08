@@ -2,7 +2,6 @@ Photos for GLOSSBOSS
 ====================
 Save each photo here with exactly this file name. It shows up on the page automatically.
 Use photos you have the rights to (your own, or free stock from sites like Unsplash or Pexels).
-To keep the page quick to load, export them as JPEGs no wider than about 2000 px, at around 75% quality.
 
 before.jpg     A dirty, dusty, muddy car
 after.jpg      The SAME car, spotless (same angle as before.jpg)

@@ -6,19 +6,14 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const dot = document.querySelector(".cursor");
 if (fine) {
   document.documentElement.classList.add("has-cursor");
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf = 0;
-  // only animates while the dot is catching up with the mouse, so it costs nothing at rest
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; dot.classList.add("on"); }, { passive: true });
+  document.addEventListener("pointerleave", () => dot.classList.remove("on"));
   const loop = () => {
     cx += (x - cx) * (calm ? 1 : 0.22); cy += (y - cy) * (calm ? 1 : 0.22);
-    if (Math.abs(x - cx) < 0.1 && Math.abs(y - cy) < 0.1) { cx = x; cy = y; }
     dot.style.transform = `translate(${cx}px, ${cy}px)`;
-    raf = cx !== x || cy !== y ? requestAnimationFrame(loop) : 0;
+    requestAnimationFrame(loop);
   };
-  addEventListener("pointermove", (e) => {
-    x = e.clientX; y = e.clientY; dot.classList.add("on");
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => dot.classList.remove("on"));
   loop();
   document.querySelectorAll("a, button").forEach((el) => {
     el.addEventListener("pointerenter", () => dot.classList.add("big"));
@@ -46,7 +41,7 @@ document.querySelectorAll("[data-scramble]").forEach((el) => {
 });
 
 /* ---------- placeholder video ---------- */
-const lines = ["loading the dark…", "still loading. it's a vibe.", "(the real video would play here)"];
+const lines = ["loading the dark…", "still loading. it's a vibe.", "(embed the real video here)"];
 let n = 0;
 document.querySelector(".play").addEventListener("click", () => {
   document.querySelector(".vid-note").textContent = lines[Math.min(n++, lines.length - 1)];
