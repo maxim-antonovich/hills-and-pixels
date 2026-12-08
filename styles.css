@@ -10,6 +10,8 @@
   --accent: #ff3b3b;
   --accent-rgb: 255 59 59;
   --accent-ink: #fff;   /* text on top of the accent colour */
+  /* the logo's three pixels (dark-background version; light theme below) */
+  --px-r: #ff4d55; --px-g: #22c55e; --px-b: #4f7bff;
 
   /* DARK THEME (default). Light theme overrides these further down. */
   color-scheme: dark;
@@ -56,6 +58,7 @@
   color-scheme: light;
   --accent: #cc1f27; /* a touch darker than the dark-mode red, so small red text is easy to read */
   --accent-rgb: 204 31 39;
+  --px-r: #e5262e; --px-g: #16a34a; --px-b: #1d4ed8; /* logo pixels, light-background version */
   --bg: #ececef;
   --ink: #161618;
   --strong: #0b0b0c;
@@ -124,8 +127,22 @@ img { max-width: 100%; display: block; }
   background: color-mix(in srgb, var(--bg) 95%, transparent); /* nearly solid: no blur to redo while scrolling */
   border-bottom: 1px solid var(--line);
 }
-.logo { font: 700 1.2rem var(--sans); letter-spacing: -.03em; text-decoration: none; }
-.logo::after { content: "."; color: var(--accent); }
+/* grows with the screen: 1.3rem where the top bar is tightest (just wide enough
+   for the full link row, which shows from 961px), up to 1.55rem on big screens */
+.logo { display: inline-flex; align-items: center; gap: .45em; font: 700 clamp(1.3rem, 1rem + .55vw, 1.55rem) var(--sans); letter-spacing: -.03em; text-decoration: none; }
+/* the brand mark: a ring with a hill and three pixels. The ring and hill take
+   the heading colour (white on dark, near-black on light); the pixels use the
+   brand's red, green and blue, a little brighter on dark so they stay vivid */
+.logo-text { white-space: nowrap; } /* the name never breaks onto two lines */
+.logo-mark { flex: none; width: 1.6em; height: 1.6em; color: var(--strong); } /* em: always in step with the name */
+.logo-mark .px-r { fill: var(--px-r); }
+.logo-mark .px-g { fill: var(--px-g); }
+.logo-mark .px-b { fill: var(--px-b); }
+/* phones: the mark alone, so the top bar never overflows; screen readers still hear the name */
+@media (max-width: 560px) {
+  .logo-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .logo-mark { width: 2.5rem; height: 2.5rem; }
+}
 .nav nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
 .nav nav a { text-decoration: none; font-size: .95rem; color: var(--soft); }
 .nav nav a { transition: color .2s; }
@@ -502,14 +519,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .footer a { transition: color .25s; }
 .footer a:hover { color: var(--accent); }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav nav > a:not(.nav-cta) { display: none; }
 }
 
 /* phones: a Menu button opens the page links and "Book a call" in a panel under
    the top bar (script.js adds the button and the panel) */
 .nav-menu, .nav-panel { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav { gap: .75rem; }
   .nav nav { gap: .6rem; flex-wrap: nowrap; }
   .nav.has-menu nav > .nav-cta { display: none; }

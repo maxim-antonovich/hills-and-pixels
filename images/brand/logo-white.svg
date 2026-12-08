@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 34 1980 1980">
+  <title>Hills &amp; Pixels</title>
+  <circle cx="1024" cy="1024" r="956" fill="none" stroke="#ffffff" stroke-width="68"/>
+  <path d="M235.6 1564.7C628.6 1277.3 742 1059 1024 1059C1306 1059 1419.4 1277.3 1812.4 1564.7A956 956 0 0 1 235.6 1564.7Z" fill="#ffffff"/>
+  <rect x="742.5" y="683" width="153" height="153" fill="#ff4d55"/>
+  <rect x="947.5" y="683" width="153" height="153" fill="#22c55e"/>
+  <rect x="1152.5" y="683" width="153" height="153" fill="#4f7bff"/>
+</svg>

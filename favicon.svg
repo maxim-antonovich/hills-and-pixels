@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#111112"/>
-  <path d="M10 16h8v12h12V16h8v32h-8V35H18v13h-8z" fill="#fff"/>
-  <circle cx="50" cy="44" r="4.5" fill="#ff3b3b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 34 1980 1980">
+  <!-- Hills & Pixels mark: black on light browser tabs, white on dark ones -->
+  <style>
+    .ring { stroke: #111111; } .hill { fill: #111111; }
+    .r { fill: #e5262e; } .g { fill: #16a34a; } .b { fill: #1d4ed8; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #ffffff; } .hill { fill: #ffffff; }
+      .r { fill: #ff4d55; } .g { fill: #22c55e; } .b { fill: #4f7bff; }
+    }
+  </style>
+  <circle class="ring" cx="1024" cy="1024" r="956" fill="none" stroke-width="68"/>
+  <path class="hill" d="M235.6 1564.7C628.6 1277.3 742 1059 1024 1059C1306 1059 1419.4 1277.3 1812.4 1564.7A956 956 0 0 1 235.6 1564.7Z"/>
+  <rect class="r" x="742.5" y="683" width="153" height="153"/>
+  <rect class="g" x="947.5" y="683" width="153" height="153"/>
+  <rect class="b" x="1152.5" y="683" width="153" height="153"/>
 </svg>
