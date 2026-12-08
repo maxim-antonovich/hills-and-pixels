@@ -8,7 +8,7 @@ Search the files for `EDIT:`. Every spot you need to change is marked.
 - Your email: the contact section of `index.html`, every page's footer, and the Privacy, Terms and Accessibility pages
 - Portfolio: put images in `images/`, then replace each `<div class="thumb tX"></div>` with
   `<img src="images/your-file.jpg" alt="describe the image">`
-- About me + experience: write in your own voice
+- About me: write in your own voice
 
 ## 2. Make the booking form send to your inbox (free)
 The form uses Web3Forms (https://web3forms.com). It emails every booking to your inbox.

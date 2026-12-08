@@ -421,19 +421,9 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .t12 { background: repeating-linear-gradient(90deg, #ff3b3b 0 20%, #ffd23f 20% 40%, #3ddc84 40% 60%, #262628 60% 100%); }
 
 
-/* ABOUT / EXPERIENCE */
+/* ABOUT */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 4rem; }
 .split p { max-width: 52ch; }
-.timeline { list-style: none; padding: 0; margin: 0; }
-.timeline li { display: grid; gap: .1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.timeline .when { font-size: .85rem; color: var(--soft); }
-/* the current role gets a small red dot */
-.timeline li:first-child .when { color: var(--accent); }
-.timeline li:first-child .when::before {
-  content: ""; display: inline-block; width: .45em; height: .45em; margin-right: .5em;
-  border-radius: 50%; background: var(--accent); vertical-align: .1em;
-}
-.timeline li span:last-child { color: var(--muted); }
 
 /* PROCESS */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.5rem; }
