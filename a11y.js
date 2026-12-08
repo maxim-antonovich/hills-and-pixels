@@ -13,7 +13,7 @@
     ["cursor", "Bigger cursor"],
   ];
   const SIZES = [["smaller", "Smaller"], ["default", "Default"], ["larger", "Larger"], ["largest", "Largest"]];
-  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "examples", Digit4: "services", Digit5: "./?go=contact" };
+  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "examples", Digit4: "services", Digit5: "book" };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const alt = isMac ? "Option" : "Alt";
 

@@ -499,6 +499,13 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 /* CONTACT */
 .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3rem; }
 .contact-intro p { color: var(--muted); max-width: 40ch; }
+/* the booking page (/book): the form sits right under the page heading */
+.book-page .page-head + .contact { padding-top: clamp(1rem, 3vw, 2rem); }
+/* home page: a short band that sends people to the booking page */
+.book-cta { text-align: center; display: grid; justify-items: center; }
+.book-cta h2 { margin-bottom: 1rem; }
+.book-cta p { color: var(--muted); max-width: 46ch; margin: 0 0 1.75rem; }
+.book-cta .alt { margin: 1.5rem 0 0; font-size: .95rem; }
 .email {
   font: 700 clamp(1rem, 2vw, 1.2rem) var(--sans); letter-spacing: -.02em; color: var(--strong);
   text-decoration: none; overflow-wrap: anywhere; transition: color .3s;

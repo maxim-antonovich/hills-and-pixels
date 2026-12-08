@@ -5,7 +5,7 @@ Open `index.html` in your browser to preview.
 ## 1. Fill in your details
 Search the files for `EDIT:`. Every spot you need to change is marked.
 - Your name: `index.html` (title, logo, footer)
-- Your email: the contact section of `index.html`, every page's footer, and the Privacy, Terms and Accessibility pages
+- Your email: the booking page (`book.html`), the "Ready to start?" band on `index.html`, every page's footer, and the Privacy, Terms and Accessibility pages
 - Portfolio: put images in `images/`, then replace each `<div class="thumb tX"></div>` with
   `<img src="images/your-file.jpg" alt="describe the image">`
 - About me: write in your own voice
