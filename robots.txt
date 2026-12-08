@@ -1,0 +1,5 @@
+# Hills & Pixels: every page may be crawled
+User-agent: *
+Allow: /
+
+Sitemap: https://hillsandpixels.ca/sitemap.xml
