@@ -860,6 +860,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   border-radius: calc(18px - 1px - .6rem); /* concentric with the frame */
 }
 .picbox.tall .thumb { aspect-ratio: 3 / 4; }
+.picbox picture { display: block; }
 .picbox.tall img { aspect-ratio: auto; } /* a portrait keeps its own shape, so nothing is cropped */
 .picbox.wide .thumb, .picbox.wide img { aspect-ratio: 16 / 10; }
 .picbox .guide { margin-top: .6rem; }

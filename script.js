@@ -561,11 +561,12 @@ const buildStack = async () => {
     if (txt != null) e.textContent = txt;
     return e;
   };
-  const makeCard = (p) => {
+  const makeCard = (p, i) => {
     const card = el("article", "tile stack-card" + (p.logo ? " logo-card" : ""));
     const media = el("div", "tile-media");
     if (p.img) {
       const img = el("img"); img.src = p.img; img.alt = p.alt || "";
+      img.fetchPriority = i === 0 ? "high" : "low"; // the front card is the biggest thing on screen
       if (p.logo) { img.className = "logo-img"; img.style.setProperty("--logo-bg", p.bg); }
       media.append(img);
     } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
