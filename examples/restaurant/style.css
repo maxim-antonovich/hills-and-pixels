@@ -302,7 +302,7 @@ figcaption span { font: 600 .62rem var(--sans-caps); font-style: normal; letter-
   flex: 1; min-width: 0; border: 0; background: transparent; padding: .2rem 0; color: var(--ink);
   font: italic 400 1.25rem var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; color: #26345e;
 }
-.line select { cursor: pointer; appearance: none; }
+.line select { cursor: pointer; appearance: none; font-family: "Fraunces", Georgia, serif; } /* without the stand-in font: in Chrome its taller lines would make the dropdown taller */
 .line input::placeholder { color: rgb(38 52 94 / .35); }
 .line input:focus, .line select:focus { outline: none; }
 .line:focus-within { border-color: var(--tomato); }
