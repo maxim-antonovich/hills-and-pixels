@@ -404,7 +404,7 @@ const flip = document.querySelector(".flip");
 if (flip && !reduceMotion) {
   const word = flip.querySelector(".flip-word");
   const words = ["Websites", "Graphics", "Designs"]; // add "Videos" back here to bring it back
-  // EDIT: the fonts are loaded in index.html. size scales a font that looks
+  // EDIT: the fonts come from Google Fonts (see below). size scales a font that looks
   // smaller or bigger than the rest, without changing the line height
   const fonts = [
     { family: '"Space Grotesk"', weight: 700 },                                        // the site's own font
@@ -440,8 +440,23 @@ if (flip && !reduceMotion) {
   document.fonts.ready.then(fit);
   document.fonts.addEventListener("loadingdone", fit);
   window.addEventListener("resize", fit);
-  // fetch all five fonts up front, so the first swap to each isn't blank or jumpy
-  fonts.forEach((f) => document.fonts.load(`${f.style || "normal"} ${f.weight} 100px ${f.family}`).catch(() => {}));
+  // The four fonts the word changes into come from Google Fonts, cut down to only the
+  // letters in the words above (they update by themselves if the words change). The
+  // stylesheet is added from here rather than the page's <head>, so it never holds up
+  // the first paint: the first change is 3 seconds away. Once it arrives, all four
+  // fonts are fetched straight away, so the first swap to each isn't blank or jumpy.
+  const letters = [...new Set(words.join(""))].join("");
+  const googleFonts = document.createElement("link");
+  googleFonts.rel = "stylesheet";
+  googleFonts.href = "https://fonts.googleapis.com/css2" +
+    "?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75,800" +
+    "&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,600,100,1" +
+    "&family=Instrument+Serif:ital@1" +
+    "&family=Playfair+Display:ital,wght@1,700" +
+    `&display=swap&text=${encodeURIComponent(letters)}`;
+  googleFonts.addEventListener("load", () => fonts.slice(1).forEach((f) =>
+    document.fonts.load(`${f.style || "normal"} ${f.weight} 100px ${f.family}`, letters).catch(() => {})));
+  document.head.append(googleFonts);
 
   // The old and new words overlap: the old one rolls up and blurs away while
   // the new one rolls in from below and sharpens. The blur plus a slight
