@@ -191,6 +191,12 @@ img { max-width: 100%; display: block; }
 :root[data-theme="light"] .theme-toggle::before { translate: 1.6rem 0; }
 :root[data-theme="light"] .theme-toggle .icon-moon { color: var(--muted); }
 :root[data-theme="light"] .theme-toggle .icon-sun { color: var(--bg); }
+/* while the theme switches on a phone or tablet (script.js): every colour changes in one
+   step, so the iPhone repaints once instead of running dozens of fades at the same time.
+   Only the switch's knob and icons still animate */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+.theme-switching .theme-toggle::before { transition: translate .45s var(--ease), background .3s !important; }
+.theme-switching .theme-toggle svg { transition: color .3s !important; }
 .theme-toggle:hover { border-color: var(--gray); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

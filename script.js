@@ -381,7 +381,8 @@ if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
 }
 
 // Hero clock: every 3s the rotating word and the featured-work stack move on
-// together. Hovering the stack holds both, so they always stay in step.
+// together. Hovering the stack holds both, so they always stay in step. So does
+// scrolling (see the end of the hero code).
 const HERO_EVERY = 3000; // ms
 const heroClock = (() => {
   const subs = [];
@@ -404,9 +405,10 @@ const heroClock = (() => {
       if (!holds.size) { clearTimeout(timer); left = Math.max(0, due - performance.now()); emit("pause"); }
       holds.add(why);
     },
-    release(why) {
+    // atLeast: wait at least this long before the next change, even if one was nearly due
+    release(why, atLeast = 0) {
       if (!holds.delete(why) || holds.size) return;
-      arm(left);
+      arm(Math.max(left, atLeast));
       emit("resume");
     },
   };
@@ -731,6 +733,7 @@ const buildStack = async () => {
     });
     offs.set(card, () => {
       card.classList.remove("active");
+      heroClock.release("reading"); // a description opened by a tap is closed: the clock carries on
       Object.assign(tgt, zero());
       run();
     });
@@ -767,10 +770,15 @@ const buildStack = async () => {
   };
   hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); });
   cards.forEach((c) => c.querySelector(".tile-more").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); }));
-  // touch: tap the stack to open or close the front card's description
+  // touch: tap the stack to open or close the front card's description. While it's
+  // open the clock holds, so the cards don't shuffle away mid-read. (The "hover" hold
+  // below can't do this on phones: the browser ends a touch's hover as soon as the
+  // finger lifts.) Closing it in any way (tapping again, tapping elsewhere, an arrow
+  // or a dot) lets the clock go on, through offs above.
   hit.addEventListener("pointerup", (e) => {
     if (e.pointerType === "mouse") return;
-    if (frontCard().classList.contains("active")) offs.get(frontCard())(); else activate();
+    if (frontCard().classList.contains("active")) offs.get(frontCard())();
+    else { activate(); heroClock.hold("reading"); }
   });
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" && !stage.contains(e.target)) offs.get(frontCard())();
@@ -812,6 +820,24 @@ const buildStack = async () => {
       if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
     }).observe(hero);
   }
+  // ...and while the page is being scrolled. Holding only stops the next change from
+  // starting: a word or card that's already moving finishes its move, so nothing ever
+  // freezes halfway. Once the page has been still for SCROLL_REST (this also covers
+  // iPhone's momentum scrolling) the clock carries on, with at least RESUME_GAP before
+  // the next change, so nothing jumps the moment scrolling stops.
+  const SCROLL_REST = 250, RESUME_GAP = 600; // ms
+  let lastScroll = 0, restTimer = null;
+  const checkRest = () => {
+    const wait = lastScroll + SCROLL_REST - performance.now();
+    if (wait > 0) { restTimer = setTimeout(checkRest, wait); return; }
+    restTimer = null;
+    heroClock.release("scroll", RESUME_GAP);
+  };
+  window.addEventListener("scroll", () => {
+    lastScroll = performance.now();
+    heroClock.hold("scroll"); // does nothing if already held
+    if (!restTimer) restTimer = setTimeout(checkRest, SCROLL_REST); // one timer, not one per scroll event
+  }, { passive: true });
 })();
 
 // Ripple on button click
@@ -842,9 +868,19 @@ if (themeToggle) {
       try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch {}
       sync();
     };
-    // soft cross-fade between themes where the browser supports it
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
-    else apply();
+    // computers: a soft cross-fade between themes where the browser supports it.
+    // Phones and tablets: one clean switch instead. The cross-fade takes a picture of the
+    // whole page, and with dozens of colours fading at the same time iPhones stuttered.
+    // .theme-switching (styles.css) turns those colour fades off for the switch, so the
+    // page repaints once and only the knob slides. It's removed two frames later, once
+    // the new colours are in place.
+    if (document.startViewTransition && !reduceMotion && finePointer) {
+      document.startViewTransition(apply);
+    } else {
+      root.classList.add("theme-switching");
+      apply();
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
+    }
   });
   sync();
 
