@@ -11,8 +11,12 @@
   btn.addEventListener("click", (e) => {
     const ref = document.referrer;
     let fromGrid = false;
-    try { fromGrid = new URL(ref).origin === location.origin && /\/examples\.html(\?.*)?$/.test(ref); } catch (err) {}
-    if (fromGrid && history.length > 1) { e.preventDefault(); history.back(); }
+    // the grid's address is /examples (or /examples.html, when previewing from files)
+    try { fromGrid = new URL(ref).origin === location.origin && /\/examples(\.html)?(\?.*)?$/.test(ref); } catch (err) {}
+    if (fromGrid && history.length > 1) { e.preventDefault(); history.back(); return; }
+    // previewing straight from the files on a computer (file://): clean addresses only
+    // work on a web host, so go to the grid's real file instead
+    if (location.protocol === "file:") { e.preventDefault(); location.href = new URL("../../examples.html", location.href).href; }
   });
 
   btn.addEventListener("pointerdown", (e) => {

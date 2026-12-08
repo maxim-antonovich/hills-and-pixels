@@ -13,7 +13,7 @@
     ["cursor", "Bigger cursor"],
   ];
   const SIZES = [["smaller", "Smaller"], ["default", "Default"], ["larger", "Larger"], ["largest", "Largest"]];
-  const PAGES = { Digit1: "index.html", Digit2: "work.html", Digit3: "examples.html", Digit4: "services.html", Digit5: "index.html?go=contact" };
+  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "examples", Digit4: "services", Digit5: "./?go=contact" };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const alt = isMac ? "Option" : "Alt";
 
@@ -52,7 +52,7 @@
         ${TOGGLES.map(([k, l]) => `<li><button type="button" role="switch" aria-checked="false" data-toggle="${k}"><span class="a11y-name">${l}</span><span class="a11y-switch" aria-hidden="true"><span class="a11y-state">Off</span><i></i></span></button></li>`).join("")}
       </ul>
       <button class="a11y-reset" type="button">Reset all</button>
-      <p class="a11y-panel-foot"><a href="accessibility.html">All settings, shortcuts and instructions</a></p>
+      <p class="a11y-panel-foot"><a href="accessibility">All settings, shortcuts and instructions</a></p>
       <p class="visually-hidden a11y-status" role="status" aria-live="polite"></p>
     </div>`;
   document.body.appendChild(wrap);
@@ -117,7 +117,7 @@
         <li><span><kbd>?</kbd></span><span>Show this list</span></li>
         <li><span><kbd>Esc</kbd></span><span>Close any menu or pop-up</span></li>
       </ul>
-      <p class="a11y-modal-more"><a href="accessibility.html">All accessibility settings</a></p>
+      <p class="a11y-modal-more"><a href="accessibility">All accessibility settings</a></p>
     </div>`;
   document.body.appendChild(modal);
   let lastFocus = null;
@@ -145,7 +145,7 @@
     if (typing(e.target) || e.ctrlKey || e.metaKey) return;
     // e.code is the physical key, so Option+A on a Mac (which types "å") still works
     if (e.altKey && !e.shiftKey && e.code === "KeyA") { e.preventDefault(); openPanel(panel.hidden); return; }
-    if (e.altKey && !e.shiftKey && PAGES[e.code]) { e.preventDefault(); location.href = PAGES[e.code]; return; }
+    if (e.altKey && !e.shiftKey && PAGES[e.code]) { e.preventDefault(); location.href = typeof pageHref === "function" ? pageHref(PAGES[e.code]) : PAGES[e.code]; return; }
     if (!e.altKey && e.key === "?") { e.preventDefault(); modal.hidden ? openModal() : closeModal(); }
   });
 

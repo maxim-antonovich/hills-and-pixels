@@ -202,7 +202,7 @@ walls.forEach((wall) => {
 
 // Design tab: a cycling wall. A few pieces are on screen; every few
 // seconds one box swaps what it shows for the next piece waiting in the wall's
-// <template> (data-pool in work.html), so they all come round in turn. A wall holds still while
+// <template> (data-pool in portfolio.html), so they all come round in turn. A wall holds still while
 // someone hovers over or tabs to a piece, while the tab is in the background or
 // scrolled away, and whenever its Pause button is on. Reduced motion: starts paused.
 const CYCLE_EVERY = 3200; // ms between changes

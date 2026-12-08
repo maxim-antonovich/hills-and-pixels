@@ -4,6 +4,29 @@
 // It is not a password. To change it, make a new key at web3forms.com and paste it here.
 const WEB3FORMS_ACCESS_KEY = "c2568fcd-ce91-485b-be5a-00adbe076d3f";
 
+// Clean addresses: links say "portfolio", not "portfolio.html", and the web host serves
+// portfolio.html for them. That only works on a real host, so when the site is opened
+// straight from the files on a computer (file://), add ".html" back (and "index.html"
+// for folders) so every link and redirect still works while previewing.
+const pageHref = (href) => {
+  if (location.protocol !== "file:") return href;
+  const url = new URL(href, location.href);
+  if (url.protocol !== "file:") return href;
+  if (url.pathname.endsWith("/")) url.pathname += "index.html";
+  else if (!/\.[a-z0-9]+$/i.test(url.pathname.split("/").pop())) url.pathname += ".html";
+  return url.href;
+};
+if (location.protocol === "file:") {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    const raw = a.getAttribute("href");
+    if (raw.startsWith("#") || /^[a-z]+:/i.test(raw)) return; // same-page jumps, mailto:, https://
+    const fixed = pageHref(raw);
+    if (fixed !== a.href) { e.preventDefault(); location.href = fixed; }
+  });
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Always start fresh on load/refresh, even if the URL ends in #work etc.
@@ -102,14 +125,14 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   });
 }
 
-// The home page reads work.html once, for both the featured stack and Selected work.
+// The home page reads portfolio.html once, for both the featured stack and Selected work.
 // Browsers won't let a page read other files when it's opened straight from your
 // computer, so this only works once the site is online.
 let workPage = null;
 const getWorkPage = () => {
   if (!workPage) {
     workPage = location.protocol === "file:" ? Promise.resolve(null) :
-      fetch("work.html")
+      fetch("portfolio.html") // the real file: visitors never see this address
         .then((res) => (res.ok ? res.text() : null))
         .then((html) => (html ? new DOMParser().parseFromString(html, "text/html") : null))
         .catch(() => null);
@@ -131,7 +154,7 @@ const shuffleSelectedWork = async () => {
   ];
   const kinds = {
     web: { tiles: tilesFor("web"), picture: ".ex-preview" },
-    design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["work.html?tab=design&go=work", "See all logos"] },
+    design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["portfolio?tab=design&go=work", "See all logos"] },
   };
   const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
 
@@ -189,7 +212,7 @@ form?.addEventListener("submit", async (e) => {
   // budget, availability, links). Add the subject and reply address on top.
   const data = new FormData(form);
   // spam bots tick every box, including the hidden one people never see: pretend it worked
-  if (data.get("botcheck")) { form.reset(); status.textContent = "Thanks! I'll reply within 48 hours to set up your call."; return; }
+  if (data.get("botcheck")) { form.reset(); location.assign(pageHref("thank-you")); return; }
   data.delete("botcheck");
   data.set("access_key", WEB3FORMS_ACCESS_KEY);
   data.set("subject", `New consultation request from ${data.get("name")}`);
@@ -208,13 +231,62 @@ form?.addEventListener("submit", async (e) => {
     const result = await res.json();
     if (!res.ok || !result.success) throw new Error(result.message);
     form.reset();
-    status.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
+    status.textContent = "Sent!";
+    location.assign(pageHref("thank-you")); // the thank-you page, which counts down back to the home page
   } catch {
     status.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
   } finally {
     sendBtn.disabled = false;
   }
 });
+
+// Thank-you page: count down from data-seconds, then go back to data-to (the home
+// page). The ring and the number move on together each second. "Stay on this page"
+// stops it, so nobody is rushed away mid-read (screen reader users especially).
+const countdown = document.querySelector(".countdown");
+if (countdown) {
+  const total = Number(countdown.dataset.seconds) || 6;
+  const to = countdown.dataset.to || "./";
+  const nums = countdown.querySelectorAll(".countdown-num, .countdown-secs");
+  const unit = countdown.querySelector(".countdown-unit");
+  const fill = countdown.querySelector(".cd-fill");
+  const text = countdown.querySelector(".countdown-text");
+  const sr = document.getElementById("countdown-sr");
+  const stopBtn = document.querySelector(".countdown-stop");
+  const goLink = document.querySelector(".countdown-go");
+  const end = performance.now() + total * 1000; // timed from the clock, so it never drifts
+  let timer = null;
+
+  const tick = () => {
+    const ms = end - performance.now();
+    const left = Math.max(0, Math.ceil(ms / 1000 - 0.001)); // whole seconds still to go
+    nums.forEach((n) => { n.textContent = String(left); });
+    unit.textContent = left === 1 ? "second" : "seconds";
+    // glide the ring to where it should be at the next whole second
+    fill.style.setProperty("--p", String(Math.max(0, left - 1) / total));
+    if (left === 0) { location.replace(pageHref(to)); return; } // replace: Back won't land here again
+    timer = setTimeout(tick, ms - (left - 1) * 1000);
+  };
+  const stop = () => {
+    clearTimeout(timer);
+    // freeze the ring exactly where it is mid-glide
+    fill.style.transition = "none";
+    fill.style.strokeDashoffset = getComputedStyle(fill).strokeDashoffset;
+    countdown.classList.add("stopped");
+    text.textContent = "Staying here. Head back whenever you're ready.";
+    sr.textContent = "Staying on this page.";
+    stopBtn.hidden = true;
+    goLink.textContent = "Go to the home page";
+    goLink.focus(); // the button that had focus is gone
+  };
+
+  sr.textContent = `You'll be taken back to the home page in ${total} seconds. Choose "Stay on this page" to stop this.`;
+  // start full, then begin emptying on the next frame (so the first glide animates)
+  requestAnimationFrame(() => requestAnimationFrame(tick));
+  stopBtn.addEventListener("click", stop);
+  // coming back to this page with the Back button: don't bounce the visitor away again
+  window.addEventListener("pageshow", (e) => { if (e.persisted) stop(); });
+}
 
 // ---------- MOTION ----------
 // true when the device asks for less motion, or the visitor turns on "Reduce motion" in the
@@ -587,7 +659,7 @@ const buildStack = async () => {
       media.append(img);
     } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
-    if (p.logo && !p.link) p.link = { href: "work.html?tab=design&go=work", text: "See all logos →" };
+    if (p.logo && !p.link) p.link = { href: "portfolio?tab=design&go=work", text: "See all logos →" };
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
     info.append(label);

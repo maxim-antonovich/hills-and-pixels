@@ -1213,6 +1213,26 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
 .nf .page-head { min-height: 55vh; display: flex; flex-direction: column; justify-content: center; }
 .nf-links { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
 
+/* ---------- THANK-YOU PAGE: COUNTDOWN BACK TO THE HOME PAGE ---------- */
+/* a ring that empties with the seconds, the number in the middle. script.js moves
+   it one second at a time with a 1s glide, so it looks smooth, and with reduced
+   motion it simply steps down each second */
+.countdown { display: flex; align-items: center; gap: 1rem; margin-top: .5rem; }
+.countdown-ring { position: relative; flex: none; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; }
+.countdown-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; } /* start at the top */
+.countdown-ring circle { fill: none; stroke-width: 3; }
+.cd-track { stroke: var(--line); }
+.cd-fill {
+  stroke: var(--accent); stroke-linecap: round;
+  stroke-dasharray: 119.38; /* the ring's length: 2 × π × 19 */
+  stroke-dashoffset: calc(119.38 * (1 - var(--p, 1))); /* --p: how much is left, 1 → 0 */
+  transition: stroke-dashoffset 1s linear, opacity .3s;
+}
+.countdown-num { font: 700 1.3rem var(--sans); color: var(--strong); font-variant-numeric: tabular-nums; }
+.countdown-text { margin: 0; color: var(--muted); }
+.countdown.stopped .cd-fill { opacity: .35; }
+.countdown-stop[hidden] { display: none; } /* .btn's display would otherwise keep it showing */
+
 /* ---------- BACK TO HOME (top bar, every page except the home page) ---------- */
 .nav-left { display: flex; align-items: center; gap: .75rem; min-width: 0; }
 .nav-home {
