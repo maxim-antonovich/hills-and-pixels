@@ -8,13 +8,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>CHROMEJOB Detailing | Concept Website by Maxim Antonovich at Hills &amp; Pixels</title>
   <meta name="description" content="A bold green and yellow concept homepage for a made-up mobile car detailing crew, with a before-and-after slider. Designed by Maxim Antonovich at Hills &amp; Pixels.">
-  <link rel="stylesheet" href="style.css?v=4.1.0">
-  <link rel="stylesheet" href="../back-button.css?v=4.1.0">
+  <link rel="stylesheet" href="style.css?v=4.2.0">
+  <link rel="stylesheet" href="../back-button.css?v=4.2.0">
 </head>
 <body>
   <!--
     PHOTOS: every placeholder box shows a file name (for example images/foam.jpg).
     Save a photo in the images folder with that name and it appears automatically.
+    (data-avif means a smaller .avif copy of it sits next to it; remove data-avif if there isn't one.)
   -->
   <a class="mx-back" href="../../examples.html">
     <span class="mx-back-arrow" aria-hidden="true">←</span>
@@ -58,10 +59,10 @@
         <p class="sec-copy">Grab the line and drag it across. That's one of our actual Tuesdays. Well, it would be, if this car were real.</p>
       </div>
       <div class="wipe" style="--x: 50%">
-        <figure class="ph wipe-after" style="--img: url('images/after.jpg')" role="img" aria-label="The same car, spotless and glossy">
+        <figure class="ph wipe-after" data-img="images/after.jpg" data-avif role="img" aria-label="The same car, spotless and glossy">
           <figcaption><span class="ph-what">AFTER: same car, spotless and shining</span><code>images/after.jpg</code></figcaption>
         </figure>
-        <figure class="ph wipe-before" style="--img: url('images/before.jpg')" role="img" aria-label="A dirty, dusty car before detailing">
+        <figure class="ph wipe-before" data-img="images/before.jpg" data-avif role="img" aria-label="A dirty, dusty car before detailing">
           <figcaption><span class="ph-what">BEFORE: same car, dusty and muddy</span><code>images/before.jpg</code></figcaption>
         </figure>
         <span class="chip chip-before">Before</span>
@@ -174,37 +175,37 @@
       </div>
       <div class="reels">
         <figure class="reel r-tall">
-          <div class="ph" style="--img: url('images/foam.jpg')" role="img" aria-label="Car covered in thick white snow foam">
+          <div class="ph" data-img="images/foam.jpg" data-avif role="img" aria-label="Car covered in thick white snow foam">
             <div class="ph-cap"><span class="ph-what">Car covered in thick snow foam</span><code>images/foam.jpg</code></div>
           </div>
           <figcaption>Foam party</figcaption>
         </figure>
         <figure class="reel">
-          <div class="ph" style="--img: url('images/polish.jpg')" role="img" aria-label="Detailer machine-polishing a car's paint">
+          <div class="ph" data-img="images/polish.jpg" data-avif role="img" aria-label="Detailer machine-polishing a car's paint">
             <div class="ph-cap"><span class="ph-what">Machine polisher on glossy paint</span><code>images/polish.jpg</code></div>
           </div>
           <figcaption>Swirl removal</figcaption>
         </figure>
         <figure class="reel">
-          <div class="ph" style="--img: url('images/wheel.jpg')" role="img" aria-label="Clean alloy wheel with shiny tire">
+          <div class="ph" data-img="images/wheel.jpg" data-avif role="img" aria-label="Clean alloy wheel with shiny tire">
             <div class="ph-cap"><span class="ph-what">Alloy wheel being cleaned, shiny tire</span><code>images/wheel.jpg</code></div>
           </div>
           <figcaption>Wheel glow-up</figcaption>
         </figure>
         <figure class="reel r-wide">
-          <div class="ph" style="--img: url('images/interior.jpg')" role="img" aria-label="Spotless car interior with leather seats">
+          <div class="ph" data-img="images/interior.jpg" data-avif role="img" aria-label="Spotless car interior with leather seats">
             <div class="ph-cap"><span class="ph-what">Spotless interior, leather seats, clean dash</span><code>images/interior.jpg</code></div>
           </div>
           <figcaption>Interior reset</figcaption>
         </figure>
         <figure class="reel">
-          <div class="ph" style="--img: url('images/headlight.jpg')" role="img" aria-label="Restored, crystal-clear car headlight">
+          <div class="ph" data-img="images/headlight.jpg" data-avif role="img" aria-label="Restored, crystal-clear car headlight">
             <div class="ph-cap"><span class="ph-what">Foggy headlight restored to crystal clear</span><code>images/headlight.jpg</code></div>
           </div>
           <figcaption>Headlight resto</figcaption>
         </figure>
         <figure class="reel r-wide">
-          <div class="ph" style="--img: url('images/rinse.jpg')" role="img" aria-label="Water sheeting off a freshly coated car">
+          <div class="ph" data-img="images/rinse.jpg" data-avif role="img" aria-label="Water sheeting off a freshly coated car">
             <div class="ph-cap"><span class="ph-what">Water sheeting off a ceramic-coated car</span><code>images/rinse.jpg</code></div>
           </div>
           <figcaption>Final rinse</figcaption>
@@ -261,7 +262,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=4.1.0"></script>
-  <script src="../back-button.js?v=4.1.0"></script>
+  <script src="site.js?v=4.2.0"></script>
+  <script src="../back-button.js?v=4.2.0"></script>
 </body>
 </html>

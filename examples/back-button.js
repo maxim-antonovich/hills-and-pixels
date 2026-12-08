@@ -78,3 +78,38 @@
   });
   document.addEventListener("submit", (e) => e.preventDefault());
 })();
+
+// Photos: each photo box names its picture in data-img (plus data-avif when a
+// smaller .avif copy sits next to the .jpg). A box's picture loads when its part of
+// the page comes within a screen of view, instead of every photo downloading the
+// moment the page opens.
+(() => {
+  const boxes = [...document.querySelectorAll("[data-img]")];
+  if (!boxes.length) return;
+  // browsers that can pick a format themselves get the .avif, the rest the .jpg
+  const canPick = window.CSS && CSS.supports("background-image", 'image-set(url("a.avif") type("image/avif"))');
+  const show = (box) => {
+    const jpg = box.dataset.img;
+    const avif = jpg.replace(/\.jpe?g$/i, ".avif");
+    box.style.setProperty("--img", canPick && box.hasAttribute("data-avif")
+      ? `image-set(url("${avif}") type("image/avif"), url("${jpg}") type("image/jpeg"))`
+      : `url("${jpg}")`);
+  };
+  if (!("IntersectionObserver" in window)) { boxes.forEach(show); return; }
+  // watch each box's section rather than the box itself: sliders keep some boxes
+  // clipped out of sight, and those should be ready before they slide in
+  const areas = new Map();
+  boxes.forEach((box) => {
+    const area = box.closest("section, header, footer, aside") || box;
+    if (!areas.has(area)) areas.set(area, []);
+    areas.get(area).push(box);
+  });
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      areas.get(entry.target).forEach(show);
+      watch.unobserve(entry.target);
+    });
+  }, { rootMargin: "100% 0px" });
+  areas.forEach((_, area) => watch.observe(area));
+})();

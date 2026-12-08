@@ -8,13 +8,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Little Bean Café | Concept Website by Maxim Antonovich at Hills &amp; Pixels</title>
   <meta name="description" content="A hand-drawn sticker zine concept homepage for a made-up neighbourhood café, with polaroids, a sticker wall and a punch card to stamp. Designed by Maxim Antonovich at Hills &amp; Pixels.">
-  <link rel="stylesheet" href="style.css?v=4.1.0">
-  <link rel="stylesheet" href="../back-button.css?v=4.1.0">
+  <link rel="stylesheet" href="style.css?v=4.2.0">
+  <link rel="stylesheet" href="../back-button.css?v=4.2.0">
+  <!-- the first photo on screen starts downloading straight away -->
+  <link rel="preload" as="image" href="images/hero-1.avif" type="image/avif" fetchpriority="high">
 </head>
 <body>
   <!--
     PHOTOS: every polaroid names a file (for example images/hero-1.jpg).
     Save a photo in the images folder with that name and it appears automatically.
+    (data-avif means a smaller .avif copy of it sits next to it; remove data-avif if there isn't one.)
   -->
   <a class="mx-back" href="../../examples.html">
     <span class="mx-back-arrow" aria-hidden="true">←</span>
@@ -62,21 +65,21 @@
       <div class="polaroids">
         <figure class="polaroid p1">
           <span class="tape"></span>
-          <div class="ph" style="--img: url('images/hero-1.jpg')" role="img" aria-label="Latte art in a ceramic cup">
+          <div class="ph" data-img="images/hero-1.jpg" data-avif role="img" aria-label="Latte art in a ceramic cup">
             <span class="ph-what">Latte art, top-down</span><code>images/hero-1.jpg</code>
           </div>
           <figcaption>latte art (we practised)</figcaption>
         </figure>
         <figure class="polaroid p2">
           <span class="tape"></span>
-          <div class="ph" style="--img: url('images/hero-2.jpg')" role="img" aria-label="A gooey cinnamon bun">
+          <div class="ph" data-img="images/hero-2.jpg" data-avif role="img" aria-label="A gooey cinnamon bun">
             <span class="ph-what">Gooey cinnamon bun, close up</span><code>images/hero-2.jpg</code>
           </div>
           <figcaption>the famous bun</figcaption>
         </figure>
         <figure class="polaroid p3">
           <span class="tape blue"></span>
-          <div class="ph" style="--img: url('images/hero-3.jpg')" role="img" aria-label="A cosy window seat in a café">
+          <div class="ph" data-img="images/hero-3.jpg" data-avif role="img" aria-label="A cosy window seat in a café">
             <span class="ph-what">Cosy café window seat</span><code>images/hero-3.jpg</code>
           </div>
           <figcaption>best seat in the house</figcaption>
@@ -127,7 +130,7 @@
         <p class="board-foot hand">Yes, we have oat milk. Obviously.</p>
         <figure class="polaroid p-board">
           <span class="tape"></span>
-          <div class="ph" style="--img: url('images/pastries.jpg')" role="img" aria-label="A glass pastry case full of baked goods">
+          <div class="ph" data-img="images/pastries.jpg" data-avif role="img" aria-label="A glass pastry case full of baked goods">
             <span class="ph-what">Pastry case, full</span><code>images/pastries.jpg</code>
           </div>
           <figcaption>the case at 7 am</figcaption>
@@ -194,7 +197,7 @@
           <p class="hand">(123) 456-7890 · call us, we like phones</p>
           <figure class="polaroid p-barista">
             <span class="tape blue"></span>
-            <div class="ph" style="--img: url('images/barista.jpg')" role="img" aria-label="A barista laughing behind the counter">
+            <div class="ph" data-img="images/barista.jpg" data-avif role="img" aria-label="A barista laughing behind the counter">
               <span class="ph-what">Barista laughing behind the counter</span><code>images/barista.jpg</code>
             </div>
             <figcaption>Sam. laughs at all your jokes.</figcaption>
@@ -229,7 +232,7 @@
     <p class="foot-small">© 2026 Little Bean · made with too much espresso · a concept site by Maxim Antonovich at Hills &amp; Pixels · not a real café (yet)</p>
   </footer>
 
-  <script src="site.js?v=4.1.0"></script>
-  <script src="../back-button.js?v=4.1.0"></script>
+  <script src="site.js?v=4.2.0"></script>
+  <script src="../back-button.js?v=4.2.0"></script>
 </body>
 </html>
