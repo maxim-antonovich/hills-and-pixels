@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.5.0">
+  <link rel="stylesheet" href="styles.css?v=4.6.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
 </head>
@@ -37,26 +37,52 @@
     </nav>
   </header>
 
-  <main id="top" class="nf">
-    <section class="page-head">
-      <p class="eyebrow">Message sent</p>
-      <h1>Thank you</h1>
-      <p class="lede">Thank you for contacting Hills &amp; Pixels. Maxim Antonovich will contact you within the next 48 hours.</p>
-      <!-- counts down, then goes back to the home page (script.js, "Thank-you page") -->
-      <div class="countdown" data-seconds="6" data-to="./">
-        <span class="countdown-ring" aria-hidden="true">
-          <svg viewBox="0 0 44 44" focusable="false"><circle class="cd-track" cx="22" cy="22" r="19"/><circle class="cd-fill" cx="22" cy="22" r="19"/></svg>
-          <span class="countdown-num">6</span>
-        </span>
-        <p class="countdown-text" aria-hidden="true">Taking you back to the home page in <span class="countdown-secs">6</span> <span class="countdown-unit">seconds</span>.</p>
-      </div>
-      <!-- what screen readers hear: once at the start, and again if the countdown is stopped -->
-      <p class="visually-hidden" role="status" id="countdown-sr"></p>
-      <div class="nf-links">
-        <a class="btn btn-primary countdown-go" href="./">Go to the home page now</a>
-        <button class="btn btn-ghost countdown-stop" type="button">Stay on this page</button>
-      </div>
-    </section>
+  <main id="top" class="nf thanks-page">
+    <!-- The booking form opens this page straight away, and the request is sent from
+         here (script.js, "Thank-you page"): the visitor sees what they sent on the
+         side, and the countdown home starts once it has gone. Visited on its own
+         (no request waiting), it's a plain thank-you with the countdown. -->
+    <div class="thanks-grid">
+      <section class="page-head">
+        <p class="eyebrow thanks-eyebrow">Request received</p>
+        <h1 class="thanks-title">Thank you</h1>
+        <p class="lede thanks-lede">Thank you for contacting Hills &amp; Pixels. Maxim Antonovich will contact you within the next 48 hours.</p>
+        <!-- counts down, then goes back to the home page -->
+        <div class="countdown" data-seconds="6" data-to="./" hidden>
+          <span class="countdown-ring" aria-hidden="true">
+            <svg viewBox="0 0 44 44" focusable="false"><circle class="cd-track" cx="22" cy="22" r="19"/><circle class="cd-fill" cx="22" cy="22" r="19"/></svg>
+            <span class="countdown-num">6</span>
+          </span>
+          <p class="countdown-text" aria-hidden="true">Taking you back to the home page in <span class="countdown-secs">6</span> <span class="countdown-unit">seconds</span>.</p>
+        </div>
+        <!-- what screen readers hear: sending, sent, the countdown, or a problem -->
+        <p class="visually-hidden" role="status" id="countdown-sr"></p>
+        <div class="nf-links">
+          <a class="btn btn-primary countdown-go" href="./">Go to the home page now</a>
+          <button class="btn btn-ghost countdown-stop" type="button" hidden>Stay on this page</button>
+          <!-- only if sending fails -->
+          <button class="btn btn-primary send-retry" type="button" hidden>Try again</button>
+          <a class="btn btn-ghost send-edit" href="book" hidden>Edit my request</a>
+        </div>
+      </section>
+
+      <!-- what the visitor sent (filled in by script.js; empty answers are left out) -->
+      <aside class="booking-summary" aria-labelledby="summary-title" hidden>
+        <div class="summary-head">
+          <h2 id="summary-title">Your request</h2>
+          <p class="send-state" data-state="sending"><span class="send-dot" aria-hidden="true"></span><span class="send-label">Sending…</span></p>
+        </div>
+        <dl>
+          <div><dt>Name</dt><dd data-field="name"></dd></div>
+          <div><dt>Email</dt><dd data-field="email"></dd></div>
+          <div><dt>What you need</dt><dd data-field="type"></dd></div>
+          <div><dt>Rough budget</dt><dd data-field="budget"></dd></div>
+          <div><dt>Free for a call</dt><dd data-field="availability"></dd></div>
+          <div><dt>Links</dt><dd data-field="links"></dd></div>
+          <div class="wide"><dt>About you or your business</dt><dd data-field="about"></dd></div>
+        </dl>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">
@@ -67,7 +93,7 @@
     </span>
   </footer>
 
-  <script src="script.js?v=4.5.0"></script>
+  <script src="script.js?v=4.6.0"></script>
   <script src="a11y.js?v=4.5.0"></script>
 </body>
 </html>

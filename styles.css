@@ -1238,7 +1238,47 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
 .countdown-num { font: 700 1.3rem var(--sans); color: var(--strong); font-variant-numeric: tabular-nums; }
 .countdown-text { margin: 0; color: var(--muted); }
 .countdown.stopped .cd-fill { opacity: .35; }
-.countdown-stop[hidden] { display: none; } /* .btn's display would otherwise keep it showing */
+/* buttons, the countdown and the panel are switched on and off by script.js;
+   their own display rules would otherwise keep them showing */
+.nf-links [hidden], .countdown[hidden], .booking-summary[hidden], .booking-summary dl > div[hidden] { display: none; }
+
+/* the message on the left, what they sent on the right (one column on phones,
+   and when there's nothing to show) */
+.thanks-grid.has-summary {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+@media (max-width: 860px) { .thanks-grid.has-summary { grid-template-columns: 1fr; gap: 0; } }
+.thanks-page .page-head .lede a { color: var(--strong); }
+
+.booking-summary {
+  align-self: center; margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 20px;
+  background: var(--glass-1); border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--rim), 0 20px 40px -24px var(--sh);
+}
+.summary-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.summary-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+.booking-summary dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin: 0; }
+.booking-summary dl > div { min-width: 0; }
+.booking-summary dl > .wide { grid-column: 1 / -1; }
+.booking-summary dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: .2rem; }
+.booking-summary dd { margin: 0; color: var(--strong); overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 420px) { .booking-summary dl { grid-template-columns: 1fr; } }
+
+/* Sending… / Sent / Not sent */
+.send-state {
+  display: inline-flex; align-items: center; gap: .45rem; flex: none; margin: 0;
+  padding: .3rem .7rem; border-radius: 99px; font-size: .8rem; font-weight: 500;
+  border: 1px solid var(--line); color: var(--soft); background: var(--glass-2);
+}
+.send-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--gray); }
+.send-state[data-state="sending"] .send-dot { animation: send-pulse 1s ease-in-out infinite alternate; }
+.send-state[data-state="sent"] { color: var(--strong); border-color: color-mix(in srgb, var(--px-g) 55%, transparent); }
+.send-state[data-state="sent"] .send-dot { background: var(--px-g); }
+.send-state[data-state="failed"] { color: var(--strong); border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.send-state[data-state="failed"] .send-dot { background: var(--accent); }
+@keyframes send-pulse { from { opacity: .35; } to { opacity: 1; } }
 
 /* ---------- BACK TO HOME (top bar, every page except the home page) ---------- */
 .nav-left { display: flex; align-items: center; gap: .75rem; min-width: 0; }
