@@ -25,9 +25,9 @@
   <meta property="og:locale" content="en_CA">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6.0.0">
+  <link rel="stylesheet" href="styles.css?v=6.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page is drawn -->
-  <script src="boot.js?v=6.0.0"></script>
+  <script src="boot.js?v=6.1.0"></script>
   <script type="application/ld+json">
   {
    "@context": "https://schema.org",
@@ -145,20 +145,299 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Hills &amp; Pixels · For small businesses &amp; creatives</p>
-        <!-- the first word changes every few seconds (script.js) -->
-        <h1 aria-label="Websites, graphics and designs that feel like you."><span class="hero-word">Websites</span> that feel like <em>you</em>.</h1>
-        <p class="lede">
-          People often judge your business by how it looks, before they ever call. Clear, original
-          design earns their trust and makes it easy to take the next step.
-        </p>
-        <div class="actions">
-          <a href="#contact" class="btn btn-primary">Book a free call</a>
-          <a href="#work" class="btn">See my work</a>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Hills &amp; Pixels · For small businesses &amp; creatives</p>
+          <!-- the first word changes every few seconds (script.js) -->
+          <h1 aria-label="Websites, graphics and designs that feel like you."><span class="hero-word">Websites</span> that feel like <em>you</em>.</h1>
+          <p class="lede">
+            People often judge your business by how it looks, before they ever call. Clear, original
+            design earns their trust and makes it easy to take the next step.
+          </p>
+          <div class="actions">
+            <a href="#contact" class="btn btn-primary">Book a free call</a>
+            <a href="#work" class="btn">See my work</a>
+          </div>
+          <p class="hero-by">I'm <strong>Maxim Antonovich</strong>, the designer behind Hills &amp; Pixels, based in Halton Hills, Ontario. I make websites and logos for businesses in Georgetown, Acton and across Ontario, in person or online.</p>
         </div>
-        <p class="hero-by">I'm <strong>Maxim Antonovich</strong>, the designer behind Hills &amp; Pixels, based in Halton Hills, Ontario. I make websites and logos for businesses in Georgetown, Acton and across Ontario, in person or online.</p>
+        <!-- a random piece of work on every visit (script.js picks one from the template below).
+             EDIT: the pieces are copies of the cards on work.html -->
+        <figure class="hero-pick">
+          <figcaption>From my portfolio</figcaption>
+          <div class="work-card">
+            <img src="images/work/car-dealership.webp" alt="Homepage of Apex Auto House, a concept website by Hills &amp; Pixels (car dealership)" width="960" height="600" fetchpriority="high" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Apex Auto House</p>
+              <p class="card-meta">Car dealership · cinematic automotive</p>
+              <p>Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.</p>
+              <a class="card-link" href="examples/car-dealership/index.html">View example →</a>
+            </div>
+          </div>
+        </figure>
       </div>
+      <template id="hero-picks">
+          <div class="work-card">
+            <img src="images/work/car-dealership.webp" alt="Homepage of Apex Auto House, a concept website by Hills &amp; Pixels (car dealership)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Apex Auto House</p>
+              <p class="card-meta">Car dealership · cinematic automotive</p>
+              <p>Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.</p>
+              <a class="card-link" href="examples/car-dealership/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/car-detailing.webp" alt="Homepage of CHROMEJOB, a concept website by Hills &amp; Pixels (car detailing)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">CHROMEJOB</p>
+              <p class="card-meta">Car detailing · bold green and yellow</p>
+              <p>Shiny and loud like a fresh detail job, with a before-and-after slider so customers can see the difference for themselves.</p>
+              <a class="card-link" href="examples/car-detailing/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/restaurant.webp" alt="Homepage of Vela, a concept website by Hills &amp; Pixels (restaurant)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Vela</p>
+              <p class="card-meta">Restaurant · editorial food magazine</p>
+              <p>A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.</p>
+              <a class="card-link" href="examples/restaurant/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/cafe.webp" alt="Homepage of Little Bean, a concept website by Hills &amp; Pixels (café)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Little Bean</p>
+              <p class="card-meta">Café · hand-drawn sticker zine</p>
+              <p>Cosy and hand-made like the café itself, with polaroids, doodles, a sticker wall to play with and a punch card to stamp.</p>
+              <a class="card-link" href="examples/cafe/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/medical-clinic.webp" alt="Homepage of Northpine Health, a concept website by Hills &amp; Pixels (medical clinic)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Northpine Health</p>
+              <p class="card-meta">Medical clinic · Swiss minimal</p>
+              <p>Calm and simple so patients find what they need fast, with a three-step booking flow right on the page.</p>
+              <a class="card-link" href="examples/medical-clinic/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/dental-clinic.webp" alt="Homepage of Smile Club Dental, a concept website by Hills &amp; Pixels (dental clinic)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Smile Club Dental</p>
+              <p class="card-meta">Dental clinic · soft 3D pastel</p>
+              <p>Soft and friendly to take the fear out of a dentist visit, with a quick quiz that helps patients pick the right service.</p>
+              <a class="card-link" href="examples/dental-clinic/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/law-firm.webp" alt="Homepage of Whitcombe Lyle LLP, a concept website by Hills &amp; Pixels (law firm)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Whitcombe Lyle LLP</p>
+              <p class="card-meta">Law firm · old-money editorial</p>
+              <p>Classic and trustworthy for an established firm, with ivory paper, gold lines and a consultation form written like a letter.</p>
+              <a class="card-link" href="examples/law-firm/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/music-artist.webp" alt="Homepage of saint vire, a concept website by Hills &amp; Pixels (music artist)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">saint vire</p>
+              <p class="card-meta">Music artist · brutalist experimental</p>
+              <p>Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.</p>
+              <a class="card-link" href="examples/music-artist/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img src="images/work/contractor.webp" alt="Homepage of Ironline Renovations, a concept website by Hills &amp; Pixels (renovation contractor)" width="960" height="600" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Ironline Renovations</p>
+              <p class="card-meta">Renovation contractor · industrial blueprint</p>
+              <p>A blueprint look for a renovation company, with a cost estimator so homeowners get a rough price before they call, plus a project timeline.</p>
+              <a class="card-link" href="examples/contractor/index.html">View example →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/06-ember-and-oak.webp" srcset="images/logos/600/06-ember-and-oak.webp 600w, images/logos/06-ember-and-oak.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Ember &amp; Oak</p>
+              <p class="card-meta">Concept · Wood-fired restaurant · <time>Mar 2026</time></p>
+              <p>A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/03-brightleaf-dental.webp" srcset="images/logos/600/03-brightleaf-dental.webp 600w, images/logos/03-brightleaf-dental.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Brightleaf Dental Studio logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Brightleaf Dental</p>
+              <p class="card-meta">Concept · Dental studio · <time>Feb 2026</time></p>
+              <p>A tooth outline with a fresh green leaf inside, to make a dental visit feel clean and gentle instead of clinical.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/11-ironclad-builders.webp" srcset="images/logos/600/11-ironclad-builders.webp 600w, images/logos/11-ironclad-builders.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Ironclad Builders and Contractors logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Ironclad Builders</p>
+              <p class="card-meta">Concept · Construction · <time>Apr 2026</time></p>
+              <p>Bold condensed type and a hexagon house on safety yellow, made to stand out on job-site signs and truck doors.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/24-night-owl-books.webp" srcset="images/logos/600/24-night-owl-books.webp 600w, images/logos/24-night-owl-books.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Night Owl Bookshop and Café logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Night Owl</p>
+              <p class="card-meta">Concept · Bookshop &amp; café · <time>Nov 2026</time></p>
+              <p>An owl peeking over an open book, for a cosy bookshop café that stays open late.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/12-maison-lune-interiors.webp" srcset="images/logos/600/12-maison-lune-interiors.webp 600w, images/logos/12-maison-lune-interiors.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Maison Lune Interior Design logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Maison Lune</p>
+              <p class="card-meta">Concept · Interior design · <time>May 2026</time></p>
+              <p>A thin arched doorway with a crescent moon inside, in soft clay tones that match the calm rooms the studio designs.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/08-apex-motors.webp" srcset="images/logos/600/08-apex-motors.webp 600w, images/logos/08-apex-motors.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Apex Motors logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Apex Motors</p>
+              <p class="card-meta">Concept · Car dealership · <time>Apr 2026</time></p>
+              <p>A brushed-chrome A with a red speed stripe, built to look sharp on a showroom wall and on a licence-plate frame.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/13-fernwood-florals.webp" srcset="images/logos/600/13-fernwood-florals.webp 600w, images/logos/13-fernwood-florals.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Fernwood Florals and Events logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Fernwood</p>
+              <p class="card-meta">Concept · Florist &amp; events · <time>May 2026</time></p>
+              <p>A single hand-drawn bloom and flowing script, delicate enough for wedding invitations and still clear on a shopfront.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/17-keystone-realty.webp" srcset="images/logos/600/17-keystone-realty.webp 600w, images/logos/17-keystone-realty.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Keystone Realty Group logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Keystone Realty</p>
+              <p class="card-meta">Concept · Real estate · <time>Jul 2026</time></p>
+              <p>A house outline that turns into a key, so the mark says “your new home” at a glance.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/01-whitmore-kane-law.webp" srcset="images/logos/600/01-whitmore-kane-law.webp 600w, images/logos/01-whitmore-kane-law.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Whitmore &amp; Kane, barristers and solicitors logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Whitmore &amp; Kane</p>
+              <p class="card-meta">Concept · Law firm · <time>Jan 2026</time></p>
+              <p>A gold-ringed monogram and wide-spaced serif lettering on deep navy, so the firm feels established and trustworthy from the first glance.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/02-vantage-legal.webp" srcset="images/logos/600/02-vantage-legal.webp 600w, images/logos/02-vantage-legal.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Vantage Legal logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Vantage Legal</p>
+              <p class="card-meta">Concept · Legal services · <time>Jan 2026</time></p>
+              <p>The scales of justice double as the V, so the name and the profession read as one simple mark.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/05-northpoint-family-health.webp" srcset="images/logos/600/05-northpoint-family-health.webp 600w, images/logos/05-northpoint-family-health.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Northpoint Family Health Clinic logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Northpoint</p>
+              <p class="card-meta">Concept · Family health clinic · <time>Feb 2026</time></p>
+              <p>A medical cross built from soft squares, with the top piece pointing north, for a clinic that feels modern and easy to visit.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/07-sora-izakaya.webp" srcset="images/logos/600/07-sora-izakaya.webp 600w, images/logos/07-sora-izakaya.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Sora Izakaya logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Sora Izakaya</p>
+              <p class="card-meta">Concept · Japanese izakaya · <time>Mar 2026</time></p>
+              <p>A brush-painted ensō circle around a rising red sun, signed with a small 空 (sora, “sky”) seal like a painter’s stamp.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/15-sharp-and-co-barbershop.webp" srcset="images/logos/600/15-sharp-and-co-barbershop.webp 600w, images/logos/15-sharp-and-co-barbershop.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Sharp &amp; Co. Barbershop logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Sharp &amp; Co.</p>
+              <p class="card-meta">Concept · Barbershop · <time>Jun 2026</time></p>
+              <p>A classic crest with a barber pole at its centre, for a shop that feels traditional but freshly made.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/16-golden-crumb-bakery.webp" srcset="images/logos/600/16-golden-crumb-bakery.webp 600w, images/logos/16-golden-crumb-bakery.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Golden Crumb Artisan Bakery logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Golden Crumb</p>
+              <p class="card-meta">Concept · Bakery · <time>Jun 2026</time></p>
+              <p>A golden scored loaf above warm serif lettering, like the label on a fresh paper bag.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/18-evergreen-lawn-landscape.webp" srcset="images/logos/600/18-evergreen-lawn-landscape.webp 600w, images/logos/18-evergreen-lawn-landscape.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Evergreen Lawn and Landscape logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Evergreen</p>
+              <p class="card-meta">Concept · Landscaping · <time>Aug 2026</time></p>
+              <p>A round badge of layered pines under a low sun, built to read clearly on lawn signs, uniforms and trucks.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/19-lotus-and-breath-yoga.webp" srcset="images/logos/600/19-lotus-and-breath-yoga.webp 600w, images/logos/19-lotus-and-breath-yoga.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Lotus &amp; Breath yoga studio logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Lotus &amp; Breath</p>
+              <p class="card-meta">Concept · Yoga studio · <time>Aug 2026</time></p>
+              <p>A line-drawn lotus with soft breath lines below it. No words needed: light and quiet, like the studio itself.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/20-paws-and-bubbles.webp" srcset="images/logos/600/20-paws-and-bubbles.webp 600w, images/logos/20-paws-and-bubbles.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Paws &amp; Bubbles Pet Grooming Spa logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Paws &amp; Bubbles</p>
+              <p class="card-meta">Concept · Pet grooming · <time>Sep 2026</time></p>
+              <p>A happy pup surrounded by bubbles, with rounded type that feels friendly to kids and pet owners alike.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/21-aperture-photo-studio.webp" srcset="images/logos/600/21-aperture-photo-studio.webp 600w, images/logos/21-aperture-photo-studio.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Aperture Photography Studio logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Aperture</p>
+              <p class="card-meta">Concept · Photography studio · <time>Sep 2026</time></p>
+              <p>Shutter blades around a red centre, like looking through a lens, with spaced-out lettering for a gallery feel.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/22-hop-hollow-brewing.webp" srcset="images/logos/600/22-hop-hollow-brewing.webp 600w, images/logos/22-hop-hollow-brewing.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="Hop Hollow Brewing Company logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">Hop Hollow</p>
+              <p class="card-meta">Concept · Brewery · <time>Oct 2026</time></p>
+              <p>A hop cone framed in an arched window, in deep green and cream, ready for cans, tap handles and merch.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+          <div class="work-card">
+            <img class="logo-img" src="images/logos/600/23-flowright-plumbing.webp" srcset="images/logos/600/23-flowright-plumbing.webp 600w, images/logos/23-flowright-plumbing.webp 1200w" sizes="(max-width: 860px) 420px, 360px" alt="FlowRight Plumbing and Heating logo" width="1200" height="1200" decoding="async">
+            <div class="card-body">
+              <p class="card-title">FlowRight</p>
+              <p class="card-meta">Concept · Plumbing &amp; heating · <time>Oct 2026</time></p>
+              <p>A check mark made from a pipe and a water drop, so “done right” and “plumbing” show up in one simple mark.</p>
+              <a class="card-link" href="work.html#logos">See all logos →</a>
+            </div>
+          </div>
+      </template>
     </section>
 
     <!-- WHAT I CAN DO -->
@@ -430,7 +709,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6.0.0"></script>
-  <script src="a11y.js?v=6.0.0"></script>
+  <script src="script.js?v=6.1.0"></script>
+  <script src="a11y.js?v=6.1.0"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 // Hills & Pixels: the main site's script (the example sites have their own).
-// Kept tiny on purpose: it runs nothing while you scroll or move the mouse.
-// It sets the footer year, the light/dark switch, the booking form, and the
-// changing word in the home page headline (paused when it can't be seen).
+// Kept small on purpose: nothing runs while you scroll, and the only thing that
+// follows the mouse is a button you're pointing at. It sets the footer year, the
+// light/dark switch, the booking form, the random piece of work and the changing
+// word on the home page (the word pauses when it can't be seen), and the bubbly buttons.
 
 // ---------- SITE SETTINGS ----------
 // Web3Forms access key for the booking form. It is PUBLIC BY DESIGN: Web3Forms expects it
@@ -75,10 +76,65 @@ form?.addEventListener("submit", async (e) => {
   }
 });
 
+// ---------- HOME: A RANDOM PIECE OF WORK ----------
+// Every visit shows a different website or logo next to the headline, picked from
+// the copies in <template id="hero-picks"> in index.html (no extra downloads).
+const heroPick = document.querySelector(".hero-pick .work-card");
+const heroPool = document.getElementById("hero-picks");
+if (heroPick && heroPool) {
+  const pieces = heroPool.content.querySelectorAll(".work-card");
+  if (pieces.length) {
+    const piece = document.importNode(pieces[Math.floor(Math.random() * pieces.length)], true);
+    piece.querySelector("img")?.setAttribute("fetchpriority", "high");
+    heroPick.replaceWith(piece);
+  }
+}
+
+// ---------- BUBBLY BUTTONS ----------
+// With a mouse, a button swells a little and stretches toward the cursor, then wobbles
+// back when the cursor leaves (the wobble is a CSS transition in styles.css). Each
+// button only does anything while the cursor is on it, so the rest of the page is
+// never touched.
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const GROW = 0.04;            // how much it swells
+  const REACH_X = 6, REACH_Y = 3; // px it stretches toward the cursor
+  document.querySelectorAll(".btn, .theme-toggle").forEach((el) => {
+    let box = null, frame = 0, last = null;
+    const draw = () => {
+      frame = 0;
+      if (!box || !last) return;
+      const nx = Math.max(-1, Math.min(1, ((last.clientX - box.left) / box.width) * 2 - 1)); // -1 left … 1 right
+      const ny = Math.max(-1, Math.min(1, ((last.clientY - box.top) / box.height) * 2 - 1)); // -1 top … 1 bottom
+      const sx = 1 + GROW + (REACH_X * Math.abs(nx)) / box.width;
+      const sy = 1 + GROW + (REACH_Y * Math.abs(ny)) / box.height;
+      el.style.transformOrigin = `${(50 - nx * 50).toFixed(1)}% ${(50 - ny * 50).toFixed(1)}%`; // the far side stays put
+      el.style.transform = `scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+    };
+    el.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || reduceMotion()) return;
+      box = el.getBoundingClientRect(); // measured once, before it grows
+      el.classList.add("is-bubbling");
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!box) return;
+      last = e;
+      if (!frame) frame = requestAnimationFrame(draw); // at most once per frame
+    });
+    el.addEventListener("pointerleave", () => {
+      if (!box) return;
+      box = null; last = null;
+      cancelAnimationFrame(frame); frame = 0;
+      el.classList.remove("is-bubbling");
+      el.style.transform = ""; // the CSS transition wobbles it back
+    });
+  });
+}
+
 // ---------- HOME: THE CHANGING WORD ----------
-// Every 3 seconds the first word of the headline fades to the next one, in the next
-// of 5 fonts (3 words and 5 fonts, so the pairings keep changing). It sits on its own
-// line, so nothing else on the page moves.
+// Every 3 seconds the first word of the headline swings to the next one, in the next
+// of 5 fonts (3 words and 5 fonts, so the pairings keep changing): the old word rolls
+// up and away while the new one swings in from below. It sits on its own line, so
+// nothing else on the page moves, and only transform and opacity are animated.
 const word = document.querySelector(".hero-word");
 if (word) {
   const words = ["Websites", "Graphics", "Designs"]; // add "Videos" back here to bring it back
@@ -110,13 +166,31 @@ if (word) {
     });
   };
 
-  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(word);
-  setInterval(() => {
-    if (!onScreen || document.hidden || reduceMotion()) return;
+  const swing = () => {
+    // tidy up anything left from the last change
+    word.parentNode.querySelectorAll(".hero-word.leaving").forEach((el) => el.remove());
+    word.getAnimations().forEach((a) => a.cancel());
+    // the old word: a copy laid over the top that rolls up and fades away
+    const leaving = word.cloneNode(true);
+    leaving.classList.add("leaving");
+    leaving.setAttribute("aria-hidden", "true");
+    word.after(leaving);
+    leaving.animate(
+      [{ transform: "none", opacity: 1 }, { transform: "translateY(-45%) rotateX(75deg) scaleY(1.2)", opacity: 0 }],
+      { duration: 550, easing: "cubic-bezier(.55, 0, .8, .4)", fill: "forwards" }
+    );
+    setTimeout(() => leaving.remove(), 600); // a timer, so a background tab can't leave it behind
+    // the new word swings in from below
     n += 1;
-    word.classList.add("is-hidden");          // fade out...
-    setTimeout(() => { show(n); word.classList.remove("is-hidden"); }, 200); // ...change, fade back in
-  }, EVERY);
+    show(n);
+    word.animate(
+      [{ transform: "translateY(45%) rotateX(-75deg) scaleY(1.2)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 750, delay: 120, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }
+    );
+  };
+
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(word);
+  setInterval(() => { if (onScreen && !document.hidden && !reduceMotion()) swing(); }, EVERY);
   // fetch the other fonts once the page has loaded, so each change is instant
   addEventListener("load", () => {
     fonts.forEach((f) => document.fonts?.load(`${f.style || "normal"} ${f.weight} 100px ${f.family}`).catch(() => {}));
