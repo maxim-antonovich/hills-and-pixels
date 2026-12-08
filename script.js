@@ -1,191 +1,131 @@
+// Hills & Pixels: the script for the main site (the example sites have their own).
+//
+// Kept small on purpose, so the site stays smooth on any computer: nothing here
+// runs while you scroll or move the mouse. The only thing that repeats is the
+// changing word in the home page headline, and it pauses whenever it's off
+// screen or the tab is in the background.
+
 // ---------- SITE SETTINGS ----------
 // Web3Forms access key for the booking form. It is PUBLIC BY DESIGN: Web3Forms expects it
 // to sit in the website's code, and all it can do is deliver form messages to your own inbox.
 // It is not a password. To change it, make a new key at web3forms.com and paste it here.
 const WEB3FORMS_ACCESS_KEY = "c2568fcd-ce91-485b-be5a-00adbe076d3f";
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const root = document.documentElement;
+// true when the device asks for less motion, or "Reduce motion" is on in the accessibility menu
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+const reduceMotion = () => motionQuery.matches || root.classList.contains("a11y-motion");
 
-// Always start fresh on load/refresh, even if the URL ends in #work etc.
-// The exception: links from other pages use ?go=section (e.g. ?go=contact)
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// ---------- TOP BAR: the Menu button on phones ----------
+const nav = $(".nav");
+const menuBtn = $(".nav-menu");
+function setMenu(open) {
+  if (!nav || !menuBtn) return;
+  nav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+}
+menuBtn?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+document.addEventListener("click", (e) => {
+  if (nav?.classList.contains("open") && !nav.contains(e.target)) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav?.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+});
+// close it if the window gets wide enough to show the links in the bar
+matchMedia("(min-width: 921px)").addEventListener?.("change", (e) => { if (e.matches) setMenu(false); });
+
+// ---------- LINKS TO A PART OF A PAGE ----------
+// Links from other pages use ?go=section (for example index.html?go=contact).
+// Links within a page scroll there without adding #section to the address.
+const scrollToId = (id, smooth) => {
+  const target = id && document.getElementById(id);
+  if (!target) return false;
+  target.scrollIntoView({ behavior: smooth && !reduceMotion() ? "smooth" : "auto", block: "start" });
+  return true;
+};
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute("href").slice(1);
+  if (!scrollToId(id, true)) return;
+  e.preventDefault();
+  setMenu(false);
+  if (e.detail === 0) { // opened with the keyboard: move the focus there too, like a normal link
+    const target = document.getElementById(id);
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+});
 const params = new URLSearchParams(location.search);
 const goTo = params.get("go");
-params.delete("go"); // keep anything else, like ?tab=web for the Portfolio page
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-if (location.hash || goTo) history.replaceState(null, "", location.pathname + (params.toString() ? `?${params}` : ""));
+if (goTo) {
+  params.delete("go"); // keep anything else, like ?tab=design on the Portfolio page
+  const rest = params.toString();
+  history.replaceState(null, "", location.pathname + (rest ? `?${rest}` : ""));
+  scrollToId(goTo, false);
+  // once pictures have loaded the page may be taller, so jump again (unless the visitor already scrolled)
+  let moved = false;
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+  addEventListener("load", () => { if (!moved) scrollToId(goTo, false); }, { once: true });
+}
 
-// Each page remembers how far the reader had scrolled. Going Back returns them to
-// that spot instead of the top (a normal visit or a refresh still starts at the top).
-const pageKey = "scroll:" + location.pathname + location.search;
-const cameBack = performance.getEntriesByType?.("navigation")[0]?.type === "back_forward";
-let savedY = NaN;
-try { savedY = Number(sessionStorage.getItem(pageKey)); } catch (e) {}
-// The homepage opens a little way down, so the whole first screen of text is in view.
-// Change HOME_START to open higher or lower. Other pages open at the very top.
-const HOME_START = 100;
-const startY = () => {
-  const first = document.querySelector(".hero .eyebrow"); // only the homepage has this
-  if (!first) return 0;
-  // never so far that the first line slides under the top bar (it's taller on phones)
-  const room = first.getBoundingClientRect().top + scrollY - document.querySelector(".nav").offsetHeight - 16;
-  return Math.round(Math.max(0, Math.min(HOME_START, room)));
-};
-const openAtStart = () => window.scrollTo({ top: startY(), behavior: "instant" });
-const returning = cameBack && Number.isFinite(savedY) && savedY > startY() && !goTo;
-if (!returning) openAtStart();
-addEventListener("pagehide", () => {
-  try { sessionStorage.setItem(pageKey, String(scrollY)); } catch (e) {}
-});
-// The page can still be growing as pictures and the featured cards load, so keep
-// nudging it to the saved spot until it's reached, or until the reader scrolls themselves
-const restoreScroll = (y) => {
-  let tries = 0, done = false;
-  const stop = () => { done = true; };
-  ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => addEventListener(t, stop, { once: true, passive: true }));
-  const step = () => {
-    if (done || tries++ > 15) return;
-    window.scrollTo({ top: y, behavior: "instant" });
-    if (Math.abs(scrollY - y) > 2) setTimeout(step, 100);
-  };
-  step();
-};
-window.addEventListener("load", () => {
-  const target = goTo && document.getElementById(goTo);
-  if (target) target.scrollIntoView();
-  else if (returning) restoreScroll(savedY);
-  else openAtStart();
-});
-
-// Portfolio tabs: show the 3 cards for the chosen category
-const viewMore = document.querySelector(".view-more");
-const showCategory = (btn, animate) => {
-  document.querySelectorAll(".filter").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  const f = btn.dataset.filter;
-  viewMore.href = btn.dataset.more || "#";
-  let i = 0;
-  document.querySelectorAll(".grid .card").forEach((card) => {
-    card.hidden = !card.dataset.type.split(" ").includes(f);
-    if (!animate) return;
-    card.classList.remove("pop", "reveal");
-    if (!card.hidden) {
-      void card.offsetWidth; // restart the animation
-      card.style.setProperty("--d", `${i++ * 0.07}s`);
-      card.classList.add("pop");
-    }
+// ---------- LIGHT / DARK SWITCH ----------
+// It starts on the device's own setting (and follows it if that changes) until the
+// visitor uses the switch; after that their choice is remembered. boot.js applies it
+// before each page is drawn.
+const themeToggle = $(".theme-toggle");
+if (themeToggle) {
+  const sync = () => themeToggle.setAttribute("aria-pressed", String(root.dataset.theme === "light"));
+  themeToggle.addEventListener("click", () => {
+    if (root.dataset.theme === "light") delete root.dataset.theme;
+    else root.dataset.theme = "light";
+    try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch {}
+    sync();
   });
-  // replay the little entrance on the "View more" link too
-  if (animate) { viewMore.classList.remove("pop"); void viewMore.offsetWidth; viewMore.classList.add("pop"); }
-};
-if (viewMore) { // home page only; the work page has its own tabs (work.js)
-  document.querySelectorAll(".filter").forEach((btn) => {
-    btn.addEventListener("click", () => showCategory(btn, true));
-  });
-  showCategory(document.querySelector(".filter.active"), false);
-
-  // Clicking a card's picture opens the matching page: websites go to Examples,
-  // videos and design open that tab of the Portfolio. It uses the same
-  // address as each tab's "View more" link (data-more on the tab buttons)
-  const moreFor = {};
-  document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
-  const names = { video: "videos", design: "design work" };
-  document.querySelectorAll(".grid .card").forEach((card) => {
-    const type = card.dataset.type.split(" ").find((t) => t !== "fav");
-    const media = card.querySelector(":scope > .thumb, :scope > img");
-    if (!moreFor[type] || !media) return;
-    const link = document.createElement("a");
-    link.className = "card-media";
-    link.href = moreFor[type];
-    link.setAttribute("aria-label", type === "web" ? "See all website examples" : `See more ${names[type] || "work"} in my portfolio`);
-    media.replaceWith(link);
-    link.append(media);
+  sync();
+  const device = matchMedia("(prefers-color-scheme: light)");
+  device.addEventListener?.("change", () => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    if (saved) return;
+    if (device.matches) root.dataset.theme = "light"; else delete root.dataset.theme;
+    sync();
   });
 }
 
-// Selected work: a new random set on every load, taken from the Work page like the
-// featured stack. Each tab gets 3 pieces, and Favourites shows two websites and a logo.
-// The cards written in index.html stay if the Work page can't be read (for
-// example when the file is opened straight from your computer).
-const shuffleSelectedWork = async () => {
-  if (location.protocol === "file:") return;
-  let doc;
-  try {
-    const res = await fetch("work.html");
-    if (!res.ok) return;
-    doc = new DOMParser().parseFromString(await res.text(), "text/html");
-  } catch { return; }
+// ---------- TOUCH SCREENS ----------
+// There's no hover on a touch screen, so a tap on a picture opens its description
+// box (and closes any other one). A tap anywhere else closes it.
+const OPENABLE = ".tile, .card, .stack-card";
+document.addEventListener("pointerup", (e) => {
+  if (e.pointerType === "mouse") return;
+  const box = e.target.closest(OPENABLE);
+  $$(".open").forEach((el) => { if (el !== box && el.matches(OPENABLE)) el.classList.remove("open"); });
+  if (!box || e.target.closest("a, button")) return; // links and buttons just work as usual
+  box.classList.toggle("open");
+});
 
-  const tilesFor = (topic, poolId) => [
-    ...doc.querySelectorAll(`.mosaic[data-topic="${topic}"] .tile`),
-    ...(doc.getElementById(poolId)?.content.querySelectorAll(".tile") || []),
-  ];
-  const kinds = {
-    web: { tiles: tilesFor("web"), picture: ".ex-preview" },
-    design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["work.html?tab=design&go=work", "See all logos"] },
-  };
-  const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
-
-  Object.entries(kinds).forEach(([type, kind]) => {
-    const cards = [...document.querySelectorAll(".grid .card")].filter((c) => c.dataset.type.split(" ").includes(type));
-    const pool = kind.tiles.filter((t) => t.querySelector(`.tile-media ${kind.picture}`));
-    if (pool.length < cards.length) return;
-    for (let i = pool.length - 1; i > 0; i--) {
-      const k = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[k]] = [pool[k], pool[i]];
-    }
-    cards.forEach((card, i) => {
-      const tile = pool[i];
-      const picture = document.importNode(tile.querySelector(`.tile-media ${kind.picture}`), true);
-      let media = picture;
-      if (type === "web") picture.classList.add("thumb");
-      if (type === "design") {
-        picture.className = "logo-img";
-        picture.style.setProperty("--logo-bg", tile.style.getPropertyValue("--logo-bg"));
-      }
-      card.querySelector(".card-media > *, :scope > .thumb, :scope > img").replaceWith(media);
-
-      const [href, label] = kind.link ||
-        [tile.querySelector(".desc-link").getAttribute("href"), "View example"];
-      const desc = card.querySelector(".card-desc");
-      desc.firstChild.textContent = `${text(tile, ".tile-more p")} `;
-      const button = desc.querySelector(".desc-btn") || desc.appendChild(Object.assign(document.createElement("a"), { className: "desc-btn" }));
-      button.setAttribute("href", href);
-      button.textContent = label;
-
-      const body = card.querySelector(".card-body");
-      body.querySelector("h3").textContent = text(tile, ".tile-label h3");
-      body.querySelector("p").textContent = text(tile, ".tile-meta");
-      const link = body.querySelector(".card-link") || body.appendChild(Object.assign(document.createElement("a"), { className: "card-link" }));
-      link.setAttribute("href", href);
-      link.textContent = `${label} →`;
-
-      const favourite = i === 0 || (type === "web" && i === 1); // two websites and a logo
-      card.dataset.type = favourite ? `${type} fav` : type;
-    });
-  });
-  // show the right cards for whichever tab is open by now
-  showCategory(document.querySelector(".filter.active"), false);
-};
-if (viewMore) shuffleSelectedWork();
-
-// Booking form
-const form = document.getElementById("booking");
-const status = form?.querySelector(".form-status");
-
+// ---------- BOOKING FORM ----------
+const form = $("#booking");
+const formStatus = form?.querySelector(".form-status");
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
-
   // Every field the visitor filled in is sent as-is (name, email, about, service,
   // budget, availability, links). Add the subject and reply address on top.
   const data = new FormData(form);
   // spam bots tick every box, including the hidden one people never see: pretend it worked
-  if (data.get("botcheck")) { form.reset(); status.textContent = "Thanks! I'll reply within 48 hours to set up your call."; return; }
+  if (data.get("botcheck")) { form.reset(); formStatus.textContent = "Thanks! I'll reply within 48 hours to set up your call."; return; }
   data.delete("botcheck");
   data.set("access_key", WEB3FORMS_ACCESS_KEY);
   data.set("subject", `New consultation request from ${data.get("name")}`);
   data.set("replyto", data.get("email")); // "Reply" in your inbox goes to the visitor
 
-  status.textContent = "Sending…";
+  formStatus.textContent = "Sending…";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -195,216 +135,25 @@ form?.addEventListener("submit", async (e) => {
     const result = await res.json();
     if (!res.ok || !result.success) throw new Error(result.message);
     form.reset();
-    status.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
+    formStatus.textContent = "Thanks! I'll reply within 48 hours to set up your call.";
   } catch {
-    status.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
+    formStatus.textContent = "Something went wrong. Please email me at maxim.antonovich@icloud.com.";
   }
 });
 
-// ---------- MOTION ----------
-// true when the device asks for less motion, or the visitor turns on "Reduce motion" in the
-// accessibility menu. Read live, so the menu switch applies straight away.
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-Object.defineProperty(globalThis, "reduceMotion", {
-  get: () => motionQuery.matches || document.documentElement.classList.contains("a11y-motion"),
-  configurable: true,
-});
-
-// Tiles (portfolio cards, steps, services): the liquid-glass highlight follows
-// the cursor
-const finePointer = matchMedia("(hover: hover)").matches;
-const clampHalf = (v) => Math.max(-0.5, Math.min(0.5, v));
-// run a mouse-move handler at most once per drawn frame
-const onFrame = (fn) => {
-  let raf = 0, last = null;
-  return (e) => { last = e; if (!raf) raf = requestAnimationFrame(() => { raf = 0; fn(last); }); };
-};
-const setGlass = (el, x, y) => {
-  el.style.setProperty("--mx", `${((clampHalf(x) + 0.5) * 100).toFixed(1)}%`);
-  el.style.setProperty("--my", `${((clampHalf(y) + 0.5) * 100).toFixed(1)}%`);
-};
-
-if (finePointer) {
-  document.querySelectorAll(".step, .service").forEach((tile) => {
-    tile.addEventListener("pointermove", onFrame((e) => {
-      const r = tile.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      setGlass(tile, x, y);
-    }));
-  });
-}
-
-// Portfolio: focus the hovered card, blur the rest, and let it drift + tilt
-// slowly toward the cursor (mouse/trackpad only)
-const grid = document.querySelector(".grid");
-if (grid && !reduceMotion && finePointer) {
-  const MOVE = 6;   // max px the card drifts toward the cursor
-  const TILT = 5;   // max degrees of perspective tilt
-  const EASE = 0.06; // lower = slower, more delayed follow
-  const state = new Map();
-  let raf = null, unfocusTimer = null;
-
-  const tick = () => {
-    raf = null;
-    let moving = false;
-    state.forEach(({ cur, tgt }, card) => {
-      for (const k in cur) {
-        const d = tgt[k] - cur[k];
-        if (Math.abs(d) > 0.01) { cur[k] += d * EASE; moving = true; } else cur[k] = tgt[k];
-      }
-      card.style.transform = !cur.tx && !cur.ty && !cur.rx && !cur.ry ? "" :
-        `perspective(900px) translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
-        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
-    });
-    if (moving) raf = requestAnimationFrame(tick);
-  };
-  const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-
-  document.querySelectorAll(".grid .card").forEach((card) => {
-    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0 });
-    const s = { cur: rest(), tgt: rest() };
-    state.set(card, s);
-
-    card.addEventListener("pointerenter", () => {
-      clearTimeout(unfocusTimer);
-      card.classList.add("active");
-      grid.classList.add("focusing");
-    });
-    card.addEventListener("pointermove", onFrame((e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;  // -0.5 … 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      s.tgt.tx = x * MOVE * 2;
-      s.tgt.ty = y * MOVE * 2;
-      s.tgt.rx = -y * TILT * 2;
-      s.tgt.ry = x * TILT * 2;
-      setGlass(card, x, y);
-      run();
-    }));
-    card.addEventListener("pointerleave", () => {
-      card.classList.remove("active");
-      Object.assign(s.tgt, rest());
-      run();
-      // short delay so moving between cards doesn't flash everything sharp
-      unfocusTimer = setTimeout(() => grid.classList.remove("focusing"), 120);
-    });
-  });
-}
-
-// Buttons: when the cursor comes near, they swell like a bubble and stretch a
-// few px toward it. They never move or tilt: they only scale left/right and
-// up/down, then wobble gently back when it leaves (mouse/trackpad only)
-if (!reduceMotion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const RANGE = 30;    // px around a button where it starts reaching for the cursor
-  const GROW = 0.035;  // how much it swells while the cursor is on it
-  const REACH_X = 5;   // px it stretches toward the cursor, left or right
-  const REACH_Y = 3;   // px it stretches toward the cursor, up or down
-  const SPRING = 0.18, DAMP = 0.7; // lower damping = more wobble
-
-  const magnets = [...document.querySelectorAll(".btn, .nav-cta, .nav-home, .filter, .view-more, .theme-toggle, .stack-arrow")].map((el) => {
-    el.classList.add("magnetic");
-    // sx/sy: current scale, vx/vy: its speed, ox/oy: the side it stretches from (%)
-    const m = { el, sx: 1, sy: 1, vx: 0, vy: 0, ox: 50, oy: 50, down: false };
-    el.addEventListener("pointerdown", () => { m.down = true; kick(); });
-    return m;
-  });
-  let px = -1e5, py = -1e5, raf = null;
-  const clamp1 = (v) => Math.max(-1, Math.min(1, v));
-
-  const frame = () => {
-    raf = null;
-    let busy = false;
-    // read every button's position first, then move them, so the browser
-    // doesn't have to redo the layout between each one
-    const rects = magnets.map((m) => m.el.getBoundingClientRect());
-    magnets.forEach((m, i) => {
-      const r = rects[i];
-      if (!r.width) return; // hidden
-      // far away and already at rest: nothing to do
-      if (m.sx === 1 && m.sy === 1 && !m.vx && !m.vy && !m.down &&
-          (px < r.left - RANGE || px > r.right + RANGE || py < r.top - RANGE || py > r.bottom + RANGE)) return;
-      const w = m.el.offsetWidth, h = m.el.offsetHeight;
-      // undo our own scaling to find where the button really sits
-      const left = r.left - (m.ox / 100) * w * (1 - m.sx);
-      const top = r.top - (m.oy / 100) * h * (1 - m.sy);
-      const dx = px - (left + w / 2), dy = py - (top + h / 2);
-      const gap = Math.hypot(Math.max(Math.abs(dx) - w / 2, 0), Math.max(Math.abs(dy) - h / 2, 0));
-      const f = Math.max(0, 1 - gap / RANGE); // 1 on the button → 0 at the edge of the range
-      const nx = clamp1(dx / (w / 2)), ny = clamp1(dy / (h / 2)); // which side the cursor is on
-
-      const base = m.down ? 0.96 : 1 + GROW * (gap === 0 ? 1 : f * 0.4);
-      const tsx = base + (REACH_X * Math.abs(nx) * f) / w;
-      const tsy = base + (REACH_Y * Math.abs(ny) * f) / h;
-      // anchor the far side, so the near side reaches out toward the cursor
-      const tox = 50 - nx * 50 * f, toy = 50 - ny * 50 * f;
-
-      m.vx = (m.vx + (tsx - m.sx) * SPRING) * DAMP; m.sx += m.vx;
-      m.vy = (m.vy + (tsy - m.sy) * SPRING) * DAMP; m.sy += m.vy;
-      m.ox += (tox - m.ox) * 0.2;
-      m.oy += (toy - m.oy) * 0.2;
-
-      const still = Math.abs(tsx - m.sx) < 0.0005 && Math.abs(tsy - m.sy) < 0.0005 &&
-                    Math.abs(m.vx) < 0.0005 && Math.abs(m.vy) < 0.0005 &&
-                    Math.abs(tox - m.ox) < 0.1 && Math.abs(toy - m.oy) < 0.1;
-      if (still) { m.sx = tsx; m.sy = tsy; m.ox = tox; m.oy = toy; m.vx = m.vy = 0; } else busy = true;
-
-      const t = m.sx === 1 && m.sy === 1 ? "none" : `scale(${m.sx.toFixed(4)}, ${m.sy.toFixed(4)})`;
-      const o = `${m.ox.toFixed(1)}% ${m.oy.toFixed(1)}%`;
-      if (t !== m.t) { m.el.style.transform = t; m.t = t; }
-      if (t !== "none" && o !== m.o) { m.el.style.transformOrigin = o; m.o = o; }
-    });
-    if (busy) raf = requestAnimationFrame(frame);
-  };
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
-
-  window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); }, { passive: true });
-  window.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("pointerup", () => { magnets.forEach((m) => (m.down = false)); kick(); });
-  window.addEventListener("pointercancel", () => { magnets.forEach((m) => (m.down = false)); kick(); });
-  document.documentElement.addEventListener("pointerleave", () => { px = py = -1e5; kick(); });
-}
-
-// Hero clock: every 3s the rotating word and the featured-work stack move on
-// together. Hovering the stack holds both, so they always stay in step.
-const HERO_EVERY = 3000; // ms
-const heroClock = (() => {
-  const subs = [];
-  const holds = new Set();
-  let timer = null, due = 0, left = HERO_EVERY, running = false;
-  const emit = (e) => subs.forEach((f) => f(e));
-  const arm = (ms) => {
-    clearTimeout(timer);
-    left = ms;
-    due = performance.now() + ms;
-    if (!holds.size) timer = setTimeout(() => { emit("tick"); arm(HERO_EVERY); }, ms);
-  };
-  return {
-    on: (f) => subs.push(f),
-    start() { running = true; arm(HERO_EVERY); emit("restart"); },
-    // start a fresh 3s (after someone clicks an arrow or a dot)
-    restart() { if (running) { arm(HERO_EVERY); emit("restart"); } },
-    hold(why) {
-      if (!running || holds.has(why)) return;
-      if (!holds.size) { clearTimeout(timer); left = Math.max(0, due - performance.now()); emit("pause"); }
-      holds.add(why);
-    },
-    release(why) {
-      if (!holds.delete(why) || holds.size) return;
-      arm(left);
-      emit("resume");
-    },
-  };
-})();
-
-// Hero: every 3s flip the first word to the next discipline, in the next of
-// 5 related fonts. 3 words and 5 fonts, so the pairings keep changing.
-const flip = document.querySelector(".flip");
-if (flip && !reduceMotion) {
-  const word = flip.querySelector(".flip-word");
+// ---------- HOME: THE CHANGING WORD ----------
+// Every 3 seconds the first word changes to the next one, in the next of 5 fonts
+// (3 words and 5 fonts, so the pairings keep changing). The old word rolls up and
+// fades as the new one rolls in, and "that" slides along to make room. All of it
+// is done with transform and opacity, which the browser animates without redrawing.
+const flip = $(".flip");
+if (flip) {
+  const word = $(".flip-word", flip);
+  const after = $(".flip-rest");
   const words = ["Websites", "Graphics", "Designs"]; // add "Videos" back here to bring it back
-  // EDIT: the fonts are loaded in index.html. size scales a font that looks
-  // smaller or bigger than the rest, without changing the line height
+  const EVERY = 3000; // ms between changes
+  // EDIT: the fonts are stored in fonts/ and listed at the top of styles.css. size scales
+  // a font that looks smaller or bigger than the rest, without changing the line height
   const fonts = [
     { family: '"Space Grotesk"', weight: 700 },                                        // the site's own font
     { family: '"Instrument Serif"', weight: 400, style: "italic", size: 1.12, spacing: "-.01em" }, // elegant, slightly cursive
@@ -413,439 +162,245 @@ if (flip && !reduceMotion) {
     { family: '"Bricolage Grotesque"', weight: 800, stretch: "75%" },                  // condensed and quirky
     { family: '"Playfair Display"', weight: 700, style: "italic", spacing: "-.015em" }, // high-contrast, editorial
   ];
-  let w = 0, fi = 0;
+  let w = 0, fi = 0, onScreen = true;
 
   const setFont = (f) => {
     const size = f.size || 1;
-    word.style.fontFamily = `${f.family}, var(--sans)`;
-    word.style.fontWeight = f.weight;
-    word.style.fontStyle = f.style || "normal";
-    word.style.fontStretch = f.stretch || "normal";
-    word.style.fontSize = `${size}em`;
-    word.style.lineHeight = (1 / size).toFixed(3); // keeps the line the same height
-    word.style.letterSpacing = f.spacing || "";
-    word.style.fontVariationSettings = f.fvs || "normal";
+    Object.assign(word.style, {
+      fontFamily: `${f.family}, var(--sans)`,
+      fontWeight: f.weight,
+      fontStyle: f.style || "normal",
+      fontStretch: f.stretch || "normal",
+      fontSize: `${size}em`,
+      lineHeight: (1 / size).toFixed(3), // keeps the line the same height
+      letterSpacing: f.spacing || "",
+      fontVariationSettings: f.fvs || "normal",
+    });
     word.style.setProperty("--slant", f.style === "italic" ? ".05em" : "0em"); // room for the slant
   };
 
-  // keep the rest of the line sliding smoothly as the word changes length.
-  // Measures the space the word takes up in the line (its padding is cancelled
-  // out by its negative margins, see .flip-word in styles.css)
-  const fit = () => {
-    const cs = getComputedStyle(word);
-    const width = word.offsetWidth + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight);
-    flip.style.width = `${width}px`;
-  };
-  document.fonts.ready.then(fit);
-  document.fonts.addEventListener("loadingdone", fit);
-  window.addEventListener("resize", fit);
-  // fetch all five fonts up front, so the first swap to each isn't blank or jumpy
-  fonts.forEach((f) => document.fonts.load(`${f.style || "normal"} ${f.weight} 100px ${f.family}`).catch(() => {}));
-
-  // The old and new words overlap: the old one rolls up and blurs away while
-  // the new one rolls in from below and sharpens. The blur plus a slight
-  // vertical stretch reads as motion blur. Meanwhile the width eases (CSS) so
-  // "that" glides to fit, and the line below never moves.
-  const BLUR = "10px";
-  const OUT_MS = 550;
-  // Browsers pause animations in background tabs, so never wait on them:
-  // clear any leftovers before each change, and remove the old word on a timer
-  const tidy = () => {
-    flip.querySelectorAll(".flip-word.leaving").forEach((el) => el.remove());
+  const change = () => {
+    flip.querySelectorAll(".leaving").forEach((el) => el.remove());
     word.getAnimations().forEach((a) => a.cancel());
-  };
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { tidy(); fit(); } });
+    after.getAnimations().forEach((a) => a.cancel());
+    const before = flip.getBoundingClientRect().width;
 
-  heroClock.on((e) => {
-    if (e !== "tick") return;
-    tidy();
-    const show = !document.hidden; // no animation if nobody can see it
-    if (show) {
-      const leaving = word.cloneNode(true);
-      leaving.classList.add("leaving");
-      flip.appendChild(leaving);
-      leaving.animate(
-        [
-          { transform: "none", opacity: 1, filter: "blur(0px)" },
-          { transform: "translateY(-45%) rotateX(75deg) scaleY(1.2)", opacity: 0, filter: `blur(${BLUR})` },
-        ],
-        { duration: OUT_MS, easing: "cubic-bezier(.55, 0, .8, .4)", fill: "forwards" }
-      );
-      setTimeout(() => leaving.remove(), OUT_MS + 50);
-    }
+    const leaving = word.cloneNode(true);
+    leaving.classList.add("leaving");
+    leaving.setAttribute("aria-hidden", "true");
+    flip.append(leaving);
+    leaving.animate(
+      [{ transform: "none", opacity: 1 }, { transform: "translateY(-45%) rotateX(75deg) scaleY(1.2)", opacity: 0 }],
+      { duration: 550, easing: "cubic-bezier(.55, 0, .8, .4)", fill: "forwards" }
+    );
+    setTimeout(() => leaving.remove(), 600);
 
     w = (w + 1) % words.length;
     fi = (fi + 1) % fonts.length;
     word.textContent = words[w];
     setFont(fonts[fi]);
-    fit();
-    if (show) word.animate(
-      [
-        { transform: "translateY(45%) rotateX(-75deg) scaleY(1.2)", opacity: 0, filter: `blur(${BLUR})` },
-        { transform: "none", opacity: 1, filter: "blur(0px)" },
-      ],
+    word.animate(
+      [{ transform: "translateY(45%) rotateX(-75deg) scaleY(1.2)", opacity: 0 }, { transform: "none", opacity: 1 }],
       { duration: 750, delay: 120, easing: "cubic-bezier(.2, .8, .2, 1)", fill: "backwards" }
     );
-  });
+    // "that" starts where it was and slides to its new spot
+    const shift = before - flip.getBoundingClientRect().width;
+    if (Math.abs(shift) > 0.5) {
+      after.animate([{ transform: `translateX(${shift}px)` }, { transform: "none" }],
+        { duration: 750, easing: "cubic-bezier(.65, 0, .35, 1)" });
+    }
+  };
+
+  // only while someone can see it
+  setInterval(() => { if (onScreen && !document.hidden && !reduceMotion()) change(); }, EVERY);
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(flip);
+  // fetch the other fonts once the page has loaded, so each first change is smooth
+  addEventListener("load", () => {
+    fonts.forEach((f) => document.fonts?.load(`${f.style || "normal"} ${f.weight} 100px ${f.family}`).catch(() => {}));
+  }, { once: true });
 }
 
-// Featured work stack (home page hero): three random projects from the Work
-// page, shown as a stack of cards. Moves on with the rotating word, has arrows
-// and progress dots, and hovering the front card works like the Work page.
-const stackEl = document.querySelector(".hero-stack");
-const buildStack = async () => {
-  const text = (e) => e?.textContent.trim() || "";
-  const linkOf = (a) => a && { href: a.getAttribute("href"), text: text(a), external: a.target === "_blank" };
-  const thumbOf = (e) => [...(e?.classList || [])].find((c) => /^t\d+$/.test(c));
-  // a tile on the Work page
-  const fromTile = (t) => ({
-    thumb: thumbOf(t.querySelector(".thumb")),
-    poster: t.querySelector(".ex-preview")?.outerHTML, // website examples use a mini poster
-    img: t.querySelector(".tile-media img")?.getAttribute("src"),
-    alt: t.querySelector(".tile-media img")?.getAttribute("alt"),
-    title: text(t.querySelector(".tile-label h3")),
-    meta: text(t.querySelector(".tile-meta")),
-    desc: text(t.querySelector(".tile-more p")),
-    link: linkOf(t.querySelector(".tile-more .desc-link")),
-    logo: t.classList.contains("logo-tile"),
-    bg: t.style.getPropertyValue("--logo-bg").trim(),
-  });
-  // a card in "Selected work" on this page (used if the Work page can't be read)
-  const fromCard = (c) => ({
-    thumb: thumbOf(c.querySelector(".thumb")),
-    poster: c.querySelector(".ex-preview")?.outerHTML,
-    img: c.querySelector("img")?.getAttribute("src"),
-    alt: c.querySelector("img")?.getAttribute("alt"),
-    title: text(c.querySelector(".card-body h3")),
-    meta: text(c.querySelector(".card-body p")),
-    desc: [...(c.querySelector(".card-desc")?.childNodes || [])]
-      .filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(" ").trim(),
-    link: linkOf(c.querySelector(".card-body .card-link")),
-    logo: !!c.querySelector("img.logo-img"),
-    bg: c.querySelector("img.logo-img")?.style.getPropertyValue("--logo-bg").trim() || "",
-  });
+// ---------- HOME: FEATURED WORK DECK AND "SOME OF MY WORK" ----------
+// Both are picked at random on every visit from the Portfolio page (work.html), so
+// new work only needs adding there. If it can't be read (for example when the file
+// is opened straight from your computer), the cards written in index.html are used.
+const stackEl = $(".hero-stack");
+const grid = $(".grid");
+const viewMore = $(".view-more");
 
-  let pool = [];
-  // Browsers won't let a page read other files when it's opened straight from
-  // your computer, so this only works once the site is online
-  if (location.protocol !== "file:") {
-    try {
-      const res = await fetch("work.html");
-      if (res.ok) {
-        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
-        pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
-      }
-    } catch {}
-  }
-  const real = (p) => p.img || p.poster;
-  pool = pool.filter(real);
-  if (pool.length < 3) pool = [...document.querySelectorAll(".grid .card")].map(fromCard).filter(real);
-  if (pool.length < 3) return false;
-
-  // pick 3 at random, with different pictures where possible
-  for (let i = pool.length - 1; i > 0; i--) {
-    const k = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[k]] = [pool[k], pool[i]];
-  }
-  const picks = [], seen = new Set();
-  const take = (p) => {
-    const key = p.img || p.poster || p.thumb;
-    if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
+if (stackEl || grid) {
+  const shuffle = (a) => {
+    for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; }
+    return a;
   };
-  // one of each kind (a website and a logo) when there are both
-  const kind = (p) => (p.logo ? "logo" : "web");
-  ["web", "logo"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
-  pool.forEach(take);
-  for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
-  picks.sort(() => Math.random() - 0.5); // so the same kind isn't always the front card
-
+  const text = (el, sel) => el.querySelector(sel)?.textContent.trim() || "";
   const el = (tag, cls, txt) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (txt != null) e.textContent = txt;
     return e;
   };
-  const makeCard = (p) => {
-    const card = el("article", "tile stack-card" + (p.logo ? " logo-card" : ""));
+  const link = (cls, href, txt) => { const a = el("a", cls, txt); a.setAttribute("href", href); return a; };
+  // where each tab's "View more +" (and each card's picture) goes: data-more on the tab buttons
+  const moreFor = {};
+  $$(".filters .filter[data-filter]").forEach((b) => { moreFor[b.dataset.filter] = b.dataset.more; });
+  const LOGOS = { href: "work.html?tab=design&go=work", label: "See all logos" };
+
+  // one project, read from a Portfolio tile...
+  const fromTile = (t) => {
+    const logo = t.classList.contains("logo-tile");
+    return {
+      logo,
+      media: t.querySelector(".tile-media > .ex-preview, .tile-media > img"),
+      bg: t.style.getPropertyValue("--logo-bg").trim(),
+      title: text(t, ".tile-label h3"),
+      meta: text(t, ".tile-meta"),
+      desc: text(t, ".tile-more p"),
+      href: logo ? LOGOS.href : t.querySelector(".tile-more .desc-link")?.getAttribute("href") || "examples.html",
+      label: logo ? LOGOS.label : "View example",
+    };
+  };
+  // ...or from a card already on this page
+  const fromCard = (c) => ({
+    logo: c.dataset.type.split(" ").includes("design"),
+    media: c.querySelector(".card-media > *"),
+    bg: c.querySelector(".card-media img")?.style.getPropertyValue("--logo-bg").trim() || "",
+    title: text(c, ".card-body h3"),
+    meta: text(c, ".card-body p"),
+    desc: text(c, ".card-desc p"),
+    href: c.querySelector(".desc-btn")?.getAttribute("href") || "#",
+    label: text(c, ".desc-btn"),
+  });
+
+  // a copy of a project's picture: a logo image, or a website's preview poster
+  const picture = (p, sizes, eager) => {
+    const pic = document.importNode(p.media, true);
+    if (pic.tagName === "IMG") {
+      pic.className = "logo-img";
+      pic.sizes = sizes;
+      pic.loading = eager ? "eager" : "lazy";
+      pic.style.setProperty("--logo-bg", p.bg);
+    } else pic.classList.add("thumb");
+    return pic;
+  };
+
+  // ---- "Some of my work": three cards per tab ----
+  const showTab = (btn) => {
+    if (!btn || !grid) return;
+    $$(".filters .filter").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    if (viewMore) viewMore.setAttribute("href", btn.dataset.more || "#");
+    $$(".card", grid).forEach((c) => {
+      c.hidden = !c.dataset.type.split(" ").includes(btn.dataset.filter);
+      c.classList.remove("open");
+    });
+  };
+  $$(".filters .filter").forEach((b) => b.addEventListener("click", () => showTab(b)));
+  showTab($(".filters .filter.active"));
+
+  const makeCard = (p, type, fav) => {
+    const card = el("article", "card");
+    card.dataset.type = fav ? `${type} fav` : type;
+    const media = link("card-media", moreFor[type] || p.href);
+    media.setAttribute("aria-label", type === "web" ? "See all website examples" : "See more design work in my portfolio");
+    media.append(picture(p, "360px", false));
+    const body = el("div", "card-body");
+    body.append(el("h3", null, p.title), el("p", null, p.meta), link("card-link", p.href, `${p.label} →`));
+    const desc = el("div", "card-desc");
+    desc.append(el("p", null, p.desc), link("desc-btn", p.href, p.label));
+    card.append(media, body, desc);
+    return card;
+  };
+  const fillGrid = (pool) => {
+    if (!grid) return;
+    const cards = [];
+    for (const type of ["web", "design"]) {
+      const picks = shuffle(pool.filter((p) => p.logo === (type === "design"))).slice(0, 3);
+      if (picks.length < 3) return; // not enough: keep the cards written in index.html
+      // Favourites (the star) shows two websites and a logo
+      picks.forEach((p, i) => cards.push(makeCard(p, type, i === 0 || (type === "web" && i === 1))));
+    }
+    grid.replaceChildren(...cards);
+  };
+
+  // ---- the featured work deck: three projects, flipped through with the arrows ----
+  const makeDeckCard = (p) => {
+    const card = el("article", "stack-card" + (p.logo ? " logo-tile" : ""));
+    if (p.logo) card.style.setProperty("--logo-bg", p.bg);
     const media = el("div", "tile-media");
-    if (p.img) {
-      const img = el("img"); img.src = p.img; img.alt = p.alt || "";
-      if (p.logo) { img.className = "logo-img"; img.style.setProperty("--logo-bg", p.bg); }
-      media.append(img);
-    } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
-    else media.append(el("div", `thumb ${p.thumb || "t10"}`));
-    if (p.logo && !p.link) p.link = { href: "work.html?tab=design&go=work", text: "See all logos →" };
+    media.append(picture(p, "(max-width: 900px) 380px, 440px", true));
     const info = el("div", "tile-info"), label = el("div", "tile-label");
-    label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
+    // not headings: these cards sit inside the page intro
+    label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta));
     info.append(label);
     media.append(info);
     const more = el("div", "tile-more"), head = el("span", "more-head");
     head.setAttribute("aria-hidden", "true"); // already read out from the label
     head.append(el("span", "more-title", p.title), el("span", "more-meta", p.meta));
-    more.append(head, el("p", null, p.desc));
-    if (p.link) {
-      const a = el("a", "desc-link", p.link.text);
-      a.href = p.link.href;
-      if (p.link.external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-      more.append(a);
-    }
+    more.append(head, el("p", null, p.desc), link("desc-link", p.href, `${p.label} →`));
     card.append(media, more);
     return card;
   };
+  const buildDeck = (pool) => {
+    // one website and one logo where possible, then any third piece, in a random order
+    const mixed = shuffle([...pool]);
+    const picks = [mixed.find((p) => !p.logo), mixed.find((p) => p.logo)].filter(Boolean);
+    for (const p of mixed) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
+    shuffle(picks);
+    const cards = picks.map(makeDeckCard);
+    const n = cards.length;
+    const stage = $(".stack-stage", stackEl);
+    const status = $(".stack-status", stackEl);
+    $(".stack-cards", stackEl).replaceChildren(...cards);
+    let front = 0;
 
-  const cards = picks.map(makeCard);
-  stackEl.querySelector(".stack-cards").replaceChildren(...cards);
-  stackEl.style.setProperty("--every", `${HERO_EVERY}ms`);
-  const n = cards.length;
-  let front = 0, busy = false;
-  const posOf = (i) => (i - front + n) % n;
-  const offs = new Map(); // each card's "stop hovering" function
-
-  // dots, with a progress bar in the current one
-  const dots = picks.map((p, i) => {
-    const b = el("button", "stack-dot");
-    b.type = "button";
-    b.setAttribute("aria-label", `Project ${i + 1}: ${p.title}`);
-    b.append(el("span"));
-    b.addEventListener("click", () => {
-      const pos = posOf(i);
-      if (pos === 0) return;
-      go(pos === 1 ? 1 : -1);
-      heroClock.restart();
-    });
-    return b;
-  });
-  stackEl.querySelector(".stack-dots").replaceChildren(...dots);
-  const restartFill = () => dots.forEach((d, i) => {
-    d.classList.remove("run");
-    if (i === front) { void d.offsetWidth; d.classList.add("run"); }
-  });
-
-  const settle = () => {
-    cards.forEach((card, i) => {
-      const isFront = posOf(i) === 0;
-      card.inert = !isFront; // only the front card can be hovered, tabbed to or read out
-      card.tabIndex = isFront ? 0 : -1;
-    });
-    dots.forEach((d, i) => {
-      d.classList.toggle("active", i === front);
-      d.setAttribute("aria-current", String(i === front));
-      if (i !== front) d.classList.remove("run");
-    });
-  };
-
-  // Shuffling: the moving card follows a path out to the left, lifts a
-  // little, then once it's clear of the deck drops back and swings in behind
-  // the others (next), or the reverse (previous). The path is sampled into
-  // small steps with a sine ease in and out, so it stays smooth throughout.
-  const SHUFFLE_MS = 1000;
-  // front and back slots: keep in step with data-pos="0" / "2" in styles.css
-  const FRONT = { x: 0, y: 0, z: 0, r: 0, s: 1 };
-  const BACK = { x: 8, y: -9, z: -120, r: 6, s: 0.9 };
-  const OUT_X = 88, DIP_Y = 5, LIFT_Z = 30, TURN = 9, SHRINK = 0.08; // how far it swings out
-  const lerp = (p, q, t) => p + (q - p) * t;
-  const smooth = (v) => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
-  const toBack = [];
-  for (let i = 0, STEPS = 32; i <= STEPS; i++) {
-    const offset = i / STEPS;
-    const t = 0.5 - 0.5 * Math.cos(Math.PI * offset); // sine ease in/out
-    const out = Math.sin(Math.PI * t);               // 0 → 1 → 0: how far off to the side
-    const k = smooth(t);
-    const drop = smooth((t - 0.3) / 0.7);            // only goes behind once it's out
-    toBack.push({
-      offset,
-      translate: `${(lerp(FRONT.x, BACK.x, k) - OUT_X * out).toFixed(2)}% ` +
-                 `${(lerp(FRONT.y, BACK.y, k) + DIP_Y * out).toFixed(2)}% ` +
-                 `${(lerp(FRONT.z, BACK.z, drop) + LIFT_Z * out).toFixed(1)}px`,
-      rotate: `${(lerp(FRONT.r, BACK.r, k) - TURN * out).toFixed(2)}deg`,
-      scale: (lerp(FRONT.s, BACK.s, k) - SHRINK * out).toFixed(3),
-    });
-  }
-  const toFront = toBack.map((f, i, all) => ({ ...all[all.length - 1 - i], offset: f.offset }));
-
-  const go = (dir) => {
-    if (busy) return;
-    busy = true;
-    offs.forEach((off) => off());
-    const mover = dir > 0 ? cards[front] : cards[(front - 1 + n) % n];
-    front = (front + dir + n) % n;
-    if (!reduceMotion) mover.classList.add("shuffling"); // its path below replaces its CSS glide
-    cards.forEach((c, i) => { c.dataset.pos = String(posOf(i)); }); // the others glide (CSS)
-    settle();
-    if (!reduceMotion) mover.animate(dir > 0 ? toBack : toFront, { duration: SHUFFLE_MS, easing: "linear" });
-    // timers rather than the animation's own "finished", so a background tab
-    // can never leave the stack stuck
-    setTimeout(() => { mover.classList.remove("shuffling"); busy = false; }, reduceMotion ? 50 : SHUFFLE_MS + 20);
-  };
-  cards.forEach((c, i) => { c.dataset.pos = String(posOf(i)); });
-  settle();
-
-  // Hovering. The cards move and tilt, so hovering them directly made the
-  // edge slip out from under the cursor and flicker on and off. Instead, a
-  // still, invisible layer over the stack (.stack-hit) picks up the mouse and
-  // tells the front card what to do. Each frame only changes transforms, which
-  // the browser can do without repainting anything.
-  const stage = stackEl.querySelector(".stack-stage");
-  const hit = el("div", "stack-hit");
-  hit.setAttribute("aria-hidden", "true");
-  stage.querySelector(".stack-cards").after(hit);
-  const TILT = 7, MOVE = 6, PAN = 14, GLARE = 60, EASE = 0.12;
-  const aims = new Map(); // each card's "lean toward x, y" function
-  cards.forEach((card) => {
-    const media = card.querySelector(".tile-media");
-    const pic = media.firstElementChild;          // the image or placeholder
-    const glare = el("div", "stack-glare");
-    media.append(glare);
-    const zero = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, px: 0, py: 0, gx: 0, gy: 0 });
-    const cur = zero(), tgt = zero();
-    let raf = null;
-    const tick = () => {
-      raf = null;
-      let moving = false;
-      for (const k in cur) {
-        const d = tgt[k] - cur[k];
-        if (Math.abs(d) > 0.02) { cur[k] += d * EASE; moving = true; } else cur[k] = tgt[k];
-      }
-      card.style.transform = `translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
-        `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
-      pic.style.translate = `${cur.px.toFixed(2)}px ${cur.py.toFixed(2)}px`;
-      glare.style.translate = `${cur.gx.toFixed(1)}% ${cur.gy.toFixed(1)}%`;
-      if (moving) raf = requestAnimationFrame(tick);
+    // put each card in its place: 0 is the front, 1 and 2 peek out behind
+    const place = () => {
+      cards.forEach((c, i) => {
+        const pos = (i - front + n) % n;
+        c.dataset.pos = String(pos);
+        c.inert = pos !== 0; // only the front card can be hovered, tabbed to or read out
+        c.tabIndex = pos === 0 ? 0 : -1;
+        c.classList.remove("open");
+      });
     };
-    const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    aims.set(card, (x, y) => {
-      Object.assign(tgt, { tx: x * MOVE * 2, ty: y * MOVE * 2, rx: -y * TILT * 2, ry: x * TILT * 2,
-                           px: -x * PAN * 2, py: -y * PAN * 2, gx: x * GLARE, gy: y * GLARE });
-      run();
-    });
-    offs.set(card, () => {
-      card.classList.remove("active");
-      Object.assign(tgt, zero());
-      run();
-    });
-    // keyboard: the front card can be tabbed to
-    card.addEventListener("focus", () => card.classList.add("active"));
-    card.addEventListener("blur", () => offs.get(card)());
-  });
-
-  const frontCard = () => cards[front];
-  let hitRect = null, mx = 0, my = 0, aimRaf = null;
-  const activate = () => {
-    hitRect = hit.getBoundingClientRect(); // measured once, not on every move
-    frontCard().classList.add("active");
-  };
-  hit.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") activate(); });
-  hit.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    // after a shuffle, the new front card takes over under the cursor
-    if (!frontCard().classList.contains("active")) activate();
-    mx = e.clientX; my = e.clientY;
-    if (!finePointer || reduceMotion || aimRaf) return;
-    aimRaf = requestAnimationFrame(() => {
-      aimRaf = null;
-      aims.get(frontCard())(
-        clampHalf((mx - hitRect.left) / hitRect.width - 0.5),
-        clampHalf((my - hitRect.top) / hitRect.height - 0.5));
-    });
-  });
-  // moving between the card and its description panel keeps it open
-  const leave = (e) => {
-    const to = e.relatedTarget, panel = frontCard().querySelector(".tile-more");
-    if (to && (to === hit || panel.contains(to))) return;
-    offs.get(frontCard())();
-  };
-  hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); });
-  cards.forEach((c) => c.querySelector(".tile-more").addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") leave(e); }));
-  // touch: tap the stack to open or close the front card's description
-  hit.addEventListener("pointerup", (e) => {
-    if (e.pointerType === "mouse") return;
-    if (frontCard().classList.contains("active")) offs.get(frontCard())(); else activate();
-  });
-  document.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" && !stage.contains(e.target)) offs.get(frontCard())();
-  });
-
-  // arrows, keyboard arrows, and holding the clock while someone's looking
-  stage.querySelector(".stack-arrow.prev").addEventListener("click", () => { go(-1); heroClock.restart(); });
-  stage.querySelector(".stack-arrow.next").addEventListener("click", () => { go(1); heroClock.restart(); });
-  stage.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); heroClock.restart(); }
-  });
-  stage.addEventListener("pointerenter", () => heroClock.hold("hover"));
-  stage.addEventListener("pointerleave", () => heroClock.release("hover"));
-  stackEl.addEventListener("focusin", () => heroClock.hold("focus"));
-  stackEl.addEventListener("focusout", (e) => { if (!stackEl.contains(e.relatedTarget)) heroClock.release("focus"); });
-
-  heroClock.on((e) => {
-    if (e === "tick") { go(1); restartFill(); }
-    else if (e === "restart") restartFill();
-    else stackEl.classList.toggle("paused", e === "pause");
-  });
-  if (reduceMotion) stackEl.classList.add("static");
-  return true;
-};
-
-// start the hero clock once the stack is ready (so the first card and the
-// first word get their full 3 seconds together)
-(async () => {
-  if (stackEl) await buildStack();
-  if (!reduceMotion && (flip || stackEl)) heroClock.start();
-  // pause while the tab is in the background, so word and cards stay in step
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) heroClock.hold("hidden"); else heroClock.release("hidden");
-  });
-  // ...and while the top of the page is scrolled out of view
-  const hero = document.querySelector(".hero");
-  if (hero) {
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
-    }).observe(hero);
-  }
-})();
-
-// Ripple on button click
-document.querySelectorAll(".btn, .nav-cta").forEach((btn) => {
-  btn.addEventListener("pointerdown", (e) => {
-    if (reduceMotion) return;
-    const r = btn.getBoundingClientRect();
-    const dot = document.createElement("span");
-    dot.className = "ripple";
-    dot.style.left = `${e.clientX - r.left}px`;
-    dot.style.top = `${e.clientY - r.top}px`;
-    btn.appendChild(dot);
-    dot.addEventListener("animationend", () => dot.remove());
-  });
-});
-
-// Light / dark switch. It starts on the device's own light/dark setting (and follows
-// it if that changes), until the visitor uses the switch: after that their choice is
-// remembered. boot.js in each page's <head> applies it before the page paints.
-const themeToggle = document.querySelector(".theme-toggle");
-if (themeToggle) {
-  const root = document.documentElement;
-  const sync = () => themeToggle.setAttribute("aria-pressed", String(root.dataset.theme === "light"));
-  themeToggle.addEventListener("click", () => {
-    const apply = () => {
-      if (root.dataset.theme === "light") delete root.dataset.theme;
-      else root.dataset.theme = "light";
-      try { localStorage.setItem("theme", root.dataset.theme || "dark"); } catch {}
-      sync();
+    // the arrows swap the cards straight away: the front one goes to the back (or the back one comes forward)
+    const go = (dir) => {
+      const hadFocus = cards.some((c) => c.contains(document.activeElement));
+      front = (front + dir + n) % n;
+      place();
+      if (hadFocus) cards[front].focus();
+      status.textContent = `Project ${front + 1} of ${n}: ${picks[front].title}`;
     };
-    // soft cross-fade between themes where the browser supports it
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
-    else apply();
-  });
-  sync();
+    place();
+    $(".stack-arrow.prev", stage).addEventListener("click", () => go(-1));
+    $(".stack-arrow.next", stage).addEventListener("click", () => go(1));
+    stage.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      go(e.key === "ArrowRight" ? 1 : -1);
+    });
+  };
 
-  // no saved choice yet: follow the device when it switches between light and dark
-  const device = window.matchMedia("(prefers-color-scheme: light)");
-  device.addEventListener("change", () => {
-    let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch {}
-    if (saved) return;
-    if (device.matches) root.dataset.theme = "light"; else delete root.dataset.theme;
-    sync();
-  });
+  // ---- fill both from the Portfolio page ----
+  const loadWork = async () => {
+    // browsers won't let a page read another file when it's opened straight from your computer
+    if (location.protocol === "file:") return null;
+    try {
+      const res = await fetch("work.html");
+      if (!res.ok) return null;
+      return new DOMParser().parseFromString(await res.text(), "text/html");
+    } catch { return null; }
+  };
+  (async () => {
+    const doc = await loadWork();
+    let pool = doc ? $$(".mosaic .tile", doc).map(fromTile).filter((p) => p.media && p.title) : [];
+    if (pool.length >= 6) fillGrid(pool);
+    else if (grid) pool = $$(".card", grid).map(fromCard).filter((p) => p.media && p.title);
+    showTab($(".filters .filter.active"));
+    if (stackEl && pool.length >= 3) buildDeck(pool);
+  })();
 }
-
