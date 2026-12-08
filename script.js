@@ -875,3 +875,31 @@ if (navList) {
   });
   matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 }
+
+// Links to other pages of this site start downloading when the pointer rests on them
+// (or a finger touches them), so the next page opens a moment sooner. Skipped when
+// the device asks to save data, and in browsers that can't prefetch.
+if (document.createElement("link").relList?.supports?.("prefetch") && !navigator.connection?.saveData) {
+  const fetched = new Set([location.href.split("#")[0]]);
+  const pageLink = (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a || a.origin !== location.origin || a.target === "_blank" || a.hasAttribute("download")) return null;
+    return /(\.html|\/)$/.test(a.pathname) ? a : null;
+  };
+  const prefetch = (a) => {
+    const url = a.href.split("#")[0];
+    if (fetched.has(url)) return;
+    fetched.add(url);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.href = url;
+    document.head.append(hint);
+  };
+  let restTimer = 0;
+  document.addEventListener("pointerover", (e) => {
+    const a = pageLink(e);
+    if (a) { clearTimeout(restTimer); restTimer = setTimeout(() => prefetch(a), 80); }
+  }, { passive: true });
+  document.addEventListener("pointerout", () => clearTimeout(restTimer), { passive: true });
+  document.addEventListener("touchstart", (e) => { const a = pageLink(e); if (a) prefetch(a); }, { passive: true });
+}
