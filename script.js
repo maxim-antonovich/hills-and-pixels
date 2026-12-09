@@ -177,8 +177,9 @@ const shuffleSelectedWork = async () => {
       }
       card.querySelector(".card-media > *, :scope > .thumb, :scope > img").replaceWith(media);
 
+      // the button wording comes from the Portfolio tile ("View concept" or "View project")
       const [href, label] = kind.link ||
-        [tile.querySelector(".desc-link").getAttribute("href"), "View example"];
+        [tile.querySelector(".desc-link").getAttribute("href"), text(tile, ".desc-link").replace(/\s*→$/, "")];
       const desc = card.querySelector(".card-desc");
       desc.firstChild.textContent = `${text(tile, ".tile-more p")} `;
       const button = desc.querySelector(".desc-btn") || desc.appendChild(Object.assign(document.createElement("a"), { className: "desc-btn" }));

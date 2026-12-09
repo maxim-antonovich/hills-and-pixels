@@ -6,8 +6,8 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Services &amp; Prices | Hills &amp; Pixels</title>
-  <meta name="description" content="Website design for small businesses, creatives and musicians, plus logo and brand design. Clear packages in Canadian dollars and a free 15-minute call to start.">
+  <title>Website &amp; Logo Design Prices | Halton Hills | Hills &amp; Pixels</title>
+  <meta name="description" content="Website design from $700 and logo design from $200 CAD, by a web designer in Halton Hills serving Georgetown, Acton and Milton. Starts with a free call.">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -16,8 +16,8 @@
   <!-- what shows when someone shares a link to this page -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hills &amp; Pixels">
-  <meta property="og:title" content="Services &amp; Prices | Hills &amp; Pixels">
-  <meta property="og:description" content="Website design for small businesses, creatives and musicians, plus logo and brand design. Clear packages in Canadian dollars and a free 15-minute call to start.">
+  <meta property="og:title" content="Website &amp; Logo Design Prices | Halton Hills | Hills &amp; Pixels">
+  <meta property="og:description" content="Website design from $700 and logo design from $200 CAD, by a web designer in Halton Hills serving Georgetown, Acton and Milton. Starts with a free call.">
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="https://hillsandpixels.ca/services">
   <meta property="og:image" content="https://hillsandpixels.ca/images/og-image.jpg">
@@ -26,9 +26,100 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.6.0">
+  <link rel="stylesheet" href="styles.css?v=4.7.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
+  <!-- business details for Google (schema.org). The same block is on every page.
+       TODO: no business phone number is on the site yet. Add "telephone" here (on every page) once you have one.
+       TODO: add your Google Business Profile and social media links to "sameAs". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://hillsandpixels.ca/#business",
+    "name": "Hills & Pixels",
+    "url": "https://hillsandpixels.ca/",
+    "logo": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "image": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "description": "Website design and logo design for small businesses and creatives in Halton Hills, Ontario.",
+    "founder": {
+      "@type": "Person",
+      "name": "Maxim Antonovich"
+    },
+    "email": "maxim.antonovich@icloud.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Halton Hills",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Halton Hills"
+      },
+      {
+        "@type": "City",
+        "name": "Georgetown"
+      },
+      {
+        "@type": "City",
+        "name": "Acton"
+      },
+      {
+        "@type": "City",
+        "name": "Milton"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Ontario"
+      }
+    ],
+    "priceRange": "$200–$1,500 CAD",
+    "sameAs": []
+  }
+  </script>
+  <!-- the questions on this page, for Google. Keep it word for word with the FAQ below -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does a project take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Websites usually take two to four weeks, and logo design one to three weeks. The biggest factor is how quickly we agree on the plan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns the finished work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do. Once the project is paid for, the finished work is yours to use however you like. I keep a copy to show in my portfolio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with clients outside my city?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Websites and logo design can be done fully online, wherever you are. For in-person meetings, I travel. Locations 60 km or more from Halton Hills have a travel fee, which I'll include in your quote."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there anything you won't make?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I don't take on sexual or pornographic projects."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -54,8 +145,8 @@
   <main id="top" class="services-page">
     <section class="page-head">
       <p class="eyebrow">Services · What I can do for you</p>
-      <h1>Services</h1>
-      <p>Websites for small businesses, creatives and musicians, plus logo and brand design. It all starts with a free 15-minute call, so we agree on what you need before I make anything.</p>
+      <h1>Website and logo design <span class="h1-sub">in Halton Hills</span></h1>
+      <p>Website design for small businesses, creatives and musicians in Halton Hills, Georgetown, Acton, Milton and across Ontario, plus logo and brand design. It all starts with a free 15-minute call, so we agree on what you need before I make anything.</p>
     </section>
 
     <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
@@ -73,17 +164,17 @@
       <h2>What you get</h2>
       <div class="services-grid">
         <article class="service web">
-          <span class="tag">Websites</span>
-          <h3>A website that brings people to you</h3>
+          <h3 class="tag">Website design</h3>
+          <h4>A website that brings people to you</h4>
           <p>A clean, fast website built around your business and the people you want to reach. Clear pages, an easy way to contact or book you, and it works great on phones.</p>
           <ul class="benefits"><li>Built around your business and your customers</li><li>Fast on phones and easy for you to update</li><li>Contact and booking forms built in</li></ul>
           <p class="ideal">Great for</p>
           <ul class="chips"><li>Trades</li><li>Clinics</li><li>Online stores</li></ul>
         </article>
         <article class="service design">
-          <span class="tag">Design</span>
-          <h3>A look people remember</h3>
-          <p>A logo is often the first thing people recognise. I design logos and brand looks made just for you.</p>
+          <h3 class="tag">Logo design</h3>
+          <h4>A look people remember</h4>
+          <p>A logo is often the first thing people recognise. As a graphic designer, I design logos and brand looks made just for you.</p>
           <ul class="benefits">
             <li>A logo that works on signs, packaging and social media</li>
             <li>Colours and fonts that make your business look the same everywhere</li>
@@ -97,8 +188,8 @@
         </article>
         <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
         <article class="service video">
-          <span class="tag">Video</span>
-          <h3>Video that shows people what you do</h3>
+          <h3 class="tag">Video</h3>
+          <h4>Video that shows people what you do</h4>
           <p>Filming, editing and colour for events, businesses and musicians. I take care of the whole thing, from a short plan to the final cut.</p>
           <ul class="benefits"><li>Filmed, edited and colour-graded by me</li><li>Event recaps ready within days</li><li>Music videos and promo reels</li></ul>
           <p class="ideal">Great for</p>
@@ -112,7 +203,7 @@
       <h2>Packages</h2>
       <h3 style="margin:1.5rem 0 0;font-size:1.1rem">Website design</h3>
       <div class="steps" style="margin-top:1rem">
-        <div class="step"><h3>Standard</h3><p class="price">$700 CAD</p>
+        <div class="step"><h4>Website Design: Standard</h4><p class="price">$700 CAD</p>
           <ul class="features">
             <li><span class="visually-hidden">Included: </span>Two rounds of revisions</li>
             <li class="no"><span class="visually-hidden">Not included: </span>Your project goes first in my schedule</li>
@@ -120,7 +211,7 @@
             <li><span class="visually-hidden">Included: </span>You own the finished work</li>
           </ul>
         </div>
-        <div class="step"><h3>Premium</h3><p class="price">$1,500 CAD</p>
+        <div class="step"><h4>Website Design: Premium</h4><p class="price">$1,500 CAD</p>
           <ul class="features">
             <li><span class="visually-hidden">Included: </span>Two rounds of revisions</li>
             <li><span class="visually-hidden">Included: </span>Your project goes first in my schedule</li>
@@ -131,7 +222,7 @@
       </div>
       <h3 style="margin:2rem 0 0;font-size:1.1rem">Logo &amp; brand design</h3>
       <div class="steps" style="margin-top:1rem">
-        <div class="step"><h3>Starter</h3><p class="price">$200 CAD</p>
+        <div class="step"><h4>Logo Design: Starter</h4><p class="price">$200 CAD</p>
           <ul class="features">
             <li><span class="visually-hidden">Included: </span>One round of revisions</li>
             <li class="no"><span class="visually-hidden">Not included: </span>Extra versions for print or social media</li>
@@ -140,7 +231,7 @@
             <li><span class="visually-hidden">Included: </span>You own the finished work</li>
           </ul>
         </div>
-        <div class="step"><h3>Standard</h3><p class="price">$600 CAD</p>
+        <div class="step"><h4>Logo Design: Standard</h4><p class="price">$600 CAD</p>
           <ul class="features">
             <li><span class="visually-hidden">Included: </span>Two rounds of revisions</li>
             <li><span class="visually-hidden">Included: </span>Extra versions for print or social media</li>
@@ -149,7 +240,7 @@
             <li><span class="visually-hidden">Included: </span>You own the finished work</li>
           </ul>
         </div>
-        <div class="step"><h3>Premium</h3><p class="price">$1,200 CAD</p>
+        <div class="step"><h4>Logo Design: Premium</h4><p class="price">$1,200 CAD</p>
           <ul class="features">
             <li><span class="visually-hidden">Included: </span>Two rounds of revisions</li>
             <li><span class="visually-hidden">Included: </span>Extra versions for print or social media</li>
@@ -174,10 +265,10 @@
     <section class="section">
       <h2>Questions</h2>
       <div class="faq-list" style="margin-top:1.5rem">
-        <details class="faq" open><summary>How long does a project take?</summary><p>Websites usually take two to four weeks, and logo design one to three weeks. The biggest factor is how quickly we agree on the plan.</p></details>
-        <details class="faq"><summary>Who owns the finished work?</summary><p>You do. Once the project is paid for, the finished work is yours to use however you like. I keep a copy to show in my portfolio.</p></details>
-        <details class="faq"><summary>Do you work with clients outside my city?</summary><p>Yes. Websites and logo design can be done fully online, wherever you are. For in-person meetings, I travel. Locations 60 km or more from Halton Hills have a travel fee, which I'll include in your quote.</p></details>
-        <details class="faq"><summary>Is there anything you won't make?</summary><p>I don't take on sexual or pornographic projects.</p></details>
+        <details class="faq" open><summary><h3>How long does a project take?</h3></summary><p>Websites usually take two to four weeks, and logo design one to three weeks. The biggest factor is how quickly we agree on the plan.</p></details>
+        <details class="faq"><summary><h3>Who owns the finished work?</h3></summary><p>You do. Once the project is paid for, the finished work is yours to use however you like. I keep a copy to show in my portfolio.</p></details>
+        <details class="faq"><summary><h3>Do you work with clients outside my city?</h3></summary><p>Yes. Websites and logo design can be done fully online, wherever you are. For in-person meetings, I travel. Locations 60 km or more from Halton Hills have a travel fee, which I'll include in your quote.</p></details>
+        <details class="faq"><summary><h3>Is there anything you won't make?</h3></summary><p>I don't take on sexual or pornographic projects.</p></details>
       </div>
     </section>
 
@@ -187,14 +278,14 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Hills &amp; Pixels · Websites &amp; design by Maxim Antonovich</span>
+    <span>© <span id="year"></span> Hills &amp; Pixels · Web &amp; logo design in Halton Hills, Ontario · Serving Georgetown, Acton and Milton</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js?v=4.6.0"></script>
+  <script src="script.js?v=4.7.0"></script>
   <script src="a11y.js?v=4.5.0"></script>
 </body>
 </html>

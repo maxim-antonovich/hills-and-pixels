@@ -6,8 +6,8 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Portfolio | Hills &amp; Pixels</title>
-  <meta name="description" content="Websites and logos I've designed for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <title>Web &amp; Logo Design Portfolio | Halton Hills | Hills &amp; Pixels</title>
+  <meta name="description" content="Website and logo design concepts by Maxim Antonovich, a web and graphic designer in Halton Hills, Ontario, plus how I work and the tools I use.">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -16,8 +16,8 @@
   <!-- what shows when someone shares a link to this page -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hills &amp; Pixels">
-  <meta property="og:title" content="Portfolio | Hills &amp; Pixels">
-  <meta property="og:description" content="Websites and logos I've designed for small businesses and creatives, plus a bit about me: who I am, how I work and the tools I use.">
+  <meta property="og:title" content="Web &amp; Logo Design Portfolio | Halton Hills | Hills &amp; Pixels">
+  <meta property="og:description" content="Website and logo design concepts by Maxim Antonovich, a web and graphic designer in Halton Hills, Ontario, plus how I work and the tools I use.">
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="https://hillsandpixels.ca/portfolio">
   <meta property="og:image" content="https://hillsandpixels.ca/images/og-image.jpg">
@@ -26,9 +26,59 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.6.0">
+  <link rel="stylesheet" href="styles.css?v=4.7.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
+  <!-- business details for Google (schema.org). The same block is on every page.
+       TODO: no business phone number is on the site yet. Add "telephone" here (on every page) once you have one.
+       TODO: add your Google Business Profile and social media links to "sameAs". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://hillsandpixels.ca/#business",
+    "name": "Hills & Pixels",
+    "url": "https://hillsandpixels.ca/",
+    "logo": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "image": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "description": "Website design and logo design for small businesses and creatives in Halton Hills, Ontario.",
+    "founder": {
+      "@type": "Person",
+      "name": "Maxim Antonovich"
+    },
+    "email": "maxim.antonovich@icloud.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Halton Hills",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Halton Hills"
+      },
+      {
+        "@type": "City",
+        "name": "Georgetown"
+      },
+      {
+        "@type": "City",
+        "name": "Acton"
+      },
+      {
+        "@type": "City",
+        "name": "Milton"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Ontario"
+      }
+    ],
+    "priceRange": "$200–$1,500 CAD",
+    "sameAs": []
+  }
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -68,8 +118,8 @@
       </figure>
       <div>
         <p class="eyebrow">Portfolio · Nice to meet you</p>
-        <h1>Hi, I'm Maxim</h1>
-        <p>I'm Maxim Antonovich, a web and graphic designer from Halton Hills, Ontario, and the person behind Hills &amp; Pixels. I make websites and logos for small businesses and creative people. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
+        <h1>Hi, I'm Maxim, <span class="h1-sub">a web and logo designer in Halton Hills</span></h1>
+        <p>I'm Maxim Antonovich, the web and graphic designer behind Hills &amp; Pixels. I make websites and logos for small businesses and creative people, here in Halton Hills, Ontario, and beyond. Before I make anything, I want to understand you: what you do, who you're trying to reach, and what's been hard to get across. That way, what I make actually fits, and you're part of it the whole way.</p>
       </div>
     </section>
 
@@ -77,7 +127,7 @@
     <section class="work-page" id="work">
       <p class="eyebrow">Projects · Websites &amp; design</p>
       <h2>My work</h2>
-      <p class="services-intro" style="margin-bottom:1.75rem">See something you like? Tell me when we talk. Showing me what you like is the easiest way to explain what you want, even if you can't put it into words.</p>
+      <p class="services-intro" style="margin-bottom:1.75rem">Concepts are sample projects I designed to show my range. See something you like? Tell me when we talk. Showing me what you like is the easiest way to explain what you want, even if you can't put it into words.</p>
       <div class="section-head">
         <div class="filters">
           <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
@@ -168,11 +218,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Apex Auto House</h3>
-              <p class="tile-meta">Car dealership · cinematic automotive</p>
+              <p class="tile-meta">Concept · Car dealership · cinematic automotive</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.</p>
-            <a class="desc-link" href="examples/car-dealership/">View example →</a></div>
+            <a class="desc-link" href="examples/car-dealership/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-gloss" aria-hidden="true">
@@ -181,11 +231,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>CHROMEJOB</h3>
-              <p class="tile-meta">Car detailing · bold green and yellow</p>
+              <p class="tile-meta">Concept · Car detailing · bold green and yellow</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Bold and clean, like a fresh detail job, with a before-and-after slider so customers can see the difference for themselves.</p>
-            <a class="desc-link" href="examples/car-detailing/">View example →</a></div>
+            <a class="desc-link" href="examples/car-detailing/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-vela" aria-hidden="true">
@@ -194,11 +244,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Vela</h3>
-              <p class="tile-meta">Restaurant · editorial food magazine</p>
+              <p class="tile-meta">Concept · Restaurant · editorial food magazine</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.</p>
-            <a class="desc-link" href="examples/restaurant/">View example →</a></div>
+            <a class="desc-link" href="examples/restaurant/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-bean" aria-hidden="true">
@@ -207,11 +257,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Little Bean</h3>
-              <p class="tile-meta">Café · hand-drawn sticker zine</p>
+              <p class="tile-meta">Concept · Café · hand-drawn sticker zine</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Cosy and hand-made like the café itself, with polaroids, doodles, a sticker wall to play with and a punch card to stamp.</p>
-            <a class="desc-link" href="examples/cafe/">View example →</a></div>
+            <a class="desc-link" href="examples/cafe/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-clear" aria-hidden="true">
@@ -220,11 +270,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Northpine Health</h3>
-              <p class="tile-meta">Medical clinic · Swiss minimal</p>
+              <p class="tile-meta">Concept · Medical clinic · Swiss minimal</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Calm and simple so patients find what they need fast, with a three-step booking flow right on the page.</p>
-            <a class="desc-link" href="examples/medical-clinic/">View example →</a></div>
+            <a class="desc-link" href="examples/medical-clinic/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-smile" aria-hidden="true">
@@ -233,11 +283,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Smile Club Dental</h3>
-              <p class="tile-meta">Dental clinic · soft 3D pastel</p>
+              <p class="tile-meta">Concept · Dental clinic · soft 3D pastel</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Soft and friendly to take the fear out of a dentist visit, with a quick quiz that helps patients pick the right service.</p>
-            <a class="desc-link" href="examples/dental-clinic/">View example →</a></div>
+            <a class="desc-link" href="examples/dental-clinic/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-law" aria-hidden="true">
@@ -246,11 +296,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Whitcombe Lyle LLP</h3>
-              <p class="tile-meta">Law firm · old-money editorial</p>
+              <p class="tile-meta">Concept · Law firm · old-money editorial</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Classic and trustworthy for an established firm, with ivory paper, gold lines and a consultation form written like a letter.</p>
-            <a class="desc-link" href="examples/law-firm/">View example →</a></div>
+            <a class="desc-link" href="examples/law-firm/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-vire" aria-hidden="true">
@@ -259,11 +309,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>saint vire</h3>
-              <p class="tile-meta">Music artist · brutalist experimental</p>
+              <p class="tile-meta">Concept · Music artist · brutalist experimental</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.</p>
-            <a class="desc-link" href="examples/music-artist/">View example →</a></div>
+            <a class="desc-link" href="examples/music-artist/">View concept →</a></div>
         </article>
         <article class="tile" tabindex="0">
           <div class="tile-media"><div class="thumb ex-preview ex-iron" aria-hidden="true">
@@ -272,11 +322,11 @@
           <div class="tile-info">
             <div class="tile-label">
               <h3>Ironline Renovations</h3>
-              <p class="tile-meta">Renovation contractor · industrial blueprint</p>
+              <p class="tile-meta">Concept · Renovation contractor · industrial blueprint</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A blueprint look for a renovation company, with a cost estimator so homeowners get a rough price before they call, plus a project timeline.</p>
-            <a class="desc-link" href="examples/contractor/">View example →</a></div>
+            <a class="desc-link" href="examples/contractor/">View concept →</a></div>
         </article>
       </div>
 
@@ -292,81 +342,81 @@
       </div>
       <div class="mosaic" data-topic="design" data-pool="logo-pool" role="group" aria-label="Design" hidden>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1c1917">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Ember &amp; Oak</h3>
-              <p class="tile-meta">Concept · Wood-fired restaurant · <time>Mar 2026</time></p>
+              <p class="tile-meta">Concept · Wood-fired restaurant</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #eaf7f3">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Brightleaf Dental</h3>
-              <p class="tile-meta">Concept · Dental studio · <time>Feb 2026</time></p>
+              <p class="tile-meta">Concept · Dental studio</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A tooth outline with a fresh green leaf inside, to make a dental visit feel clean and gentle instead of clinical.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffc400">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/11-ironclad-builders.webp" alt="Ironclad Builders and Contractors logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/11-ironclad-builders.webp" alt="Ironclad Builders and Contractors logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Ironclad Builders</h3>
-              <p class="tile-meta">Concept · Construction · <time>Apr 2026</time></p>
+              <p class="tile-meta">Concept · Construction</p>
             </div>
           </div></div>
           <div class="tile-more"><p>Bold condensed type and a hexagon house on safety yellow, made to stand out on job-site signs and truck doors.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1b2340">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/24-night-owl-books.webp" alt="Night Owl Bookshop and Café logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/24-night-owl-books.webp" alt="Night Owl Bookshop and Café logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Night Owl</h3>
-              <p class="tile-meta">Concept · Bookshop &amp; café · <time>Nov 2026</time></p>
+              <p class="tile-meta">Concept · Bookshop &amp; café</p>
             </div>
           </div></div>
           <div class="tile-more"><p>An owl peeking over an open book, for a cosy bookshop café that stays open late.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #efe6da">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/12-maison-lune-interiors.webp" alt="Maison Lune Interior Design logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/12-maison-lune-interiors.webp" alt="Maison Lune Interior Design logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Maison Lune</h3>
-              <p class="tile-meta">Concept · Interior design · <time>May 2026</time></p>
+              <p class="tile-meta">Concept · Interior design</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A thin arched doorway with a crescent moon inside, in soft clay tones that match the calm rooms the studio designs.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #0e0f12">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/08-apex-motors.webp" alt="Apex Motors logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/08-apex-motors.webp" alt="Apex Motors logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Apex Motors</h3>
-              <p class="tile-meta">Concept · Car dealership · <time>Apr 2026</time></p>
+              <p class="tile-meta">Concept · Car dealership</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A brushed-chrome A with a red speed stripe, built to look sharp on a showroom wall and on a licence-plate frame.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f7e9e4">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/13-fernwood-florals.webp" alt="Fernwood Florals and Events logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/13-fernwood-florals.webp" alt="Fernwood Florals and Events logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Fernwood</h3>
-              <p class="tile-meta">Concept · Florist &amp; events · <time>May 2026</time></p>
+              <p class="tile-meta">Concept · Florist &amp; events</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A single hand-drawn bloom and flowing script, delicate enough for wedding invitations and still clear on a shopfront.</p></div>
         </article>
         <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #0f3d3e">
-          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo" width="1200" height="1200"></div></div>
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo concept" width="1200" height="1200"></div></div>
           <div class="tile-info">
             <div class="tile-label">
               <h3>Keystone Realty</h3>
-              <p class="tile-meta">Concept · Real estate · <time>Jul 2026</time></p>
+              <p class="tile-meta">Concept · Real estate</p>
             </div>
           </div></div>
           <div class="tile-more"><p>A house outline that turns into a key, so the mark says “your new home” at a glance.</p></div>
@@ -374,121 +424,121 @@
       </div>
       <template id="logo-pool">
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #14213d">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/01-whitmore-kane-law.webp" alt="Whitmore &amp; Kane, barristers and solicitors logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/01-whitmore-kane-law.webp" alt="Whitmore &amp; Kane, barristers and solicitors logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Whitmore &amp; Kane</h3>
-                <p class="tile-meta">Concept · Law firm · <time>Jan 2026</time></p>
+                <p class="tile-meta">Concept · Law firm</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A gold-ringed monogram and wide-spaced serif lettering on deep navy, so the firm feels established and trustworthy from the first glance.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f5f1e8">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/02-vantage-legal.webp" alt="Vantage Legal logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/02-vantage-legal.webp" alt="Vantage Legal logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Vantage Legal</h3>
-                <p class="tile-meta">Concept · Legal services · <time>Jan 2026</time></p>
+                <p class="tile-meta">Concept · Legal services</p>
               </div>
             </div></div>
             <div class="tile-more"><p>The scales of justice double as the V, so the name and the profession read as one simple mark.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffffff">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/05-northpoint-family-health.webp" alt="Northpoint Family Health Clinic logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/05-northpoint-family-health.webp" alt="Northpoint Family Health Clinic logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Northpoint</h3>
-                <p class="tile-meta">Concept · Family health clinic · <time>Feb 2026</time></p>
+                <p class="tile-meta">Concept · Family health clinic</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A medical cross built from soft squares, with the top piece pointing north, for a clinic that feels modern and easy to visit.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f6f1e7">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/07-sora-izakaya.webp" alt="Sora Izakaya logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/07-sora-izakaya.webp" alt="Sora Izakaya logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Sora Izakaya</h3>
-                <p class="tile-meta">Concept · Japanese izakaya · <time>Mar 2026</time></p>
+                <p class="tile-meta">Concept · Japanese izakaya</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A brush-painted ensō circle around a rising red sun, signed with a small 空 (sora, “sky”) seal like a painter’s stamp.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f3ebdd">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/15-sharp-and-co-barbershop.webp" alt="Sharp &amp; Co. Barbershop logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/15-sharp-and-co-barbershop.webp" alt="Sharp &amp; Co. Barbershop logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Sharp &amp; Co.</h3>
-                <p class="tile-meta">Concept · Barbershop · <time>Jun 2026</time></p>
+                <p class="tile-meta">Concept · Barbershop</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A classic crest with a barber pole at its centre, for a shop that feels traditional but freshly made.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #fff3d9">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/16-golden-crumb-bakery.webp" alt="Golden Crumb Artisan Bakery logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/16-golden-crumb-bakery.webp" alt="Golden Crumb Artisan Bakery logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Golden Crumb</h3>
-                <p class="tile-meta">Concept · Bakery · <time>Jun 2026</time></p>
+                <p class="tile-meta">Concept · Bakery</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A golden scored loaf above warm serif lettering, like the label on a fresh paper bag.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f1f5ec">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/18-evergreen-lawn-landscape.webp" alt="Evergreen Lawn and Landscape logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/18-evergreen-lawn-landscape.webp" alt="Evergreen Lawn and Landscape logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Evergreen</h3>
-                <p class="tile-meta">Concept · Landscaping · <time>Aug 2026</time></p>
+                <p class="tile-meta">Concept · Landscaping</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A round badge of layered pines under a low sun, built to read clearly on lawn signs, uniforms and trucks.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f6f0fa">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/19-lotus-and-breath-yoga.webp" alt="Lotus &amp; Breath yoga studio logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/19-lotus-and-breath-yoga.webp" alt="Lotus &amp; Breath yoga studio logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Lotus &amp; Breath</h3>
-                <p class="tile-meta">Concept · Yoga studio · <time>Aug 2026</time></p>
+                <p class="tile-meta">Concept · Yoga studio</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A line-drawn lotus with soft breath lines below it. No words needed: light and quiet, like the studio itself.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #e6f7f8">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/20-paws-and-bubbles.webp" alt="Paws &amp; Bubbles Pet Grooming Spa logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/20-paws-and-bubbles.webp" alt="Paws &amp; Bubbles Pet Grooming Spa logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Paws &amp; Bubbles</h3>
-                <p class="tile-meta">Concept · Pet grooming · <time>Sep 2026</time></p>
+                <p class="tile-meta">Concept · Pet grooming</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A happy pup surrounded by bubbles, with rounded type that feels friendly to kids and pet owners alike.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #f2f2f0">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/21-aperture-photo-studio.webp" alt="Aperture Photography Studio logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/21-aperture-photo-studio.webp" alt="Aperture Photography Studio logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Aperture</h3>
-                <p class="tile-meta">Concept · Photography studio · <time>Sep 2026</time></p>
+                <p class="tile-meta">Concept · Photography studio</p>
               </div>
             </div></div>
             <div class="tile-more"><p>Shutter blades around a red centre, like looking through a lens, with spaced-out lettering for a gallery feel.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #1f3a2e">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/22-hop-hollow-brewing.webp" alt="Hop Hollow Brewing Company logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/22-hop-hollow-brewing.webp" alt="Hop Hollow Brewing Company logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>Hop Hollow</h3>
-                <p class="tile-meta">Concept · Brewery · <time>Oct 2026</time></p>
+                <p class="tile-meta">Concept · Brewery</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A hop cone framed in an arched window, in deep green and cream, ready for cans, tap handles and merch.</p></div>
           </article>
           <article class="tile cycle-tile logo-tile" tabindex="0" style="--logo-bg: #ffffff">
-            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/23-flowright-plumbing.webp" alt="FlowRight Plumbing and Heating logo" width="1200" height="1200" loading="lazy"></div></div>
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/logos/23-flowright-plumbing.webp" alt="FlowRight Plumbing and Heating logo concept" width="1200" height="1200" loading="lazy"></div></div>
             <div class="tile-info">
               <div class="tile-label">
                 <h3>FlowRight</h3>
-                <p class="tile-meta">Concept · Plumbing &amp; heating · <time>Oct 2026</time></p>
+                <p class="tile-meta">Concept · Plumbing &amp; heating</p>
               </div>
             </div></div>
             <div class="tile-more"><p>A check mark made from a pipe and a water drop, so “done right” and “plumbing” show up in one simple mark.</p></div>
@@ -509,6 +559,7 @@
         <h2>Quick facts</h2>
         <ul class="facts">
           <li>Based in: Halton Hills, Ontario, Canada</li>
+          <li>Serving: Halton Hills, Georgetown, Acton and Milton, or online anywhere</li>
           <li>Open to: freelance projects, collaborations and jobs</li>
           <li>Replies: within 48 hours</li>
           <li>Languages: English, Russian</li>
@@ -540,14 +591,14 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Hills &amp; Pixels · Websites &amp; design by Maxim Antonovich</span>
+    <span>© <span id="year"></span> Hills &amp; Pixels · Web &amp; logo design in Halton Hills, Ontario · Serving Georgetown, Acton and Milton</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js?v=4.6.0"></script>
+  <script src="script.js?v=4.7.0"></script>
   <script src="a11y.js?v=4.5.0"></script>
   <script src="work.js?v=4.1.1"></script>
 </body>

@@ -26,9 +26,59 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.6.0">
+  <link rel="stylesheet" href="styles.css?v=4.7.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
+  <!-- business details for Google (schema.org). The same block is on every page.
+       TODO: no business phone number is on the site yet. Add "telephone" here (on every page) once you have one.
+       TODO: add your Google Business Profile and social media links to "sameAs". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://hillsandpixels.ca/#business",
+    "name": "Hills & Pixels",
+    "url": "https://hillsandpixels.ca/",
+    "logo": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "image": "https://hillsandpixels.ca/images/brand/logo-black.png",
+    "description": "Website design and logo design for small businesses and creatives in Halton Hills, Ontario.",
+    "founder": {
+      "@type": "Person",
+      "name": "Maxim Antonovich"
+    },
+    "email": "maxim.antonovich@icloud.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Halton Hills",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Halton Hills"
+      },
+      {
+        "@type": "City",
+        "name": "Georgetown"
+      },
+      {
+        "@type": "City",
+        "name": "Acton"
+      },
+      {
+        "@type": "City",
+        "name": "Milton"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Ontario"
+      }
+    ],
+    "priceRange": "$200–$1,500 CAD",
+    "sameAs": []
+  }
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -61,7 +111,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">For small businesses &amp; creatives</p>
+        <p class="eyebrow">Web designer in Halton Hills, Ontario</p>
         <!-- two fixed lines: only the top one moves as the word changes -->
         <h1 aria-label="Websites, graphics and designs that feel like you.">
           <span class="line" aria-hidden="true"><span class="flip"><span class="flip-word">Websites</span></span> that</span>
@@ -69,7 +119,7 @@
         </h1>
         <p class="lede">
           People often judge your business by how it looks, before they ever call. Clear, original
-          design earns their trust and makes it easy to take the next step.
+          design for small businesses and creatives earns their trust and makes it easy to take the next step.
         </p>
         <div class="hero-actions">
           <a href="book" class="btn btn-primary">Book a free call</a>
@@ -97,16 +147,16 @@
     <section id="services" class="section services" data-accent="yellow">
       <h2>What I can do for you</h2>
       <p class="services-intro">
-        Whether you run a café, a clinic, a trades business or an online store, or you're just
+        Whether you run a café in Georgetown, a clinic in Milton, a trades business in Acton or an online store, or you're just
         getting started, the way you look is usually the first thing people notice. Here's how
         I can help you make it count.
       </p>
 
       <div class="services-grid">
         <article class="service web">
-          <span class="tag">Websites</span>
-          <h3>A website that brings people to you</h3>
-          <p>Your website is often the first place people meet you. I make sites that load fast, look great on phones and make it easy for people to call you, book or buy.</p>
+          <h3 class="tag">Website design</h3>
+          <h4>A website that brings people to you</h4>
+          <p>Your website is often the first place people meet you. As a web designer, I make sites that load fast, look great on phones and make it easy for people to call you, book or buy.</p>
           <ul class="benefits">
             <li>Looks right on every phone, tablet and laptop</li>
             <li>Clear pages that lead people to contact you or book</li>
@@ -121,9 +171,9 @@
         </article>
 
         <article class="service design">
-          <span class="tag">Design</span>
-          <h3>A look people remember</h3>
-          <p>A logo is often the first thing people recognise. I design logos and brand looks made just for you.</p>
+          <h3 class="tag">Logo design</h3>
+          <h4>A look people remember</h4>
+          <p>A logo is often the first thing people recognise. As a graphic designer, I design logos and brand looks made just for you.</p>
           <ul class="benefits">
             <li>A logo that works on signs, packaging and social media</li>
             <li>Colours and fonts that make your business look the same everywhere</li>
@@ -138,8 +188,8 @@
 
         <!-- VIDEO: hidden for now. Remove the comment marks to bring it back
         <article class="service video">
-          <span class="tag">Video</span>
-          <h3>Video that shows people what you do</h3>
+          <h3 class="tag">Video</h3>
+          <h4>Video that shows people what you do</h4>
           <p>People trust what they can see. I film and edit everything myself, so you get videos that are ready to post.</p>
           <ul class="benefits">
             <li>Promo videos that show people who you are</li>
@@ -182,6 +232,8 @@
         </div>
       </div>
 
+      <p class="work-note">Concepts are sample projects I designed to show my range.</p>
+
       <!-- Once the site is online, script.js swaps these for random pieces from work.html on
            every load, so add new work there. These cards show if work.html can't be read. -->
       <!-- EDIT: 3 cards per category. data-type is the category; add "fav" to
@@ -195,12 +247,12 @@
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
           <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.
-            <a href="examples/car-dealership/" class="desc-btn">View example</a>
+            <a href="examples/car-dealership/" class="desc-btn">View concept</a>
           </p>
           <div class="card-body">
             <h3>Apex Auto House</h3>
-            <p>Car dealership · cinematic automotive</p>
-            <a href="examples/car-dealership/" class="card-link">View example →</a>
+            <p>Concept · Car dealership · cinematic automotive</p>
+            <a href="examples/car-dealership/" class="card-link">View concept →</a>
           </div>
         </article>
         <article class="card" data-type="web fav">
@@ -208,12 +260,12 @@
             <span class="ex-mark">Vela</span><span class="ex-rule"></span><span class="ex-col"></span>
           </div>
           <p class="card-desc">A restaurant site that reads like a food magazine, so guests get a taste of the place before they book, with a dotted-line menu and a reservation form.
-            <a href="examples/restaurant/" class="desc-btn">View example</a>
+            <a href="examples/restaurant/" class="desc-btn">View concept</a>
           </p>
           <div class="card-body">
             <h3>Vela</h3>
-            <p>Restaurant · editorial food magazine</p>
-            <a href="examples/restaurant/" class="card-link">View example →</a>
+            <p>Concept · Restaurant · editorial food magazine</p>
+            <a href="examples/restaurant/" class="card-link">View concept →</a>
           </div>
         </article>
         <article class="card" data-type="web">
@@ -221,46 +273,46 @@
             <span class="ex-mark">SAINT VIRE</span><span class="ex-band"></span>
           </div>
           <p class="card-desc">Loud, raw and a little chaotic on purpose, to match an underground artist's sound, with giant type, grid lines and a custom cursor.
-            <a href="examples/music-artist/" class="desc-btn">View example</a>
+            <a href="examples/music-artist/" class="desc-btn">View concept</a>
           </p>
           <div class="card-body">
             <h3>saint vire</h3>
-            <p>Music artist · brutalist experimental</p>
-            <a href="examples/music-artist/" class="card-link">View example →</a>
+            <p>Concept · Music artist · brutalist experimental</p>
+            <a href="examples/music-artist/" class="card-link">View concept →</a>
           </div>
         </article>
 
         <!-- DESIGN: concept logos (all 20 are on the Portfolio's Design tab) -->
         <article class="card" data-type="design fav">
-          <img class="logo-img" src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo" width="1200" height="1200" style="--logo-bg: #1c1917">
+          <img class="logo-img" src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo concept" width="1200" height="1200" style="--logo-bg: #1c1917">
           <p class="card-desc">A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.
             <a href="portfolio?tab=design&amp;go=work" class="desc-btn">See all logos</a>
           </p>
           <div class="card-body">
             <h3>Ember &amp; Oak</h3>
-            <p>Concept logo · Wood-fired restaurant · Mar 2026</p>
+            <p>Concept · Wood-fired restaurant</p>
             <a href="portfolio?tab=design&amp;go=work" class="card-link">See all logos →</a>
           </div>
         </article>
         <article class="card" data-type="design">
-          <img class="logo-img" src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo" width="1200" height="1200" style="--logo-bg: #eaf7f3">
+          <img class="logo-img" src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental Studio logo concept" width="1200" height="1200" style="--logo-bg: #eaf7f3">
           <p class="card-desc">A tooth outline with a fresh green leaf inside, to make a dental visit feel clean and gentle instead of clinical.
             <a href="portfolio?tab=design&amp;go=work" class="desc-btn">See all logos</a>
           </p>
           <div class="card-body">
             <h3>Brightleaf Dental</h3>
-            <p>Concept logo · Dental studio · Feb 2026</p>
+            <p>Concept · Dental studio</p>
             <a href="portfolio?tab=design&amp;go=work" class="card-link">See all logos →</a>
           </div>
         </article>
         <article class="card" data-type="design">
-          <img class="logo-img" src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo" width="1200" height="1200" style="--logo-bg: #0f3d3e">
+          <img class="logo-img" src="images/logos/17-keystone-realty.webp" alt="Keystone Realty Group logo concept" width="1200" height="1200" style="--logo-bg: #0f3d3e">
           <p class="card-desc">A house outline that turns into a key, so the mark says “your new home” at a glance.
             <a href="portfolio?tab=design&amp;go=work" class="desc-btn">See all logos</a>
           </p>
           <div class="card-body">
             <h3>Keystone Realty</h3>
-            <p>Concept logo · Real estate · Jul 2026</p>
+            <p>Concept · Real estate</p>
             <a href="portfolio?tab=design&amp;go=work" class="card-link">See all logos →</a>
           </div>
         </article>
@@ -326,7 +378,7 @@
       <div>
         <h2>About me</h2>
         <p>
-          I care a lot about how things look. But for your
+          I'm Maxim, a web and graphic designer in Halton Hills, Ontario, and I care a lot about how things look. But for your
           business, looking good is only half of it. It also has to make sense to your customers
           and make it easy for them to reach you.
         </p>
@@ -342,7 +394,7 @@
          It keeps id="contact", so old links to ?go=contact still land somewhere useful -->
     <section id="contact" class="section book-cta">
       <h2>Ready to start?</h2>
-      <p>Tell me about your project and book a free 15-minute call. I'll get back to you within 48 hours.</p>
+      <p>Need a website or a logo? Tell me about your project and book a free 15-minute call, online or in person around Halton Hills. I'll get back to you within 48 hours.</p>
       <a href="book" class="btn btn-primary">Book a free call</a>
       <p class="alt">Rather email? <a href="mailto:maxim.antonovich@icloud.com" class="email">maxim.antonovich@icloud.com</a></p>
     </section>
@@ -350,14 +402,14 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Hills &amp; Pixels · Websites &amp; design by Maxim Antonovich</span>
+    <span>© <span id="year"></span> Hills &amp; Pixels · Web &amp; logo design in Halton Hills, Ontario · Serving Georgetown, Acton and Milton</span>
     <span class="footer-end">
       <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
 
-  <script src="script.js?v=4.6.0"></script>
+  <script src="script.js?v=4.7.0"></script>
   <script src="a11y.js?v=4.5.0"></script>
 </body>
 </html>

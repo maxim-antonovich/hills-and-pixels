@@ -449,6 +449,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .step p { color: var(--muted); margin: 0; }
+.step h4 { margin: 0 0 .4rem; font-size: 1.1rem; } /* package names on the Services page */
 
 /* SERVICES */
 .services-intro { max-width: 60ch; color: var(--muted); margin: -0.5rem 0 3rem; }
@@ -466,8 +467,9 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
   background: var(--c); opacity: .7;
 }
 .service:hover { transform: translateY(-4px); }
-.service .tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; color: var(--c); }
-.service h3 { font: 700 1.55rem/1.15 var(--sans); letter-spacing: -.03em; color: var(--strong); margin: .5rem 0 .8rem; }
+/* the small coloured label ("Website design") is the card's heading; the big line under it is an h4 */
+.service .tag { margin: 0; font-size: .75rem; font-weight: 400; line-height: 1.6; text-transform: uppercase; letter-spacing: .15em; color: var(--c); }
+.service h4 { font: 700 1.55rem/1.15 var(--sans); letter-spacing: -.03em; color: var(--strong); margin: .5rem 0 .8rem; }
 .service > p { color: var(--muted); margin: 0; }
 /* package comparison: every package lists the same things, with a check mark
    for what's included and a grayed-out X for what isn't */
@@ -873,6 +875,10 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .page-head { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 4vw, 3rem); }
 .page-head h1 { font-size: clamp(3rem, 9vw, 6rem); color: var(--strong); margin-bottom: 1.25rem; }
 .page-head h1::after { content: "."; color: var(--accent); }
+/* a smaller second line inside the h1 (e.g. "in Halton Hills"); the full stop moves to its end */
+.page-head h1 .h1-sub { display: block; margin-top: .3em; font-size: .42em; line-height: 1.15; letter-spacing: -.025em; }
+.page-head h1:has(.h1-sub)::after { content: none; }
+.page-head h1 .h1-sub::after { content: "."; color: var(--accent); }
 .page-block { padding: 0 0 clamp(3rem, 6vw, 5rem); }
 
 /* Portfolio page: portrait on the left, intro text beside it; stacks on phones */
@@ -926,6 +932,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .faq:hover { border-color: var(--glass-edge-hover); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 600; color: var(--strong); }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary h3 { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
 .faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--accent); transition: transform .4s var(--ease); }
 .faq[open] summary::after { transform: rotate(45deg); }
 .faq p { margin: .7rem 0 0; color: var(--muted); }
@@ -935,6 +942,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 /* ---------- WEBSITE EXAMPLES PAGE ---------- */
 
 .ex-note { max-width: 60ch; margin: 1.25rem 0 0; color: var(--muted); }
+.work-note { max-width: 60ch; margin: 0 0 1.5rem; color: var(--muted); font-size: .95rem; } /* "Concepts are sample projects..." on the home page */
 .ex-note a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .ex-note a:hover { color: var(--accent); }
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
