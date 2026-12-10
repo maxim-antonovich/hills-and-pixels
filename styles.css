@@ -462,6 +462,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .service.web { --c: var(--soft); }
 .service.video { --c: var(--gray); }
+.service.graphic { --c: var(--gray); }
 .service::before {
   content: ""; position: absolute; top: 0; left: 2rem; right: 2rem; height: 2px; border-radius: 99px;
   background: var(--c); opacity: .7;
