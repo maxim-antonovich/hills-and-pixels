@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.8.2">
+  <link rel="stylesheet" href="styles.css?v=4.8.3">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -134,6 +134,7 @@
           -->
           <button class="filter active" type="button" data-topic="web" aria-pressed="true">Websites</button>
           <button class="filter" type="button" data-topic="design" aria-pressed="false">Design</button>
+          <button class="filter" type="button" data-topic="graphic" aria-pressed="false">Graphics</button>
         </div>
       </div>
 
@@ -544,6 +545,99 @@
           </article>
       </template>
 
+      <!-- GRAPHICS: concept graphic design (business cards, menus, social posts). Works like the
+           Design tab: 6 on screen, and work.js swaps in the ones in <template id="graphic-pool">.
+           EDIT: to add a piece, put the image in images/graphics/, copy one <article> into the pool
+           and change it. --logo-bg is the colour around the picture, so it fills the whole box. -->
+      <div class="cycle-bar" data-for="graphic" hidden>
+        <p><b>8 concept graphics</b> for made-up businesses: business cards, menus and social media posts. They change every few seconds; hover over one to pause.</p>
+        <button class="cycle-pause" type="button" aria-pressed="false"><span class="cycle-pause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="10.5"/><circle class="ring" cx="12" cy="12" r="10.5" pathLength="100"/><path class="bars" d="M9.6 8.4v7.2M14.4 8.4v7.2"/><path class="play" d="M10 8.2l6 3.8-6 3.8z"/></svg></span><span class="cycle-pause-text">Pause</span></button>
+      </div>
+      <div class="mosaic" data-topic="graphic" data-pool="graphic-pool" role="group" aria-label="Graphics" hidden>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #141417">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/01-maple-and-oak-business-cards.jpg" alt="Maple &amp; Oak Woodworks business card design concept, front and back" width="1200" height="1600"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Maple &amp; Oak</h3>
+              <p class="tile-meta">Concept · Business cards</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>Gold tree rings on deep walnut brown for the front and a warm cream back for the details, so the card feels as handcrafted as the furniture.</p></div>
+        </article>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #0d0f12">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/04-northline-six-week-shred-post.jpg" alt="Northline Fitness 6-Week Shred social media post design concept" width="1280" height="1600"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Northline Fitness</h3>
+              <p class="tile-meta">Concept · Social media post</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>Huge condensed type and electric lime stripes give a gym's new program real energy, with every class time laid out at a glance.</p></div>
+        </article>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #faf6ee">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/06-trattoria-fiore-dinner-menu.jpg" alt="Trattoria Fiore Italian dinner menu design concept" width="1236" height="1600"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Trattoria Fiore</h3>
+              <p class="tile-meta">Concept · Dinner menu</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>A classic Italian menu with elegant serif dish names, red section titles and plenty of breathing room, so every dish is easy to find.</p></div>
+        </article>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #6b4a2f">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/07-bean-there-menu-board.jpg" alt="Bean There Café chalkboard-style menu board design concept" width="1600" height="900"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Bean There Café</h3>
+              <p class="tile-meta">Concept · Menu board</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>A chalkboard-style screen for behind the counter, with hand-lettered headings in three colours and dotted lines leading to every price.</p></div>
+        </article>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #f7dcdc">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/05-petal-and-stem-valentines-story.jpg" alt="Petal &amp; Stem floral studio Valentine's Instagram story design concept" width="900" height="1600"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Petal &amp; Stem</h3>
+              <p class="tile-meta">Concept · Instagram story</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>A soft pink story with a paper-cut bouquet and flowing italic type, made to get Valentine's pre-orders in early.</p></div>
+        </article>
+        <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #ebd9ff">
+          <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/08-glow-nail-bar-poster.jpg" alt="Glow Nail Bar walk-ins welcome promo poster design concept" width="1067" height="1600"></div></div>
+          <div class="tile-info">
+            <div class="tile-label">
+              <h3>Glow Nail Bar</h3>
+              <p class="tile-meta">Concept · Promo poster</p>
+            </div>
+          </div></div>
+          <div class="tile-more"><p>Extra-wide type, a hot pink circle and a simple price list, so walk-in customers know exactly what they'll pay before they come in.</p></div>
+        </article>
+      </div>
+      <template id="graphic-pool">
+          <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #141416">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/02-lumen-dental-business-cards.jpg" alt="Lumen Dental Studio business card design concept, front and back" width="1200" height="1600" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Lumen Dental</h3>
+                <p class="tile-meta">Concept · Business cards</p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A crisp white front with a sparkling tooth and a fresh teal back, so the card feels as clean and bright as the studio.</p></div>
+          </article>
+          <article class="tile cycle-tile logo-tile graphic-tile" tabindex="0" style="--logo-bg: #f4e6d4">
+            <div class="tile-media"><div class="cycle-art"><div class="cycle-frame"><img src="images/graphics/03-bean-there-maple-latte-post.jpg" alt="Bean There Café Maple Latte social media post design concept" width="1600" height="1600" loading="lazy"></div></div>
+            <div class="tile-info">
+              <div class="tile-label">
+                <h3>Bean There Café</h3>
+                <p class="tile-meta">Concept · Social media post</p>
+              </div>
+            </div></div>
+            <div class="tile-more"><p>A bold serif headline and a warm takeaway cup announce the café's fall favourite, with the price front and centre.</p></div>
+          </article>
+      </template>
+
     </section>
 
     <!-- MORE ABOUT ME -->
@@ -620,8 +714,8 @@
     </span>
   </footer>
 
-  <script src="script.js?v=4.7.0"></script>
+  <script src="script.js?v=4.9.0"></script>
   <script src="a11y.js?v=4.5.0"></script>
-  <script src="work.js?v=4.1.1"></script>
+  <script src="work.js?v=4.2.0"></script>
 </body>
 </html>

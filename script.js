@@ -698,7 +698,8 @@ const buildStack = async () => {
     meta: text(t.querySelector(".tile-meta")),
     desc: text(t.querySelector(".tile-more p")),
     link: linkOf(t.querySelector(".tile-more .desc-link")),
-    logo: t.classList.contains("logo-tile"),
+    logo: t.classList.contains("logo-tile"), // graphics use the same tile style as logos
+    graphic: t.classList.contains("graphic-tile"),
     bg: t.style.getPropertyValue("--logo-bg").trim(),
   });
   // a card in "Selected work" on this page (used if the Work page can't be read)
@@ -720,7 +721,7 @@ const buildStack = async () => {
   const doc = await getWorkPage(); // null when the file is opened straight from your computer
   if (doc) {
     try {
-      const waiting = doc.getElementById("logo-pool")?.content.querySelectorAll(".tile") || [];
+      const waiting = ["logo-pool", "graphic-pool"].flatMap((id) => [...(doc.getElementById(id)?.content.querySelectorAll(".tile") || [])]);
       pool = [...doc.querySelectorAll(".mosaic .tile"), ...waiting].map(fromTile);
     } catch {}
   }
@@ -739,9 +740,9 @@ const buildStack = async () => {
     const key = p.img || p.poster || p.thumb;
     if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
   };
-  // one of each kind (a website and a logo) when there are both
-  const kind = (p) => (p.logo ? "logo" : "web");
-  ["web", "logo"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
+  // one of each kind (a website, a logo and a graphic) when there are all three
+  const kind = (p) => (p.graphic ? "graphic" : p.logo ? "logo" : "web");
+  ["web", "logo", "graphic"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
   pool.forEach(take);
   for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
   picks.sort(() => Math.random() - 0.5); // so the same kind isn't always the front card
@@ -761,7 +762,8 @@ const buildStack = async () => {
       media.append(img);
     } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
-    if (p.logo && !p.link) p.link = { href: "portfolio?tab=design&go=work", text: "See all logos →" };
+    if (p.logo && !p.link) p.link = p.graphic ? { href: "portfolio?tab=graphic&go=work", text: "See all graphics →" }
+      : { href: "portfolio?tab=design&go=work", text: "See all logos →" };
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
     info.append(label);

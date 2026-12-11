@@ -10,6 +10,8 @@ const PATTERNS = {
   web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
   // design board: a big centrepiece framed by small squares
   design: [[0,0,6,6], [6,0,3,3], [9,0,3,3], [6,3,3,3], [9,3,3,3], [0,6,4,4], [4,6,4,4], [8,6,4,4]],
+  // poster wall: three tall boxes on top (most graphics are portrait), one wide box and two tall ones below
+  graphic: [[0,0,4,5], [4,0,4,5], [8,0,4,5], [0,5,6,4], [6,5,3,4], [9,5,3,4]],
 };
 const GAP = 14;          // px between tiles
 const SHIFT_EVERY = 0; // ms between tiles trading places on their own (0 = never: the grid stays still)
@@ -18,6 +20,8 @@ const SHIFT_EVERY = 0; // ms between tiles trading places on their own (0 = neve
 const narrowPattern = (topic, count) => {
   // logos are square, so on phones they sit in a simple grid of squares, two per row
   if (topic === "design") return Array.from({ length: count }, (_, i) => [(i % 2) * 6, Math.floor(i / 2) * 6, 6, 6]);
+  // graphics are mostly portrait, so on phones they sit two per row in tall boxes
+  if (topic === "graphic") return Array.from({ length: count }, (_, i) => [(i % 2) * 6, Math.floor(i / 2) * 8, 6, 8]);
   const heights = [4, 3, 5, 3, 4];
   const offset = Object.keys(PATTERNS).indexOf(topic);
   const cols = [5, 5]; // the first tile is full width, 5 rows tall
@@ -200,7 +204,7 @@ walls.forEach((wall) => {
   });
 });
 
-// Design tab: a cycling wall. A few pieces are on screen; every few
+// Design and Graphics tabs: cycling walls. A few pieces are on screen; every few
 // seconds one box swaps what it shows for the next piece waiting in the wall's
 // <template> (data-pool in portfolio.html), so they all come round in turn. A wall holds still while
 // someone hovers over or tabs to a piece, while the tab is in the background or

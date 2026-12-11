@@ -892,7 +892,10 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 /* Portfolio page: portrait on the left, intro text beside it; stacks on phones */
 .about-hero { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .about-hero .picbox { margin: 0; }
-@media (max-width: 760px) { .about-hero { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .about-hero { grid-template-columns: 1fr; }
+  .about-hero .picbox { order: 1; } /* on phones the intro comes first, then the photo */
+}
 
 /* what to write: every editable spot has a note saying what goes there */
 .guide {
