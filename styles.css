@@ -412,8 +412,9 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 /* the picture is a link to Examples or the Portfolio (script.js) */
 .card-media { display: block; color: inherit; border-radius: 13px 13px 0 0; overflow: hidden; isolation: isolate; }
 /* parallax depth: on hover the picture zooms in a little and slides against the tilt (script.js) */
-.card-media > * { display: block; transition: scale .7s var(--ease); }
-.card.active .card-media > * { scale: 1.1; }
+/* --zoom (set on a card's picture in index.html) crops in on a picture that looks too small */
+.card-media > * { display: block; scale: var(--zoom, 1); transition: scale .7s var(--ease); }
+.card.active .card-media > * { scale: calc(var(--zoom, 1) * 1.1); }
 .card.active .card-media { border-radius: 13px; }
 .thumb, .card img { aspect-ratio: 4/3; width: 100%; object-fit: cover; border-radius: 13px 13px 0 0; }
 .card-body { padding: 1.1rem 1.3rem 1.4rem; }
