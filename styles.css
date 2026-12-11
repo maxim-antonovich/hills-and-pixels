@@ -410,7 +410,10 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .card-link:hover { letter-spacing: .02em; color: var(--accent); }
 .card[hidden] { display: none; }
 /* the picture is a link to Examples or the Portfolio (script.js) */
-.card-media { display: block; color: inherit; border-radius: 13px 13px 0 0; }
+.card-media { display: block; color: inherit; border-radius: 13px 13px 0 0; overflow: hidden; isolation: isolate; }
+/* parallax depth: on hover the picture zooms in a little and slides against the tilt (script.js) */
+.card-media > * { display: block; transition: scale .7s var(--ease); }
+.card.active .card-media > * { scale: 1.1; }
 .card.active .card-media { border-radius: 13px; }
 .thumb, .card img { aspect-ratio: 4/3; width: 100%; object-fit: cover; border-radius: 13px 13px 0 0; }
 .card-body { padding: 1.1rem 1.3rem 1.4rem; }

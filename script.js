@@ -111,7 +111,7 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   // address as each tab's "View more" link (data-more on the tab buttons)
   const moreFor = {};
   document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
-  const names = { video: "videos", design: "brand logos" };
+  const names = { video: "videos", design: "brand logos", graphic: "graphic design" };
   document.querySelectorAll(".grid .card").forEach((card) => {
     const type = card.dataset.type.split(" ").find((t) => t !== "fav");
     const media = card.querySelector(":scope > .thumb, :scope > img");
@@ -141,7 +141,7 @@ const getWorkPage = () => {
 };
 
 // Selected work: a new random set on every load, taken from the Work page like the
-// featured stack. Each tab gets 3 pieces, and Favourites shows two websites and a logo.
+// featured stack. Each tab gets 3 pieces, and Favourites shows a website, a logo and a graphic.
 // The cards written in index.html stay if the Work page can't be read (for
 // example when the file is opened straight from your computer).
 const shuffleSelectedWork = async () => {
@@ -155,6 +155,7 @@ const shuffleSelectedWork = async () => {
   const kinds = {
     web: { tiles: tilesFor("web"), picture: ".ex-preview" },
     design: { tiles: tilesFor("design", "logo-pool"), picture: "img", link: ["portfolio?tab=design&go=work", "See all logos"] },
+    graphic: { tiles: tilesFor("graphic", "graphic-pool"), picture: "img", link: ["portfolio?tab=graphic&go=work", "See all graphic design"] },
   };
   const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
 
@@ -166,12 +167,18 @@ const shuffleSelectedWork = async () => {
       const k = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[k]] = [pool[k], pool[i]];
     }
+    // the creative business cards come first: one of them is always the favourite graphic
+    // (on the Portfolio they're the tiles that don't cycle)
+    if (type === "graphic") {
+      const k = pool.findIndex((t) => !t.classList.contains("cycle-tile"));
+      if (k > 0) [pool[0], pool[k]] = [pool[k], pool[0]];
+    }
     cards.forEach((card, i) => {
       const tile = pool[i];
       const picture = document.importNode(tile.querySelector(`.tile-media ${kind.picture}`), true);
       let media = picture;
       if (type === "web") picture.classList.add("thumb");
-      if (type === "design") {
+      if (type === "design" || type === "graphic") { // shown whole, on its own background colour
         picture.className = "logo-img";
         picture.style.setProperty("--logo-bg", tile.style.getPropertyValue("--logo-bg"));
       }
@@ -193,7 +200,7 @@ const shuffleSelectedWork = async () => {
       link.setAttribute("href", href);
       link.textContent = `${label} →`;
 
-      const favourite = i === 0 || (type === "web" && i === 1); // two websites and a logo
+      const favourite = i === 0; // one of each: a website, a logo and a graphic
       card.dataset.type = favourite ? `${type} fav` : type;
     });
   });
@@ -430,6 +437,7 @@ const grid = document.querySelector(".grid");
 if (grid && !reduceMotion && finePointer) {
   const MOVE = 6;   // max px the card drifts toward the cursor
   const TILT = 5;   // max degrees of perspective tilt
+  const PAN = 8;    // max px the picture slides the other way inside its frame, for depth
   const EASE = 0.06; // lower = slower, more delayed follow
   const state = new Map();
   let raf = null, unfocusTimer = null;
@@ -445,13 +453,15 @@ if (grid && !reduceMotion && finePointer) {
       card.style.transform = !cur.tx && !cur.ty && !cur.rx && !cur.ry ? "" :
         `perspective(900px) translate(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px) ` +
         `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
+      const pic = card.querySelector(".card-media > *"); // looked up each time: Selected work swaps pictures
+      if (pic) pic.style.translate = !cur.px && !cur.py ? "" : `${cur.px.toFixed(2)}px ${cur.py.toFixed(2)}px`;
     });
     if (moving) raf = requestAnimationFrame(tick);
   };
   const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
   document.querySelectorAll(".grid .card").forEach((card) => {
-    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0 });
+    const rest = () => ({ tx: 0, ty: 0, rx: 0, ry: 0, px: 0, py: 0 });
     const s = { cur: rest(), tgt: rest() };
     state.set(card, s);
 
@@ -468,6 +478,8 @@ if (grid && !reduceMotion && finePointer) {
       s.tgt.ty = y * MOVE * 2;
       s.tgt.rx = -y * TILT * 2;
       s.tgt.ry = x * TILT * 2;
+      s.tgt.px = -x * PAN * 2;
+      s.tgt.py = -y * PAN * 2;
       setGlass(card, x, y);
       run();
     }));

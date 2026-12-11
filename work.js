@@ -10,8 +10,10 @@ const PATTERNS = {
   web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
   // design board: a big centrepiece framed by small squares
   design: [[0,0,6,6], [6,0,3,3], [9,0,3,3], [6,3,3,3], [9,3,3,3], [0,6,4,4], [4,6,4,4], [8,6,4,4]],
-  // graphic design: the 4 creative business cards across the top (they stay put), then 4 cycling boxes
-  graphic: [[0,0,3,4], [3,0,3,4], [6,0,3,4], [9,0,3,4], [0,4,3,4], [3,4,3,4], [6,4,3,4], [9,4,3,4]],
+  // graphic design: a mixed-size wall. The first 4 boxes are the creative business cards (they stay
+  // put): a big one top left, a medium one beside it and two small ones stacked on the right.
+  // The other 4 boxes cycle: a big one bottom left, two in the middle and one small on the right.
+  graphic: [[0,0,5,6], [5,0,4,5], [9,0,3,4], [9,4,3,4], [5,5,4,4], [0,6,5,6], [9,8,3,4], [5,9,4,3]],
 };
 const GAP = 14;          // px between tiles
 const SHIFT_EVERY = 0; // ms between tiles trading places on their own (0 = never: the grid stays still)
