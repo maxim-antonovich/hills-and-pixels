@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4.8.0">
+  <link rel="stylesheet" href="styles.css?v=4.8.2">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -388,9 +388,11 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section split" data-accent="blue">
-      <div>
+    <!-- ABOUT + BOOKING: two glass panels side by side (they stack on phones).
+         The booking form has its own page (/book); the right panel sends people there.
+         It keeps id="contact", so old links to ?go=contact still land somewhere useful -->
+    <section class="section about-start">
+      <div id="about" class="service about-panel" data-accent="blue">
         <h2>About me</h2>
         <p>
           I'm Maxim, a web and graphic designer in Halton Hills, Ontario, and I care a lot about how things look. But for your
@@ -402,16 +404,12 @@
           you want to happen next. Then I make something that fits.
         </p>
       </div>
-    </section>
-
-
-    <!-- BOOKING: the form has its own page now (/book). This band sends people there.
-         It keeps id="contact", so old links to ?go=contact still land somewhere useful -->
-    <section id="contact" class="section book-cta">
-      <h2>Ready to start?</h2>
-      <p>Need a website or a logo? Tell me about your project and book a free 15-minute call, online or in person around Halton Hills. I'll get back to you within 48 hours.</p>
-      <a href="book" class="btn btn-primary">Book a free call</a>
-      <p class="alt">Rather email? <a href="mailto:maxim.antonovich@icloud.com" class="email">maxim.antonovich@icloud.com</a></p>
+      <div id="contact" class="service book-cta">
+        <h2>Ready to start?</h2>
+        <p>Need a website or a logo? Tell me about your project and book a free 15-minute call, online or in person around Halton Hills. I'll get back to you within 48 hours.</p>
+        <a href="book" class="btn btn-primary">Book a free call</a>
+        <p class="alt">Rather email? <a href="mailto:maxim.antonovich@icloud.com" class="email">maxim.antonovich@icloud.com</a></p>
+      </div>
     </section>
 
   </main>

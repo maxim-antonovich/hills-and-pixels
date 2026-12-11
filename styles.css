@@ -509,6 +509,13 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .book-cta h2 { margin-bottom: 1rem; }
 .book-cta p { color: var(--muted); max-width: 46ch; margin: 0 0 1.75rem; }
 .book-cta .alt { margin: 1.5rem 0 0; font-size: .95rem; }
+/* home page: About me and Ready to start as two glass panels side by side (they stack on phones) */
+.about-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.5rem; }
+.about-start .service { --c: var(--accent); padding: clamp(1.75rem, 4vw, 2.75rem); }
+.about-start h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-bottom: 1rem; }
+.about-start .about-panel > p { max-width: 52ch; }
+.about-start .about-panel > p + p { margin-top: 1rem; }
+.about-start .book-cta { align-content: center; }
 .email {
   font: 700 clamp(1rem, 2vw, 1.2rem) var(--sans); letter-spacing: -.02em; color: var(--strong);
   text-decoration: none; overflow-wrap: anywhere; transition: color .3s;
