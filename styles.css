@@ -1333,11 +1333,12 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
 .cycle-tile.is-swapping .tile-label > * { opacity: 0; translate: 0 4px; }
 /* the name and details stay on one line each (cut short with … if needed), so
    the label never grows over the picture in a small box */
-.cycle-tile .tile-label h3, .cycle-tile .tile-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cycle-tile .tile-label h3, .cycle-tile .tile-meta,
+.graphic-tile .tile-label h3, .graphic-tile .tile-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 760px) {
-  .cycle-tile .tile-label { padding: .45rem .6rem; }
-  .cycle-tile .tile-label h3 { font-size: .85rem; }
-  .cycle-tile .tile-meta { font-size: .66rem; }
+  .cycle-tile .tile-label, .graphic-tile .tile-label { padding: .45rem .6rem; }
+  .cycle-tile .tile-label h3, .graphic-tile .tile-label h3 { font-size: .85rem; }
+  .cycle-tile .tile-meta, .graphic-tile .tile-meta { font-size: .66rem; }
 }
 
 /* logos: each box takes the logo's own background colour (--logo-bg, set per

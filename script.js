@@ -111,7 +111,7 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   // address as each tab's "View more" link (data-more on the tab buttons)
   const moreFor = {};
   document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
-  const names = { video: "videos", design: "design work" };
+  const names = { video: "videos", design: "brand logos" };
   document.querySelectorAll(".grid .card").forEach((card) => {
     const type = card.dataset.type.split(" ").find((t) => t !== "fav");
     const media = card.querySelector(":scope > .thumb, :scope > img");
@@ -762,7 +762,7 @@ const buildStack = async () => {
       media.append(img);
     } else if (p.poster) media.insertAdjacentHTML("beforeend", p.poster);
     else media.append(el("div", `thumb ${p.thumb || "t10"}`));
-    if (p.logo && !p.link) p.link = p.graphic ? { href: "portfolio?tab=graphic&go=work", text: "See all graphics →" }
+    if (p.logo && !p.link) p.link = p.graphic ? { href: "portfolio?tab=graphic&go=work", text: "See all graphic design →" }
       : { href: "portfolio?tab=design&go=work", text: "See all logos →" };
     const info = el("div", "tile-info"), label = el("div", "tile-label");
     label.append(el("p", "tile-title", p.title), el("p", "tile-meta", p.meta)); // not a heading: these cards sit inside the page intro
