@@ -6,8 +6,8 @@
   <!-- security: this page may only load files from this website (and send the booking form to Web3Forms) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Website Design Examples | Halton Hills | Hills &amp; Pixels</title>
-  <meta name="description" content="Concept websites by a Halton Hills web designer: homepages for made-up businesses, from a café to a law firm, each in its own style. Try one out.">
+  <title>Website Design Examples for Small Businesses | Hills &amp; Pixels</title>
+  <meta name="description" content="Try 9 concept websites by a Halton Hills web designer, from a café to a law firm, each in its own style. Pick the one closest to your business.">
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <!-- the one address search engines should list (the page also answers at its .html address) -->
@@ -15,8 +15,8 @@
   <!-- what shows when someone shares a link to this page -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hills &amp; Pixels">
-  <meta property="og:title" content="Website Design Examples | Halton Hills | Hills &amp; Pixels">
-  <meta property="og:description" content="Concept websites by a Halton Hills web designer: homepages for made-up businesses, from a café to a law firm, each in its own style. Try one out.">
+  <meta property="og:title" content="Website Design Examples for Small Businesses | Hills &amp; Pixels">
+  <meta property="og:description" content="Try 9 concept websites by a Halton Hills web designer, from a café to a law firm, each in its own style. Pick the one closest to your business.">
   <meta property="og:locale" content="en_CA">
   <meta property="og:url" content="https://hillsandpixels.ca/examples">
   <meta property="og:image" content="https://hillsandpixels.ca/images/og-image.jpg">
@@ -29,8 +29,8 @@
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
-       TODO: no business phone number is on the site yet. Add "telephone" here (on every page) once you have one.
-       TODO: add your Google Business Profile and social media links to "sameAs". -->
+       "sameAs" links this website to the Google Business Profile, so Google and AI search know they're the same business.
+       TODO: add social media links (Instagram, LinkedIn) to "sameAs" when you have them. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,12 +40,13 @@
     "url": "https://hillsandpixels.ca/",
     "logo": "https://hillsandpixels.ca/images/brand/logo-black.png",
     "image": "https://hillsandpixels.ca/images/brand/logo-black.png",
-    "description": "Website design, logo design and graphic design for small businesses and creatives in Halton Hills, Ontario.",
+    "description": "Website design, logo design and graphic design for small businesses and creatives in Halton Hills, Georgetown, Acton and Milton, Ontario.",
     "founder": {
       "@type": "Person",
       "name": "Maxim Antonovich"
     },
     "email": "maxim.antonovich@icloud.com",
+    "telephone": "+1-226-503-4286",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Halton Hills",
@@ -75,7 +76,25 @@
       }
     ],
     "priceRange": "$200–$1,500 CAD",
-    "sameAs": []
+    "hasMap": "https://maps.google.com/?cid=11748519116218661327",
+    "knowsAbout": ["Web design", "Logo design", "Graphic design", "Branding", "Local SEO"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Design services",
+      "itemListElement": [
+        { "@type": "Offer", "price": "700", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Website Design: Standard" } },
+        { "@type": "Offer", "price": "1500", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Website Design: Premium" } },
+        { "@type": "Offer", "price": "200", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Logo Design: Starter" } },
+        { "@type": "Offer", "price": "600", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Logo Design: Standard" } },
+        { "@type": "Offer", "price": "1200", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Logo Design: Premium" } },
+        { "@type": "Offer", "price": "300", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Graphic Design: Starter" } },
+        { "@type": "Offer", "price": "650", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Graphic Design: Standard" } },
+        { "@type": "Offer", "price": "1350", "priceCurrency": "CAD", "itemOffered": { "@type": "Service", "name": "Graphic Design: Premium" } }
+      ]
+    },
+    "sameAs": [
+      "https://maps.google.com/?cid=11748519116218661327"
+    ]
   }
   </script>
 </head>
@@ -241,7 +260,7 @@
   <footer class="footer">
     <span>© <span id="year"></span> Hills &amp; Pixels · Web &amp; logo design in Halton Hills, Ontario · Serving Georgetown, Acton and Milton</span>
     <span class="footer-end">
-      <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
+      <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="tel:+12265034286">(226) 503-4286</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
       <a class="footer-a11y" href="accessibility" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </span>
   </footer>
