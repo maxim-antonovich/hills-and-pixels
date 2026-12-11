@@ -23,6 +23,7 @@
 ## Pages
 
 - [Home](https://hillsandpixels.ca/): what Hills & Pixels does and how it works
+- [My Mission](https://hillsandpixels.ca/mission): why Maxim, a Sheridan College student in Georgetown, focuses on Halton Hills businesses
 - [Services and prices](https://hillsandpixels.ca/services): packages, process and FAQ
 - [Portfolio](https://hillsandpixels.ca/portfolio): websites, logos and graphic design, and about Maxim
 - [Website examples](https://hillsandpixels.ca/examples): 9 concept websites for made-up businesses
