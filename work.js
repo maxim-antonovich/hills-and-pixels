@@ -6,8 +6,8 @@
 const PATTERNS = {
   // cinematic: a wide screen on top, a tall clip either side below
   video:  [[0,0,12,5], [0,5,7,4], [7,5,5,4], [0,9,3,5], [3,9,6,5], [9,9,3,5]],
-  // browser windows: one big landscape with a stepped column beside it
-  web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,12,4]],
+  // browser windows: one big landscape with a stepped column beside it (10 tiles: the client site + 9 concepts)
+  web:    [[0,0,8,5], [8,0,4,3], [8,3,4,5], [0,5,4,3], [4,5,4,3], [0,8,3,4], [3,8,5,4], [8,8,4,4], [0,12,6,4], [6,12,6,4]],
   // design board: a big centrepiece framed by small squares
   design: [[0,0,6,6], [6,0,3,3], [9,0,3,3], [6,3,3,3], [9,3,3,3], [0,6,4,4], [4,6,4,4], [8,6,4,4]],
   // graphic design: a mixed-size wall. The first 4 boxes are the creative business cards (they stay
