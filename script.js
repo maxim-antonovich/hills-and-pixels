@@ -113,7 +113,7 @@ if (viewMore) { // home page only; the work page has its own tabs (work.js)
   document.querySelectorAll(".filter[data-filter]").forEach((b) => (moreFor[b.dataset.filter] = b.dataset.more));
   const names = { video: "videos", design: "brand logos", graphic: "graphic design" };
   document.querySelectorAll(".grid .card").forEach((card) => {
-    const type = card.dataset.type.split(" ").find((t) => t !== "fav");
+    const type = card.dataset.kind || card.dataset.type; // favourites say their category in data-kind
     const media = card.querySelector(":scope > .thumb, :scope > img");
     if (!moreFor[type] || !media) return;
     const link = document.createElement("a");
@@ -141,7 +141,8 @@ const getWorkPage = () => {
 };
 
 // Selected work: a new random set on every load, taken from the Work page like the
-// featured stack. Each tab gets 3 pieces, and Favourites shows a website, a logo and a graphic.
+// featured stack. Each category tab gets 3 random pieces. Favourites (the star tab) is
+// fixed in index.html and never changes, so it isn't touched here.
 // The cards written in index.html stay if the Work page can't be read (for
 // example when the file is opened straight from your computer).
 const shuffleSelectedWork = async () => {
@@ -160,18 +161,12 @@ const shuffleSelectedWork = async () => {
   const text = (t, sel) => t.querySelector(sel)?.textContent.trim() || "";
 
   Object.entries(kinds).forEach(([type, kind]) => {
-    const cards = [...document.querySelectorAll(".grid .card")].filter((c) => c.dataset.type.split(" ").includes(type));
+    const cards = [...document.querySelectorAll(".grid .card")].filter((c) => c.dataset.type === type);
     const pool = kind.tiles.filter((t) => t.querySelector(`.tile-media ${kind.picture}`));
     if (pool.length < cards.length) return;
     for (let i = pool.length - 1; i > 0; i--) {
       const k = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[k]] = [pool[k], pool[i]];
-    }
-    // the creative business cards come first: one of them is always the favourite graphic
-    // (on the Portfolio they're the tiles that don't cycle)
-    if (type === "graphic") {
-      const k = pool.findIndex((t) => !t.classList.contains("cycle-tile"));
-      if (k > 0) [pool[0], pool[k]] = [pool[k], pool[0]];
     }
     cards.forEach((card, i) => {
       const tile = pool[i];
@@ -199,9 +194,6 @@ const shuffleSelectedWork = async () => {
       const link = body.querySelector(".card-link") || body.appendChild(Object.assign(document.createElement("a"), { className: "card-link" }));
       link.setAttribute("href", href);
       link.textContent = `${label} →`;
-
-      const favourite = i === 0; // one of each: a website, a logo and a graphic
-      card.dataset.type = favourite ? `${type} fav` : type;
     });
   });
   // show the right cards for whichever tab is open by now

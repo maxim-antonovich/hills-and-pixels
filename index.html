@@ -270,15 +270,52 @@
 
       <p class="work-note">Concepts are sample projects I designed to show my range.</p>
 
-      <!-- Once the site is online, script.js swaps these for random pieces from work.html on
-           every load, so add new work there. These cards show if work.html can't be read. -->
-      <!-- EDIT: 3 cards per category. data-type is the category; add "fav" to
-           show a card in Favourites too (keep it to 3 favourites).
-           For images, swap <div class="thumb ..."> for
-           <img src="images/your-file.jpg" alt="..."> -->
+      <!-- FAVOURITES (the star tab): these 3 cards are fixed and never change. data-kind says
+           which category each one is, for its picture link. To change a favourite, edit it here.
+           CATEGORY TABS: once the site is online, script.js swaps the 3 cards in each
+           category for random pieces from portfolio.html on every load, so add new work there.
+           The category cards below only show if portfolio.html can't be read.
+           For images, swap <div class="thumb ..."> for <img src="images/your-file.jpg" alt="..."> -->
       <div class="grid">
+        <!-- FAVOURITES: fixed -->
+        <article class="card" data-type="fav" data-kind="web">
+          <div class="thumb ex-preview ex-car" aria-hidden="true">
+            <span class="ex-mark">APEX</span><span class="ex-line"></span>
+          </div>
+          <p class="card-desc">Made so a premium dealership feels as exciting as its cars, with huge type, an inventory you can drag through and a payment gauge buyers can play with.
+            <a href="examples/car-dealership/" class="desc-btn">View concept</a>
+          </p>
+          <div class="card-body">
+            <h3>Apex Auto House</h3>
+            <p>Concept · Car dealership · cinematic automotive</p>
+            <a href="examples/car-dealership/" class="card-link">View concept →</a>
+          </div>
+        </article>
+        <article class="card" data-type="fav" data-kind="graphic">
+          <img class="logo-img" src="images/graphics/13-shutter-photography-business-card.jpg?v=3" alt="Shutter Photography Studio die-cut business card design concept" width="1240" height="1600" style="--logo-bg: #424247">
+          <p class="card-desc">A die-cut iris turns the card into a viewfinder. Hold it up and it frames whatever you're looking at: for a photographer, that's the whole pitch.
+            <a href="portfolio?tab=graphic&amp;go=work" class="desc-btn">See all graphic design</a>
+          </p>
+          <div class="card-body">
+            <h3>Shutter</h3>
+            <p>Concept · Creative business card</p>
+            <a href="portfolio?tab=graphic&amp;go=work" class="card-link">See all graphic design →</a>
+          </div>
+        </article>
+        <article class="card" data-type="fav" data-kind="design">
+          <img class="logo-img" src="images/logos/07-sora-izakaya.webp" alt="Sora Izakaya logo concept" width="1200" height="1200" style="--logo-bg: #f6f1e7">
+          <p class="card-desc">A brush-painted ensō circle around a rising red sun, signed with a small 空 (sora, “sky”) seal like a painter’s stamp.
+            <a href="portfolio?tab=design&amp;go=work" class="desc-btn">See all logos</a>
+          </p>
+          <div class="card-body">
+            <h3>Sora Izakaya</h3>
+            <p>Concept · Japanese izakaya</p>
+            <a href="portfolio?tab=design&amp;go=work" class="card-link">See all logos →</a>
+          </div>
+        </article>
+
         <!-- WEBSITES: three of the concept sites from examples.html -->
-        <article class="card" data-type="web fav">
+        <article class="card" data-type="web">
           <div class="thumb ex-preview ex-car" aria-hidden="true">
             <span class="ex-mark">APEX</span><span class="ex-line"></span>
           </div>
@@ -319,7 +356,7 @@
         </article>
 
         <!-- DESIGN: concept logos (all 20 are on the Portfolio's Design tab) -->
-        <article class="card" data-type="design fav">
+        <article class="card" data-type="design">
           <img class="logo-img" src="images/logos/06-ember-and-oak.webp" alt="Ember &amp; Oak wood-fired kitchen logo concept" width="1200" height="1200" style="--logo-bg: #1c1917">
           <p class="card-desc">A round badge with a flame rising from an oak log, made to work on menus, aprons and a branded stamp for takeout bags.
             <a href="portfolio?tab=design&amp;go=work" class="desc-btn">See all logos</a>
@@ -354,7 +391,7 @@
         </article>
 
         <!-- GRAPHIC DESIGN: concept graphics (all 14 are on the Portfolio's Graphic Design tab) -->
-        <article class="card" data-type="graphic fav">
+        <article class="card" data-type="graphic">
           <img class="logo-img" src="images/graphics/13-shutter-photography-business-card.jpg?v=3" alt="Shutter Photography Studio die-cut business card design concept" width="1240" height="1600" style="--logo-bg: #424247">
           <p class="card-desc">A die-cut iris turns the card into a viewfinder. Hold it up and it frames whatever you're looking at: for a photographer, that's the whole pitch.
             <a href="portfolio?tab=graphic&amp;go=work" class="desc-btn">See all graphic design</a>
@@ -389,7 +426,7 @@
         </article>
 
         <!-- VIDEOS: hidden for now. Remove the comment marks to bring them back
-        <article class="card" data-type="video fav">
+        <article class="card" data-type="video">
           <div class="thumb t7"></div>
           <p class="card-desc">A quick look at the kind of video I can make for you, from events and brands to personal projects. Everything was filmed, edited and colour-graded by me.</p>
           <div class="card-body">
