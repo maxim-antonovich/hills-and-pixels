@@ -23,7 +23,9 @@
 ## Pages
 
 - [Home](https://hillsandpixels.ca/): what Hills & Pixels does and how it works
+- [My Mission](https://hillsandpixels.ca/mission): why Maxim, a Sheridan College student in Georgetown, focuses on Halton Hills businesses
 - [Services and prices](https://hillsandpixels.ca/services): packages, process and FAQ
+- [Non-profits and community groups](https://hillsandpixels.ca/nonprofits): design for Halton Hills non-profits, clubs and community events at no cost (a limited number of projects each year)
 - [Portfolio](https://hillsandpixels.ca/portfolio): websites, logos and graphic design, and about Maxim
 - [Website examples](https://hillsandpixels.ca/examples): 9 concept websites for made-up businesses
 - [Book a free call](https://hillsandpixels.ca/book): contact form
@@ -31,6 +33,8 @@
 - [Logo design](https://hillsandpixels.ca/logo-design)
 - [Graphic design](https://hillsandpixels.ca/graphic-design)
 - [How much does a website cost in Ontario?](https://hillsandpixels.ca/website-cost-ontario): a 2026 price guide
+- [Websites for contractors and trades](https://hillsandpixels.ca/websites-for-contractors)
+- [Starting a business in Halton Hills](https://hillsandpixels.ca/start-a-business-halton-hills): a checklist for getting found online, with free local help
 - [Web design in Milton](https://hillsandpixels.ca/web-design-milton)
 - [Web design in Georgetown](https://hillsandpixels.ca/web-design-georgetown)
 - [Web design in Acton](https://hillsandpixels.ca/web-design-acton)
