@@ -31,23 +31,12 @@
   motionQuery.addEventListener?.("change", syncStill);
   new MutationObserver(syncStill).observe(root, { attributes: true, attributeFilter: ["class"] });
 
-  // ---------- BUTTON SHAPES ----------
-  // Every button gets its own shape, different on each visit (styles in site.css).
-  // "split" needs the button's arrow; cut and slant only suit filled buttons.
-  const SHAPES = ["pill", "split", "leaf", "leaf-r", "tab-l", "tab-r", "drop", "arch", "soft", "cut", "slant"];
-  const FILLED_ONLY = ["cut", "slant"];
-  {
-    const mix = () => SHAPES.slice().sort(() => Math.random() - .5);
-    let left = mix();
-    document.querySelectorAll(".btn").forEach((b) => {
-      const filled = !b.classList.contains("btn-line");
-      const ok = (sh) => (sh !== "split" || b.querySelector("svg")) && (filled || !FILLED_ONLY.includes(sh));
-      if (!left.some(ok)) left = mix();
-      const pick = left.find(ok);
-      left.splice(left.indexOf(pick), 1);
-      b.dataset.shape = pick;
-    });
-  }
+  // ---------- BUTTONS ----------
+  // Every button ends in its arrow square (site.css); add the arrow where a page has none
+  document.querySelectorAll(".btn").forEach((b) => {
+    if (b.querySelector("svg")) return;
+    b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+  });
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const vh = () => window.innerHeight;
