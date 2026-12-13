@@ -100,6 +100,33 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .dark .btn-line:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 .btn-sm { height: 42px; padding: 0 18px; font-size: .95rem; }
 
+/* BUTTON SHAPES: site.js gives every button its own shape on each visit (data-shape),
+   so no two match. The cut, ticket and slant shapes are for filled buttons only, since
+   an outline would break along their cut edges. Keyboard focus shows the plain shape,
+   so the focus ring is never cut off. */
+.btn[data-shape="leaf"]   { border-radius: 22px 5px 22px 5px; }
+.btn[data-shape="leaf-r"] { border-radius: 5px 22px 5px 22px; }
+.btn[data-shape="tab-l"]  { border-radius: 99px 6px 6px 99px; }
+.btn[data-shape="tab-r"]  { border-radius: 6px 99px 99px 6px; }
+.btn[data-shape="drop"]   { border-radius: 99px 99px 99px 5px; }
+.btn[data-shape="arch"]   { border-radius: 26px 26px 5px 5px; }
+.btn[data-shape="soft"]   { border-radius: 12px; }
+.btn[data-shape="cut"]    { border-radius: 0; clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px); }
+.btn[data-shape="slant"]  { border-radius: 0; padding: 0 32px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.btn[data-shape="ticket"] {
+  border-radius: 8px;
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+/* a pill with its arrow in a separate circle at the end */
+.btn[data-shape="split"] { padding-right: 6px; gap: 14px; }
+.btn[data-shape="split"] svg { box-sizing: content-box; width: 14px; height: 14px; padding: 12px; border-radius: 50%; }
+.btn-ink[data-shape="split"] svg { background: var(--white); color: var(--ink); }
+.btn-white[data-shape="split"] svg { background: var(--ink); color: var(--white); }
+.btn-line[data-shape="split"] svg { border: 1px solid currentColor; padding: 11px; }
+.btn[data-shape="split"]:hover svg { translate: 0 0; rotate: -45deg; transition: rotate .35s var(--ease); }
+.btn[data-shape]:focus-visible { clip-path: none; -webkit-mask: none; mask: none; }
+
 .link-arrow {
   display: inline-flex; align-items: center; gap: .45em; font-weight: 500; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px;

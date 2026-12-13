@@ -31,6 +31,24 @@
   motionQuery.addEventListener?.("change", syncStill);
   new MutationObserver(syncStill).observe(root, { attributes: true, attributeFilter: ["class"] });
 
+  // ---------- BUTTON SHAPES ----------
+  // Every button gets its own shape, different on each visit (styles in site.css).
+  // "split" needs the button's arrow; cut, ticket and slant only suit filled buttons.
+  const SHAPES = ["pill", "split", "leaf", "leaf-r", "tab-l", "tab-r", "drop", "arch", "soft", "cut", "slant", "ticket"];
+  const FILLED_ONLY = ["cut", "slant", "ticket"];
+  {
+    const mix = () => SHAPES.slice().sort(() => Math.random() - .5);
+    let left = mix();
+    document.querySelectorAll(".btn").forEach((b) => {
+      const filled = !b.classList.contains("btn-line");
+      const ok = (sh) => (sh !== "split" || b.querySelector("svg")) && (filled || !FILLED_ONLY.includes(sh));
+      if (!left.some(ok)) left = mix();
+      const pick = left.find(ok);
+      left.splice(left.indexOf(pick), 1);
+      b.dataset.shape = pick;
+    });
+  }
+
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const vh = () => window.innerHeight;
   const narrow = matchMedia("(max-width: 760px)");
