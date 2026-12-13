@@ -169,6 +169,12 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .dd-preview { position: relative; margin: 0; border-radius: 12px; overflow: hidden; background: var(--paper); min-height: 280px; }
 .dd-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: opacity .45s, scale .9s var(--ease); }
 .dd-preview img.is-out { opacity: 0; scale: 1.04; }
+/* the Services menu: a browser window with a logo inside, on the logo's own colour */
+.dd-site { display: flex; flex-direction: column; background: var(--white); }
+.dd-site .frame-bar { flex: none; height: 30px; }
+.dd-site .frame-bar span { max-width: 70%; font-size: 10px; }
+.dd-site-body { position: relative; flex: 1; background: var(--site-bg, var(--paper)); transition: background-color .4s; }
+.dd-site .dd-site-body img { inset: 14%; width: 72%; height: 72%; object-fit: contain; object-position: 50% 50%; }
 .dd-preview figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 11px; border-radius: 99px; background: rgb(255 255 255 / .92); font-size: .8rem; font-weight: 500; }
 
 /* phone menu */

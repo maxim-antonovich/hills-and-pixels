@@ -65,7 +65,7 @@
     // the picture on the right follows the item you point at
     const fig = dd.querySelector(".dd-preview");
     if (!fig) return;
-    const img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
+    const img = fig.querySelector("img"), cap = fig.querySelector("figcaption"), url = fig.querySelector("[data-url]");
     dd.querySelectorAll("[data-preview]").forEach((item) => {
       new Image().src = item.dataset.preview;
       const show = () => {
@@ -76,6 +76,8 @@
         setTimeout(() => {
           img.src = item.dataset.preview;
           if (cap) cap.textContent = item.dataset.caption || "";
+          if (url) url.textContent = item.dataset.url || "";
+          if (item.dataset.bg) fig.style.setProperty("--site-bg", item.dataset.bg);
           img.classList.remove("is-out");
         }, 180);
       };
@@ -227,9 +229,9 @@
 
   // ---------- RIBBONS ----------
   // Each .ribbon has data-pts: points as fractions of its box ("x,y x,y ..."), and
-  // data-tone. Optional: data-front (boxes "x,y,w,h ..." where it passes over the
-  // text), data-w (thickness in px at full width), data-amp (how much it wriggles).
-  // It's drawn as a glossy tube: a soft shadow, the colour, a dark edge and a highlight.
+  // data-tone. Optional: data-front, the stretches of its length that pass in front of
+  // the text ("0.3-0.6 0.8-1", where 0 is its start and 1 its end; pick switch points
+  // that sit outside the letters), data-w (thickness in px), data-amp (wriggle).
   const TONES = {
     sun: ["#ffd12e", "#ff9a3d", "#e0701f"], rose: ["#f0283a", "#ff7ab8", "#b3123a"],
     iris: ["#2e69ff", "#9b58ff", "#2a2fb0"], fern: ["#22c866", "#14c2c4", "#0f7f6b"],
@@ -241,14 +243,18 @@
     if (parent) parent.appendChild(n);
     return n;
   };
-  // smooth curve through the points (Catmull-Rom turned into Bézier curves)
+  // smooth curve through the points. Centripetal Catmull-Rom: it never makes sharp
+  // kinks or little knots, even where points are close together
   const curve = (p) => {
-    let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+    const f = (n) => n.toFixed(1);
+    let d = `M${f(p[0][0])},${f(p[0][1])}`;
     for (let i = 0; i < p.length - 1; i++) {
-      const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c, k = 1 / 6;
-      d += ` C${(b[0] + (c[0] - a[0]) * k).toFixed(1)},${(b[1] + (c[1] - a[1]) * k).toFixed(1)}`
-        + ` ${(c[0] - (e[0] - b[0]) * k).toFixed(1)},${(c[1] - (e[1] - b[1]) * k).toFixed(1)}`
-        + ` ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+      const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      const t = (a, b) => Math.max(1e-3, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));
+      const d1 = p0 === p1 ? t(p1, p2) : t(p0, p1), d2 = t(p1, p2), d3 = p3 === p2 ? t(p1, p2) : t(p2, p3);
+      const b1 = [0, 1].map((k) => (d1 * d1 * p2[k] - d2 * d2 * p0[k] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[k]) / (3 * d1 * (d1 + d2)));
+      const b2 = [0, 1].map((k) => (d3 * d3 * p1[k] - d2 * d2 * p3[k] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[k]) / (3 * d3 * (d3 + d2)));
+      d += ` C${f(b1[0])},${f(b1[1])} ${f(b2[0])},${f(b2[1])} ${f(p2[0])},${f(p2[1])}`;
     }
     return d;
   };
@@ -260,9 +266,9 @@
     const tone = TONES[box.dataset.tone] || TONES.sun;
     const back = el("svg", { class: "rb-back", "aria-hidden": "true", focusable: "false" }, box);
     const front = el("svg", { class: "rb-front", "aria-hidden": "true", focusable: "false" }, box);
-    const r = { box, id, tone, back, front, pts: nums(box.dataset.pts), fronts: nums(box.dataset.front),
+    const r = { box, id, tone, back, front, pts: nums(box.dataset.pts), fronts: (box.dataset.front || "").trim().split(/\s+/).filter(Boolean).map((g) => g.split("-").map(Number)),
       wBase: +box.dataset.w || 30, amp: +(box.dataset.amp ?? 1), auto: box.hasAttribute("data-auto"),
-      paths: [], p: 0, shown: false, phase: Math.random() * 6 };
+      paths: [], fpaths: [], p: 0, shown: false, phase: Math.random() * 6 };
     return r;
   });
 
@@ -272,7 +278,7 @@
     r.W = W; r.H = H;
     r.w = r.wBase * clamp(W / 1300, .6, 1.1);
     const w = r.w;
-    r.paths = [];
+    r.paths = []; r.fpaths = [];
     for (const svg of [r.back, r.front]) {
       svg.textContent = "";
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -282,20 +288,14 @@
       const g = el("linearGradient", { id: sid + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: W, y2: H * .4 }, defs);
       el("stop", { offset: "0", "stop-color": r.tone[0] }, g);
       el("stop", { offset: "1", "stop-color": r.tone[1] }, g);
-      let layer = svg;
-      if (isFront) {
-        // only the parts listed in data-front are drawn over the text
-        const clip = el("clipPath", { id: sid + "c", clipPathUnits: "userSpaceOnUse" }, defs);
-        if (!r.fronts.length) el("rect", { width: 0, height: 0 }, clip);
-        r.fronts.forEach(([x, y, fw, fh]) => el("rect", { x: x * W, y: y * H, width: fw * W, height: fh * H }, clip));
-        layer = el("g", { "clip-path": `url(#${sid}c)` }, svg);
-      } else {
+      const layer = svg;
+      if (!isFront) {
         const f = el("filter", { id: sid + "s", filterUnits: "userSpaceOnUse", x: -W, y: -H, width: W * 3, height: H * 3 }, defs);
         el("feGaussianBlur", { stdDeviation: (w * .3).toFixed(1) }, f);
       }
       const P = (attrs) => {
         const p = el("path", Object.assign({ fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, attrs), layer);
-        r.paths.push(p);
+        (isFront ? r.fpaths : r.paths).push(p);
         return p;
       };
       // the line, then (behind the text only) a small soft shadow under it
@@ -308,7 +308,7 @@
   const drawRibbon = (r, force) => {
     if (!r.W) return;
     const t = r.p * 2.2 + r.phase;
-    const a = r.amp * Math.min(r.W, r.H) * .035;
+    const a = r.amp * Math.min(r.W, r.H) * .022;
     const pts = r.pts.map(([x, y], i) => [
       x * r.W + Math.sin(t + i * 1.7) * a,
       y * r.H + Math.cos(t * .8 + i * 1.3) * a,
@@ -316,12 +316,25 @@
     const d = curve(pts);
     if (!force && d === r.d && r.drawn === r.draw) return;
     r.d = d;
-    r.paths.forEach((p) => p.setAttribute("d", d));
-    const L = r.paths[0].getTotalLength();
-    const off = (L * (1 - r.draw)).toFixed(1);
+    [...r.paths, ...r.fpaths].forEach((p) => p.setAttribute("d", d));
+    const L = r.paths[0].getTotalLength(), D = L * r.draw;
     r.paths.forEach((p) => {
       p.setAttribute("stroke-dasharray", `${L.toFixed(1)} ${L.toFixed(1)}`);
-      p.setAttribute("stroke-dashoffset", off);
+      p.setAttribute("stroke-dashoffset", (L - D).toFixed(1));
+    });
+    // the front copy shows only its stretches (as far as the ribbon has drawn so far)
+    const dash = [0];
+    let pos = 0;
+    r.fronts.forEach(([a, b]) => {
+      const st = a * L, en = Math.min(b * L, D);
+      if (en <= st) return;
+      dash.push(st - pos, en - st);
+      pos = en;
+    });
+    dash.push(L);
+    r.fpaths.forEach((p) => {
+      p.style.display = dash.length > 2 ? "" : "none";
+      p.setAttribute("stroke-dasharray", dash.map((n) => n.toFixed(1)).join(" "));
     });
     r.drawn = r.draw;
   };
