@@ -366,3 +366,8 @@ p { margin: 0; }
 
 /* room for the Back to examples button in the top-left corner */
 @media (max-width: 1000px) { .side-top { margin-top: 3.2rem; } }
+
+/* the smaller AVIF copy of each photo, where the browser can show it (the JPEG otherwise) */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .ph::after { background-image: var(--img-avif, var(--img)); }
+}

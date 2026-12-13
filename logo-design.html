@@ -29,10 +29,12 @@
   <meta name="twitter:description" content="Custom logo and brand design for small businesses in Halton Hills, Georgetown, Acton and Milton. Files for print and screen. Logos from $200 CAD.">
   <meta name="twitter:image" content="https://hillsandpixels.ca/images/og-image-v3.jpg">
   <meta name="twitter:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web, logo and graphic design in Georgetown, Halton Hills, by Maxim Antonovich.">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=5.3.0">
+  <link rel="stylesheet" href="site.css?v=5.4.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=4.5.0"></script>
+  <script src="boot.js?v=5.4.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
        "sameAs" links this website to the Google Business Profile, so Google and AI search know they're the same business.
        TODO: add social media links (Instagram, LinkedIn) to "sameAs" when you have them. -->
@@ -243,7 +245,7 @@
               <a class="dd-item" href="portfolio#logos" data-preview="images/logos/25-turnwood-contracting.jpg" data-caption="Turnwood Contracting · client logo"><span class="k">02</span><b>Logos</b><small>Brand marks for trades, clinics, cafés and more</small></a>
               <a class="dd-item" href="portfolio#graphics" data-preview="images/graphics/13-shutter-photography-business-card.jpg" data-caption="Shutter · concept business card"><span class="k">03</span><b>Graphic design</b><small>Business cards, menus, posters and social posts</small></a>
             </div>
-            <figure class="dd-preview"><img src="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
+            <figure class="dd-preview"><img src="images/sites/dental-clinic.avif" data-fallback="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
           </div>
         </div>
         <div class="dd">
@@ -366,21 +368,21 @@
         </div>
         <div class="track">
           <a class="case narrow solid" href="portfolio#logos" style="background:#1e3a2a">
-            <img class="logo" src="images/logos/25-turnwood-contracting.jpg" alt="Turnwood Contracting logo" width="1200" height="1200" loading="lazy">
+            <img class="logo" src="images/logos/25-turnwood-contracting.avif" data-fallback="images/logos/25-turnwood-contracting.jpg" alt="Turnwood Contracting logo" width="1200" height="1200" loading="lazy">
             <div class="case-info"><div><span class="badge-k client">Client project</span><h3>Turnwood Contracting</h3><p>Logo · Contracting</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case" href="portfolio#logos">
-            <img class="bg" src="images/scenes/plumbing-flowright.jpg" alt="" loading="lazy" style="object-position:50% 50%">
+            <img class="bg" src="images/scenes/plumbing-flowright.avif" data-fallback="images/scenes/plumbing-flowright.jpg" alt="" loading="lazy" style="object-position:50% 50%">
             <div class="over badge"><img src="images/logos/23-flowright-plumbing.webp" alt="FlowRight Plumbing logo concept" width="1200" height="1200" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>FlowRight Plumbing</h3><p>Logo · Plumbing and heating</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case narrow" href="portfolio#logos">
-            <img class="bg" src="images/scenes/dental-brightleaf.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:50% 40%">
+            <img class="bg" src="images/scenes/dental-brightleaf.avif" data-fallback="images/scenes/dental-brightleaf.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:50% 40%">
             <div class="over badge"><img src="images/logos/03-brightleaf-dental.webp" alt="Brightleaf Dental logo concept" width="1200" height="1200" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Brightleaf Dental</h3><p>Logo · Dental studio</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case narrow" href="portfolio#logos">
-            <img class="bg" src="images/scenes/grooming-paws-and-bubbles.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:50% 60%">
+            <img class="bg" src="images/scenes/grooming-paws-and-bubbles.avif" data-fallback="images/scenes/grooming-paws-and-bubbles.jpg" alt="" width="1066" height="1600" loading="lazy" style="object-position:50% 60%">
             <div class="over badge"><img src="images/logos/20-paws-and-bubbles.webp" alt="Paws &amp; Bubbles logo concept" width="1200" height="1200" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Paws &amp; Bubbles</h3><p>Logo · Dog grooming</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
@@ -472,7 +474,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=5.3.0"></script>
+  <script src="site.js?v=5.4.0"></script>
   <script src="a11y.js?v=4.5.1"></script>
 </body>
 </html>

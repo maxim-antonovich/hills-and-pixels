@@ -254,3 +254,8 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* the smaller AVIF copy of each photo, where the browser can show it (the JPEG otherwise) */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .ph::after { background-image: var(--img-avif, var(--img)); }
+}

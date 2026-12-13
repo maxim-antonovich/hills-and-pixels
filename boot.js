@@ -13,6 +13,16 @@
   } catch (e) {}
 })();
 
+// Pictures are AVIF (about half the size of JPEG) with the original kept in
+// data-fallback. A browser that can't show AVIF gets the original instead. Listening
+// here, in the <head>, catches every picture on the page, even before site.js runs.
+document.addEventListener("error", function (e) {
+  var img = e.target;
+  if (img && img.tagName === "IMG" && img.dataset && img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) {
+    img.src = img.dataset.fallback;
+  }
+}, true);
+
 (function () {
   var root = document.documentElement;
   try {

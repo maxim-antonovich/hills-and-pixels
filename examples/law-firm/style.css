@@ -292,3 +292,8 @@ main > section:not(.opening):not(.quote) { padding: clamp(3.5rem, 8vw, 6.5rem) v
 
 /* room for the Back to examples button in the top-left corner */
 .mast { padding-top: 4.5rem; }
+
+/* the smaller AVIF copy of each photo, where the browser can show it (the JPEG otherwise) */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .ph::after { background-image: var(--img-avif, var(--img)); }
+}

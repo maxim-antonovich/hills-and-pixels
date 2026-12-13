@@ -29,10 +29,12 @@
   <meta name="twitter:description" content="Custom websites for small businesses in Halton Hills, Georgetown, Acton and Milton. Fast, mobile-friendly and yours to keep. From $700 CAD.">
   <meta name="twitter:image" content="https://hillsandpixels.ca/images/og-image-v3.jpg">
   <meta name="twitter:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web, logo and graphic design in Georgetown, Halton Hills, by Maxim Antonovich.">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=5.3.0">
+  <link rel="stylesheet" href="site.css?v=5.4.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=4.5.0"></script>
+  <script src="boot.js?v=5.4.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
        "sameAs" links this website to the Google Business Profile, so Google and AI search know they're the same business.
        TODO: add social media links (Instagram, LinkedIn) to "sameAs" when you have them. -->
@@ -269,7 +271,7 @@
               <a class="dd-item" href="portfolio#logos" data-preview="images/logos/25-turnwood-contracting.jpg" data-caption="Turnwood Contracting · client logo"><span class="k">02</span><b>Logos</b><small>Brand marks for trades, clinics, cafés and more</small></a>
               <a class="dd-item" href="portfolio#graphics" data-preview="images/graphics/13-shutter-photography-business-card.jpg" data-caption="Shutter · concept business card"><span class="k">03</span><b>Graphic design</b><small>Business cards, menus, posters and social posts</small></a>
             </div>
-            <figure class="dd-preview"><img src="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
+            <figure class="dd-preview"><img src="images/sites/dental-clinic.avif" data-fallback="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
           </div>
         </div>
         <div class="dd">
@@ -317,8 +319,8 @@
           <p class="proof rise"><span><span class="stars" aria-hidden="true">★★★★★</span> <a href="https://maps.google.com/?cid=11748519116218661327"><b>5.0</b> on Google</a></span><span>Prices on the site</span><span>Based in Halton Hills</span></p>
         </div>
         <div class="hero-art rise" style="--d:.2s"><div class="collage">
-            <figure class="frame c-site" data-depth=".25"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img data-random="site" src="images/sites/restaurant.jpg" alt="A concept website" width="1440" height="900"></figure>
-            <figure class="phone c-phone" data-depth=".6"><img data-random="phone" src="images/sites/cafe-phone.jpg" alt="A concept website on a phone" width="390" height="844"></figure>
+            <figure class="frame c-site" data-depth=".25"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img data-random="site" src="images/sites/restaurant.avif" data-fallback="images/sites/restaurant.jpg" alt="A concept website" width="1440" height="900"></figure>
+            <figure class="phone c-phone" data-depth=".6"><img data-random="phone" src="images/sites/cafe-phone.avif" data-fallback="images/sites/cafe-phone.jpg" alt="A concept website on a phone" width="390" height="844"></figure>
             <figure class="tile c-logo" data-depth=".45"><img data-random="logo" src="images/logos/07-sora-izakaya.webp" alt="A logo concept" width="1200" height="1200"></figure>
           </div></div>
       </div>
@@ -378,28 +380,28 @@
         </div>
         <div class="track">
           <a class="case" href="https://artclasslondon.ca" target="_blank" rel="noopener">
-            <img class="bg" src="images/sites/art-class.jpg" alt="" width="1440" height="900" loading="lazy" style="object-position:0 0">
-            <div class="over phone"><img src="images/sites/art-class-phone.jpg" alt="Art Classes by Elena Ant website on a phone" width="390" height="844" loading="lazy"></div>
+            <img class="bg" src="images/sites/art-class.avif" data-fallback="images/sites/art-class.jpg" alt="" width="1440" height="900" loading="lazy" style="object-position:0 0">
+            <div class="over phone"><img src="images/sites/art-class-phone.avif" data-fallback="images/sites/art-class-phone.jpg" alt="Art Classes by Elena Ant website on a phone" width="390" height="844" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k client">Client project</span><h3>Art Classes by Elena Ant</h3><p>Website · Art school · London, Ontario</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case" href="examples/contractor/">
-            <img class="bg" src="images/scenes/contractor-ironline.jpg" alt="" width="1200" height="1600" loading="lazy" style="object-position:50% 30%">
-            <div class="over frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>ironline.ca</span></div><img src="images/sites/contractor.jpg" alt="Ironline Renovations concept website" width="1440" height="900" loading="lazy"></div>
+            <img class="bg" src="images/scenes/contractor-ironline.avif" data-fallback="images/scenes/contractor-ironline.jpg" alt="" width="1200" height="1600" loading="lazy" style="object-position:50% 30%">
+            <div class="over frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>ironline.ca</span></div><img src="images/sites/contractor.avif" data-fallback="images/sites/contractor.jpg" alt="Ironline Renovations concept website" width="1440" height="900" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Ironline Renovations</h3><p>Website · Renovations</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case" href="examples/dental-clinic/">
-            <img class="bg" src="images/scenes/dental-smile-club.jpg" alt="" width="1068" height="1600" loading="lazy" style="object-position:50% 40%">
-            <div class="over frame tl"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>smileclub.ca</span></div><img src="images/sites/dental-clinic.jpg" alt="Smile Club Dental concept website" width="1440" height="900" loading="lazy"></div>
+            <img class="bg" src="images/scenes/dental-smile-club.avif" data-fallback="images/scenes/dental-smile-club.jpg" alt="" width="1068" height="1600" loading="lazy" style="object-position:50% 40%">
+            <div class="over frame tl"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>smileclub.ca</span></div><img src="images/sites/dental-clinic.avif" data-fallback="images/sites/dental-clinic.jpg" alt="Smile Club Dental concept website" width="1440" height="900" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Smile Club Dental</h3><p>Website · Family dentist</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case" href="examples/law-firm/">
-            <img class="bg" src="images/scenes/law-whitcombe-lyle.jpg" alt="" width="1600" height="896" loading="lazy">
-            <div class="over frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>whitcombelyle.ca</span></div><img src="images/sites/law-firm.jpg" alt="Whitcombe Lyle LLP concept website" width="1440" height="900" loading="lazy"></div>
+            <img class="bg" src="images/scenes/law-whitcombe-lyle.avif" data-fallback="images/scenes/law-whitcombe-lyle.jpg" alt="" width="1600" height="896" loading="lazy">
+            <div class="over frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>whitcombelyle.ca</span></div><img src="images/sites/law-firm.avif" data-fallback="images/sites/law-firm.jpg" alt="Whitcombe Lyle LLP concept website" width="1440" height="900" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Whitcombe Lyle LLP</h3><p>Website · Law firm</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case" href="examples/car-dealership/">
-            <img class="bg" src="images/sites/car-dealership.jpg" alt="" width="1440" height="900" loading="lazy">
-            <div class="over phone"><img src="images/sites/car-dealership-phone.jpg" alt="Apex Auto House concept website on a phone" width="390" height="844" loading="lazy"></div>
+            <img class="bg" src="images/sites/car-dealership.avif" data-fallback="images/sites/car-dealership.jpg" alt="" width="1440" height="900" loading="lazy">
+            <div class="over phone"><img src="images/sites/car-dealership-phone.avif" data-fallback="images/sites/car-dealership-phone.jpg" alt="Apex Auto House concept website on a phone" width="390" height="844" loading="lazy"></div>
             <div class="case-info"><div><span class="badge-k">Concept</span><h3>Apex Auto House</h3><p>Website · Car dealership</p></div><span class="arrow-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="case case-more narrow" href="portfolio#websites">
@@ -490,7 +492,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=5.3.0"></script>
+  <script src="site.js?v=5.4.0"></script>
   <script src="a11y.js?v=4.5.1"></script>
 </body>
 </html>

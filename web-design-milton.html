@@ -29,10 +29,12 @@
   <meta name="twitter:description" content="Custom websites and logos for Milton businesses, from a designer just up the road in Halton Hills. Websites from $700 CAD. Book a free 15-minute call.">
   <meta name="twitter:image" content="https://hillsandpixels.ca/images/og-image-v3.jpg">
   <meta name="twitter:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web, logo and graphic design in Georgetown, Halton Hills, by Maxim Antonovich.">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=5.3.0">
+  <link rel="stylesheet" href="site.css?v=5.4.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
-  <script src="boot.js?v=4.5.0"></script>
+  <script src="boot.js?v=5.4.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
        "sameAs" links this website to the Google Business Profile, so Google and AI search know they're the same business.
        TODO: add social media links (Instagram, LinkedIn) to "sameAs" when you have them. -->
@@ -215,7 +217,7 @@
               <a class="dd-item" href="portfolio#logos" data-preview="images/logos/25-turnwood-contracting.jpg" data-caption="Turnwood Contracting · client logo"><span class="k">02</span><b>Logos</b><small>Brand marks for trades, clinics, cafés and more</small></a>
               <a class="dd-item" href="portfolio#graphics" data-preview="images/graphics/13-shutter-photography-business-card.jpg" data-caption="Shutter · concept business card"><span class="k">03</span><b>Graphic design</b><small>Business cards, menus, posters and social posts</small></a>
             </div>
-            <figure class="dd-preview"><img src="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
+            <figure class="dd-preview"><img src="images/sites/dental-clinic.avif" data-fallback="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
           </div>
         </div>
         <div class="dd">
@@ -263,8 +265,8 @@
           <p class="proof rise"><span><span class="stars" aria-hidden="true">★★★★★</span> <a href="https://maps.google.com/?cid=11748519116218661327"><b>5.0</b> on Google</a></span><span>Prices on the site</span><span>Based in Halton Hills</span></p>
         </div>
         <div class="hero-art rise" style="--d:.2s"><div class="collage">
-            <figure class="frame c-site" data-depth=".25"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img data-random="site" src="images/sites/restaurant.jpg" alt="A concept website" width="1440" height="900"></figure>
-            <figure class="phone c-phone" data-depth=".6"><img data-random="phone" src="images/sites/cafe-phone.jpg" alt="A concept website on a phone" width="390" height="844"></figure>
+            <figure class="frame c-site" data-depth=".25"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img data-random="site" src="images/sites/restaurant.avif" data-fallback="images/sites/restaurant.jpg" alt="A concept website" width="1440" height="900"></figure>
+            <figure class="phone c-phone" data-depth=".6"><img data-random="phone" src="images/sites/cafe-phone.avif" data-fallback="images/sites/cafe-phone.jpg" alt="A concept website on a phone" width="390" height="844"></figure>
             <figure class="tile c-logo" data-depth=".45"><img data-random="logo" src="images/logos/07-sora-izakaya.webp" alt="A logo concept" width="1200" height="1200"></figure>
           </div></div>
       </div>
@@ -304,13 +306,13 @@
         </div>
         <p class="lead rise" style="margin-bottom:32px">Not sure what your site could look like? Try one of my concept websites:</p>
         <div class="sites three"><a class="site rise" href="examples/medical-clinic/">
-            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/medical-clinic.jpg" alt="Northpine Health concept website" width="1440" height="900" loading="lazy"></div></div>
+            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/medical-clinic.avif" data-fallback="images/sites/medical-clinic.jpg" alt="Northpine Health concept website" width="1440" height="900" loading="lazy"></div></div>
             <div class="site-info"><div><h3>Northpine Health</h3><p class="desc">A calm clinic site with booking on the page</p></div><span class="arrow-dot" aria-label="Open the concept"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a><a class="site rise" href="examples/contractor/">
-            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/contractor.jpg" alt="Ironline Renovations concept website" width="1440" height="900" loading="lazy"></div></div>
+            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/contractor.avif" data-fallback="images/sites/contractor.jpg" alt="Ironline Renovations concept website" width="1440" height="900" loading="lazy"></div></div>
             <div class="site-info"><div><h3>Ironline Renovations</h3><p class="desc">A renovation site with a cost estimator</p></div><span class="arrow-dot" aria-label="Open the concept"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a><a class="site rise" href="examples/cafe/">
-            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/cafe.jpg" alt="Little Bean Café concept website" width="1440" height="900" loading="lazy"></div></div>
+            <div class="site-view"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><img src="images/sites/cafe.avif" data-fallback="images/sites/cafe.jpg" alt="Little Bean Café concept website" width="1440" height="900" loading="lazy"></div></div>
             <div class="site-info"><div><h3>Little Bean Café</h3><p class="desc">A cosy café site with a punch card</p></div><span class="arrow-dot" aria-label="Open the concept"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a></div>
       </div>
@@ -386,7 +388,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=5.3.0"></script>
+  <script src="site.js?v=5.4.0"></script>
   <script src="a11y.js?v=4.5.1"></script>
 </body>
 </html>
