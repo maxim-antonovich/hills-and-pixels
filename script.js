@@ -684,7 +684,8 @@ if (flip && !reduceMotion) {
   });
 }
 
-// Featured work stack (home page hero): three random projects from the Work
+// Featured work stack (home page hero, and the logo, graphic and website design
+// pages, which show only their own kind): three random projects from the Work
 // page, shown as a stack of cards. Moves on with the rotating word, has arrows
 // and progress dots, and hovering the front card works like the Work page.
 const stackEl = document.querySelector(".hero-stack");
@@ -730,9 +731,12 @@ const buildStack = async () => {
     } catch {}
   }
   const real = (p) => p.img || p.poster;
-  pool = pool.filter(real);
-  if (pool.length < 3) pool = [...document.querySelectorAll(".grid .card")].map(fromCard).filter(real);
-  if (pool.length < 3) return false;
+  const kind = (p) => (p.graphic ? "graphic" : p.logo ? "logo" : "web");
+  // service pages: data-kind="logo", "graphic" or "web" on .hero-stack shows only that kind
+  const only = stackEl.dataset.kind;
+  pool = pool.filter((p) => real(p) && (!only || kind(p) === only));
+  if (pool.length < 3 && !only) pool = [...document.querySelectorAll(".grid .card")].map(fromCard).filter(real);
+  if (pool.length < 3) { if (only) stackEl.hidden = true; return false; } // a service page with too few: no empty stack
 
   // pick 3 at random, with different pictures where possible
   for (let i = pool.length - 1; i > 0; i--) {
@@ -745,7 +749,6 @@ const buildStack = async () => {
     if (picks.length < 3 && !seen.has(key)) { seen.add(key); picks.push(p); }
   };
   // one of each kind (a website, a logo and a graphic) when there are all three
-  const kind = (p) => (p.graphic ? "graphic" : p.logo ? "logo" : "web");
   ["web", "logo", "graphic"].forEach((k) => { const p = pool.find((q) => kind(q) === k); if (p) take(p); });
   pool.forEach(take);
   for (const p of pool) if (picks.length < 3 && !picks.includes(p)) picks.push(p);
@@ -994,7 +997,7 @@ const buildStack = async () => {
     if (document.hidden) heroClock.hold("hidden"); else heroClock.release("hidden");
   });
   // ...and while the top of the page is scrolled out of view
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero") || stackEl?.closest("section"); // service pages: the page-head
   if (hero) {
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) heroClock.release("offscreen"); else heroClock.hold("offscreen");
