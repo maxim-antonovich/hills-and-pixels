@@ -456,6 +456,35 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .step p { color: var(--muted); margin: 0; }
 .step h4 { margin: 0 0 .4rem; font-size: 1.1rem; } /* package names on the Services page */
+/* "What you get" on the service pages: glass cards (.step), each with an icon
+   in the page's accent colour, a short heading and one line */
+/* a 12-column grid, so every row is full: 3 a row, 5 cards go 3 + 2,
+   7 cards go 4 + 3; 2 a row on tablets, 1 on phones */
+.perks {
+  list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.perks .step { grid-column: span 4; padding: 1.6rem 1.6rem 1.75rem; }
+.perks .step:nth-child(4):nth-last-child(2), .perks .step:nth-child(5):last-child { grid-column: span 6; }
+.perks:has(> :nth-child(7):last-child) > :nth-child(-n+4) { grid-column: span 3; }
+@media (max-width: 900px) {
+  .perks .step, .perks .step:nth-child(n), .perks:has(> :nth-child(7):last-child) > :nth-child(n) { grid-column: span 6; }
+  .perks .step:nth-child(odd):last-child { grid-column: span 12; }
+}
+@media (max-width: 560px) {
+  .perks .step:nth-child(n), .perks:has(> :nth-child(7):last-child) > :nth-child(n) { grid-column: span 12; }
+}
+.perk-icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.1rem; border-radius: 12px;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.perk-icon svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.perks h3 { margin: 0 0 .45rem; font: 400 1.4rem/1.15 var(--serif); letter-spacing: -.01em; color: var(--strong); }
+.perks p { font-size: .98rem; line-height: 1.5; }
+/* graphic design: the list of things I design, a size up */
+.chips.chips-big { gap: .6rem; }
+.chips.chips-big li { font-size: .98rem; padding: .55rem 1.1rem; }
 
 /* REVIEWS: real Google reviews on the home page (cards) and the booking page (inline) */
 .review { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
@@ -1243,7 +1272,7 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
   .lede, .card-desc, .tile-more, .tile-meta, .a11y-desc, .hero-sub):not(.eyebrow, .price, .chips li) {
   font-family: "OpenDyslexic", "Comic Sans MS", sans-serif; letter-spacing: 0; line-height: 1.7;
 }
-.a11y-dyslexic :is(h1, h2, .step .num, .service h4, .price, .mission-cards .step h3, .pull-quote p) { font-family: var(--serif); }
+.a11y-dyslexic :is(h1, h2, .step .num, .perks h3, .service h4, .price, .mission-cards .step h3, .pull-quote p) { font-family: var(--serif); }
 .a11y-dyslexic :is(h3, h4, b, strong, summary, dt, th, .logo, .btn, .nav-cta, .eyebrow, .filter, .tag, .chips li, .when, .a11y-name, kbd) {
   font-family: var(--sans);
 }
