@@ -1,4 +1,4 @@
-// "Back to examples" button: the same bubble behaviour as the buttons on the main
+// "Back to portfolio" button: the same bubble behaviour as the buttons on the main
 // site. When the cursor comes near it swells and stretches a few px toward it,
 // then wobbles gently back when it leaves. Ripple on click. (mouse/trackpad only)
 (() => {
@@ -6,17 +6,17 @@
   if (!btn) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Coming from the examples grid? Go back to it, so it lands on the same card
-  // the reader came from, instead of loading the grid from the top
+  // Coming from the portfolio? Go back to it, so it lands on the same card
+  // the reader came from, instead of loading the page from the top
   btn.addEventListener("click", (e) => {
     const ref = document.referrer;
     let fromGrid = false;
-    // the grid's address is /examples (or /examples.html, when previewing from files)
-    try { fromGrid = new URL(ref).origin === location.origin && /\/examples(\.html)?(\?.*)?$/.test(ref); } catch (err) {}
+    // the portfolio's address is /portfolio (or /portfolio.html, when previewing from files)
+    try { fromGrid = new URL(ref).origin === location.origin && /\/portfolio(\.html)?([?#].*)?$/.test(ref); } catch (err) {}
     if (fromGrid && history.length > 1) { e.preventDefault(); history.back(); return; }
     // previewing straight from the files on a computer (file://): clean addresses only
-    // work on a web host, so go to the grid's real file instead
-    if (location.protocol === "file:") { e.preventDefault(); location.href = new URL("../../examples.html", location.href).href; }
+    // work on a web host, so go to the portfolio's real file instead
+    if (location.protocol === "file:") { e.preventDefault(); location.href = new URL("../../portfolio.html#websites", location.href).href; }
   });
 
   btn.addEventListener("pointerdown", (e) => {

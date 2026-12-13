@@ -13,7 +13,7 @@
     ["cursor", "Bigger cursor"],
   ];
   const SIZES = [["smaller", "Smaller"], ["default", "Default"], ["larger", "Larger"], ["largest", "Largest"]];
-  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "examples", Digit4: "services", Digit5: "book" };
+  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "mission", Digit4: "services", Digit5: "book" };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const alt = isMac ? "Option" : "Alt";
 
@@ -111,7 +111,7 @@
         <li><span><kbd>${alt}</kbd> + <kbd>A</kbd></span><span>Open or close the accessibility menu</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>1</kbd></span><span>Home</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>2</kbd></span><span>Portfolio</span></li>
-        <li><span><kbd>${alt}</kbd> + <kbd>3</kbd></span><span>Examples</span></li>
+        <li><span><kbd>${alt}</kbd> + <kbd>3</kbd></span><span>About me</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>4</kbd></span><span>Services</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>5</kbd></span><span>Book a call</span></li>
         <li><span><kbd>?</kbd></span><span>Show this list</span></li>

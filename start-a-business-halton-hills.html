@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=4.9.19">
+  <link rel="stylesheet" href="site.css?v=5.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -173,109 +173,165 @@
   </script>
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
+  <!-- NAV: Work and Services open a panel with a picture that changes as you point at each item -->
   <header class="nav">
-    <div class="nav-left">
-      <a href="./" class="nav-home" aria-label="Back to the home page" title="Back to the home page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
-      <a href="./" class="logo"><svg class="logo-mark" width="30" height="30" viewBox="34 34 1980 1980" aria-hidden="true" focusable="false"><circle cx="1024" cy="1024" r="956" fill="none" stroke="currentColor" stroke-width="68"/><path d="M235.6 1564.7C628.6 1277.3 742 1059 1024 1059C1306 1059 1419.4 1277.3 1812.4 1564.7A956 956 0 0 1 235.6 1564.7Z" fill="currentColor"/><rect class="px-r" x="742.5" y="683" width="153" height="153" fill="#e5262e"/><rect class="px-g" x="947.5" y="683" width="153" height="153" fill="#16a34a"/><rect class="px-b" x="1152.5" y="683" width="153" height="153" fill="#1d4ed8"/></svg><span class="logo-text">Hills &amp; Pixels</span></a>
-    </div>
-    <nav>
-      <a href="portfolio">Portfolio</a>
-      <a href="examples">Examples</a>
-      <a href="./?go=process">How it works</a>
-      <a href="mission">About me</a>
-      <div class="nav-drop">
-        <a href="services" class="nav-drop-link">Services</a>
-        <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="More services and towns"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
-        <div class="nav-drop-panel" id="services-menu">
-          <div class="nav-drop-col">
-            <p class="nav-drop-label" id="drop-services">Services</p>
-            <div class="svc-pick" role="radiogroup" aria-labelledby="drop-services">
-              <label><input type="radio" name="svc" value="website"><span>Websites</span></label>
-              <label><input type="radio" name="svc" value="graphic"><span>Graphics</span></label>
-              <label><input type="radio" name="svc" value="logo"><span>Logo Design</span></label>
+    <div class="wrap nav-inner">
+      <a href="./" class="brand" aria-label="Hills &amp; Pixels, home"><svg viewBox="34 34 1980 1980" aria-hidden="true" focusable="false"><circle cx="1024" cy="1024" r="956" fill="none" stroke="currentColor" stroke-width="68"/><path d="M235.6 1564.7C628.6 1277.3 742 1059 1024 1059C1306 1059 1419.4 1277.3 1812.4 1564.7A956 956 0 0 1 235.6 1564.7Z" fill="currentColor"/><rect x="742.5" y="683" width="153" height="153" fill="#e5262e"/><rect x="947.5" y="683" width="153" height="153" fill="#16a34a"/><rect x="1152.5" y="683" width="153" height="153" fill="#1d4ed8"/></svg>Hills &amp; Pixels</a>
+      <nav class="nav-links" aria-label="Main">
+        <div class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-work">Work <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="dd-panel" id="dd-work">
+            <div class="dd-col">
+              <p class="dd-label">Portfolio</p>
+              <a class="dd-item is-on" href="portfolio#websites" data-preview="images/sites/dental-clinic.jpg" data-caption="Smile Club Dental · concept website"><span class="k">01</span><b>Websites</b><small>A client site and 9 concept sites you can click through</small></a>
+              <a class="dd-item" href="portfolio#logos" data-preview="images/logos/25-turnwood-contracting.jpg" data-caption="Turnwood Contracting · client logo"><span class="k">02</span><b>Logos</b><small>Brand marks for trades, clinics, cafés and more</small></a>
+              <a class="dd-item" href="portfolio#graphics" data-preview="images/graphics/13-shutter-photography-business-card.jpg" data-caption="Shutter · concept business card"><span class="k">03</span><b>Graphic design</b><small>Business cards, menus, posters and social posts</small></a>
             </div>
+            <figure class="dd-preview"><img src="images/sites/dental-clinic.jpg" alt=""><figcaption>Smile Club Dental · concept website</figcaption></figure>
           </div>
-          <div class="nav-drop-col">
-            <p class="nav-drop-label" id="drop-towns">Cities / Towns</p>
-            <ul aria-labelledby="drop-towns">
-              <li><a href="web-design-georgetown" data-town>Georgetown</a></li>
-              <li><a href="web-design-acton" data-town>Acton</a></li>
-              <li><a href="web-design-milton" data-town>Milton</a></li>
-            </ul>
-          </div>
-          <p class="nav-drop-hint">Pick a service, then your town</p>
         </div>
-      </div>
-      <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <a href="book" class="nav-cta">Book a call</a>
-    </nav>
+        <div class="dd">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <div class="dd-panel" id="dd-services">
+            <div class="dd-col">
+              <p class="dd-label">What I make</p>
+              <a class="dd-item is-on" href="website-design" data-preview="images/logos/17-keystone-realty.webp" data-bg="#0f3d3e" data-url="keystonerealty.ca" data-caption="Keystone Realty · concept"><span class="k">01</span><b>Website design</b><small>From $700 CAD</small></a>
+              <a class="dd-item" href="logo-design" data-preview="images/logos/07-sora-izakaya.webp" data-bg="#f6f1e7" data-url="soraizakaya.ca" data-caption="Sora Izakaya · concept"><span class="k">02</span><b>Logo design</b><small>From $200 CAD</small></a>
+              <a class="dd-item" href="graphic-design" data-preview="images/logos/06-ember-and-oak.webp" data-bg="#1c1917" data-url="emberandoak.ca" data-caption="Ember &amp; Oak · concept"><span class="k">03</span><b>Graphic design</b><small>From $150 CAD</small></a>
+              <a class="dd-item" href="services" data-preview="images/logos/16-golden-crumb-bakery.webp" data-bg="#fff3d9" data-url="goldencrumb.ca" data-caption="Golden Crumb · concept"><span class="k">→</span><b>All services &amp; prices</b><small>Packages, the care plan and questions</small></a>
+              <p class="dd-label" style="margin-top:12px">Near you</p>
+              <div class="dd-towns"><a href="web-design-georgetown">Georgetown</a><a href="web-design-acton">Acton</a><a href="web-design-milton">Milton</a><a href="nonprofits">Non-profits</a></div>
+            </div>
+            <figure class="dd-preview dd-site" style="--site-bg:#0f3d3e"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span data-url>keystonerealty.ca</span></div><div class="dd-site-body"><img src="images/logos/17-keystone-realty.webp" alt=""></div><figcaption>Keystone Realty · concept</figcaption></figure>
+          </div>
+        </div>
+        <a href="./#process">Process</a>
+        <a href="mission">About</a>
+      </nav>
+      <a href="book" class="btn btn-ink nav-cta">Book a call</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
   </header>
 
-  <main id="top" class="services-page">
-    <article>
-    <section class="page-head">
-      <p class="eyebrow">Guide · Updated December 11, 2026 · By Maxim Antonovich</p>
-      <h1>Starting a business in Halton Hills? <span class="h1-sub">How to get found online</span></h1>
-      <p>Opening a shop in downtown Georgetown, a trade in Acton, or a home business anywhere in Halton Hills? This is the order I'd do things in to get found online. I'm a designer, so take the design advice from me and the legal and tax side from the Small Business Centre listed below.</p>
-    </section>
+  <!-- phone menu -->
+  <div class="mnav" id="mobile-menu" hidden>
+    <details><summary>Work</summary><div><a href="portfolio#websites">Websites</a><a href="portfolio#logos">Logos</a><a href="portfolio#graphics">Graphic design</a></div></details>
+    <details><summary>Services</summary><div><a href="website-design">Website design</a><a href="logo-design">Logo design</a><a href="graphic-design">Graphic design</a><a href="services">All services &amp; prices</a><a href="nonprofits">Non-profits</a></div></details>
+    <details><summary>Towns</summary><div><a href="web-design-georgetown">Georgetown</a><a href="web-design-acton">Acton</a><a href="web-design-milton">Milton</a></div></details>
+    <a href="./#process">Process</a>
+    <a href="mission">About</a>
+    <a href="book" class="btn btn-ink">Book a free call</a>
+  </div>
 
-    <section class="section">
-      <h2>The checklist</h2>
-      <ol style="margin:1rem 0 0;padding-left:1.2rem;display:grid;gap:.75rem">
-        <li><b>Pick a name you can own online.</b> Before you print anything, check that the .ca or .com domain is free and search the name on Google Maps. A near-twin down the road will cost you customers.</li>
-        <li><b>Get a simple logo.</b> It has to read clearly at the size of a Google Maps pin and on the side of a truck. Fancy can come later. See <a href="logo-design">logo design</a>.</li>
-        <li><b>Set up your Google Business Profile.</b> It's free, and it's how most people nearby will find you on Google Maps. Add your hours, photos, services and the towns you serve.</li>
-        <li><b>Build a simple website.</b> One clear page is enough to start: what you do, where, your prices or a way to ask, and your phone number. See <a href="website-design">website design</a> and <a href="website-cost-ontario">what a website costs</a>.</li>
-        <li><b>Use the same details everywhere.</b> Your business name, phone number and address should match exactly on your website, Google, Facebook and every directory.</li>
-        <li><b>Get listed locally.</b> Bing Places, Apple Business Connect, Yelp and the Halton Hills Chamber of Commerce directory are good places to start.</li>
-        <li><b>Ask your first customers for reviews.</b> The first few are the hardest to get and matter the most. Ask in person, right after a job goes well.</li>
-        <li><b>Print what you'll hand out.</b> Business cards, a flyer or a menu, matching your logo. See <a href="graphic-design">graphic design</a>.</li>
-      </ol>
-    </section>
-
-    <section class="section">
-      <h2>Free and local help</h2>
-      <ul class="benefits" style="margin-top:1rem">
-        <li><b><a href="https://www.halton.ca/for-business/halton-region-small-business-centre" target="_blank" rel="noopener">Halton Region Small Business Centre</a>:</b> a free Getting Started session on the rules for starting a business in Halton, plus one-on-one advisor consultations.</li>
-        <li><b><a href="https://www.halton.ca/For-Business/Halton-Region-Small-Business-Centre/Supports-and-Programs-for-Entrepreneurs/Starter-Company-Plus" target="_blank" rel="noopener">Starter Company Plus</a>:</b> training, mentoring and a chance at a grant of up to $5,000 through a pitch competition. Check the page for the next intake.</li>
-        <li><b><a href="https://www.investhaltonhills.com/en/invest-and-grow/business-concierge.aspx" target="_blank" rel="noopener">Halton Hills Business Concierge</a>:</b> a Town business advisor who can point you to the right resources.</li>
-        <li><b><a href="https://business.haltonhillschamber.on.ca/member-directory" target="_blank" rel="noopener">Halton Hills Chamber of Commerce</a>:</b> networking, events and a member directory.</li>
-      </ul>
-      <p style="margin-top:1rem;color:var(--muted)">Programs and dates change, so check each link for the latest details.</p>
-    </section>
-    <section class="section">
-      <h2>Quick answers</h2>
-      <div class="faq-list" style="margin-top:1.5rem">
-        <details class="faq" open><summary><h3>What should a new business do first to get found online?</h3></summary><p>Set up a free Google Business Profile. It's what shows up on Google Maps and in local search, and it's free. A website and local listings come next.</p></details>
-        <details class="faq"><summary><h3>Do I need a logo before I build a website?</h3></summary><p>It helps, because the logo sets the colours and style for everything else. But a simple, clean wordmark is enough to start, and many small businesses get both at the same time.</p></details>
-        <details class="faq"><summary><h3>Is there free help for new businesses in Halton?</h3></summary><p>Yes. The Halton Region Small Business Centre runs a free Getting Started session and offers advisor consultations. Halton Hills also has a Business Concierge program, and the Halton Hills Chamber of Commerce runs networking events.</p></details>
+  <main id="main">
+    <section class="page-hero" data-tone="fern">
+      <div class="ribbon" data-tone="fern" data-w="24" data-auto aria-hidden="true" data-pts="-0.05,0.14 0.18,0.1 0.3,0.22 0.24,0.38 0.14,0.3 0.22,0.18 0.44,0.2 0.6,0.1 0.82,0.18 1.05,0.08"></div>
+      <div class="wrap page-grid solo">
+        <div>
+          <p class="kicker rise">Guide · Updated December 11, 2026 · By Maxim Antonovich</p>
+          <h1 class="page-title rise">Starting a business in Halton Hills? <span class="h1-sub">How to get found online</span></h1>
+          <p class="lead rise">Opening a shop in downtown Georgetown, a trade in Acton, or a home business anywhere in Halton Hills? This is the order I'd do things in to get found online. I'm a designer, so take the design advice from me and the legal and tax side from the Small Business Centre listed below.</p>
+          
+          
+        </div>
+        
       </div>
     </section>
-    <section class="section">
-      <h2>Want help with any of this?</h2>
-      <p style="margin-top:1rem">I'm a designer based in Halton Hills, and I do the logo, website and print parts of this list. <a href="book">Book a free 15-minute call</a> and we'll work out what you need first. Sometimes the honest answer is “just the free stuff for now”, and I'll tell you that.</p>
+    <section class="chapter dark" data-tone="sun">
+      <div class="wrap process-grid">
+        <div class="process-side">
+          <p class="chap"><span>01</span>The checklist</p>
+          <h2 class="h2">Eight steps, <em>in order</em>.</h2>
+          <div class="counter" aria-hidden="true"><span class="n"><span>01<br>02<br>03<br>04<br>05<br>06<br>07<br>08</span></span><small>of 08</small></div>
+        </div>
+        <div class="steps-wrap ribbon-host">
+        <ol class="steps">
+          <li class="step"><h3>Pick a name you can own online</h3><p>Before you print anything, check that the .ca or .com domain is free and search the name on Google Maps. A near-twin down the road will cost you customers.</p></li>
+          <li class="step"><h3>Get a simple logo</h3><p>It has to read clearly at the size of a Google Maps pin and on the side of a truck. Fancy can come later. See <a href="logo-design">logo design</a>.</p></li>
+          <li class="step"><h3>Set up your Google Business Profile</h3><p>It's free, and it's how most people nearby will find you on Google Maps. Add your hours, photos, services and the towns you serve.</p></li>
+          <li class="step"><h3>Build a simple website</h3><p>One clear page is enough to start: what you do, where, your prices or a way to ask, and your phone number. See <a href="website-design">website design</a> and <a href="website-cost-ontario">what a website costs</a>.</p></li>
+          <li class="step"><h3>Use the same details everywhere</h3><p>Your business name, phone number and address should match exactly on your website, Google, Facebook and every directory.</p></li>
+          <li class="step"><h3>Get listed locally</h3><p>Bing Places, Apple Business Connect, Yelp and the Halton Hills Chamber of Commerce directory are good places to start.</p></li>
+          <li class="step"><h3>Ask your first customers for reviews</h3><p>The first few are the hardest to get and matter the most. Ask in person, right after a job goes well.</p></li>
+          <li class="step"><h3>Print what you'll hand out</h3><p>Business cards, a flyer or a menu, matching your logo. See <a href="graphic-design">graphic design</a>.</p></li>
+        </ol>
+          <div class="ribbon" data-tone="sun" data-w="24" data-amp=".6" aria-hidden="true" data-pts="0.5,0 0.15,0.1 0.8,0.22 0.25,0.35 0.75,0.48 0.2,0.6 0.8,0.73 0.3,0.86 0.55,1"></div>
+        </div>
+      </div>
     </section>
-    </article>
-    <section class="section">
-      <p class="services-cta" style="margin-top:0">Want to talk it through? <a href="book">Book a free 15-minute call</a>, or <a href="sms:+12265034286">text</a> or call me at <a href="tel:+12265034286">(226) 503-4286</a>.</p>
-      <p style="margin-top:.75rem;text-align:center;font-size:.9rem;color:var(--muted)"><span aria-hidden="true">★★★★★</span> <a href="https://maps.google.com/?cid=11748519116218661327">5.0 on Google</a> · Based in Halton Hills, serving <a href="web-design-georgetown">Georgetown</a>, <a href="web-design-acton">Acton</a> and <a href="web-design-milton">Milton</a></p>
+    <section class="chapter" data-tone="fern">
+      <div class="wrap">
+        <div class="sec-head solo">
+          <div><p class="chap"><span>02</span>Free and local help</p><h2 class="h2 rise">Help that <em>costs nothing</em>.</h2></div>
+          
+        </div>
+        <ul class="rows rise">
+          <li><div><b><a href="https://www.halton.ca/for-business/halton-region-small-business-centre" target="_blank" rel="noopener">Halton Region Small Business Centre</a></b>A free Getting Started session on the rules for starting a business in Halton, plus one-on-one advisor consultations.</div></li>
+          <li><div><b><a href="https://www.halton.ca/For-Business/Halton-Region-Small-Business-Centre/Supports-and-Programs-for-Entrepreneurs/Starter-Company-Plus" target="_blank" rel="noopener">Starter Company Plus</a></b>Training, mentoring and a chance at a grant of up to $5,000 through a pitch competition. Check the page for the next intake.</div></li>
+          <li><div><b><a href="https://www.investhaltonhills.com/en/invest-and-grow/business-concierge.aspx" target="_blank" rel="noopener">Halton Hills Business Concierge</a></b>A Town business advisor who can point you to the right resources.</div></li>
+          <li><div><b><a href="https://business.haltonhillschamber.on.ca/member-directory" target="_blank" rel="noopener">Halton Hills Chamber of Commerce</a></b>Networking, events and a member directory.</div></li>
+        </ul>
+        <p class="sec-foot">Programs and dates change, so check each link for the latest details.</p>
+      </div>
+    </section>
+    <section class="chapter white" data-tone="iris">
+      <div class="wrap">
+        <div class="faq-grid">
+          <div><p class="chap"><span>03</span>Quick answers</p><h2 class="h2">Quick <em>answers</em>.</h2></div>
+          <div class="faq-list">
+            <details class="faq" open><summary><h3>What should a new business do first to get found online?</h3></summary><p>Set up a free Google Business Profile. It's what shows up on Google Maps and in local search, and it's free. A website and local listings come next.</p></details>
+            <details class="faq"><summary><h3>Do I need a logo before I build a website?</h3></summary><p>It helps, because the logo sets the colours and style for everything else. But a simple, clean wordmark is enough to start, and many small businesses get both at the same time.</p></details>
+            <details class="faq"><summary><h3>Is there free help for new businesses in Halton?</h3></summary><p>Yes. The Halton Region Small Business Centre runs a free Getting Started session and offers advisor consultations. Halton Hills also has a Business Concierge program, and the Halton Hills Chamber of Commerce runs networking events.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter cta black" data-tone="rose">
+      <div class="wrap">
+        <div class="cta-title ribbon-host">
+          <h2 class="display cta-sm">Want help with <em>any of this</em>?</h2>
+          <div class="ribbon" data-tone="rose" data-w="24" data-front="0.6-1" aria-hidden="true" data-pts="-0.04,0.12 0.24,0.02 0.5,0.06 0.74,0.02 0.94,0.14 0.98,0.4 0.9,0.62 0.8,0.72 0.84,0.56 0.95,0.6 0.97,0.84 1.06,0.98"></div>
+        </div>
+        <div class="cta-grid">
+          <div>
+            <p class="lead">I'm a designer based in Halton Hills, and I do the logo, website and print parts of this list. Book a free 15-minute call and we'll work out what you need first. Sometimes the honest answer is “just the free stuff for now”, and I'll tell you that.</p>
+            <div class="actions">
+              <a href="book" class="btn btn-white">Book a free call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+              <a href="sms:+12265034286" class="btn btn-line">Text me</a>
+            </div>
+            <p class="sec-foot"><span class="stars" aria-hidden="true">★★★★★</span> <a href="https://maps.google.com/?cid=11748519116218661327">5.0 on Google</a> · Based in Halton Hills, serving <a href="web-design-georgetown">Georgetown</a>, <a href="web-design-acton">Acton</a> and <a href="web-design-milton">Milton</a></p>
+          </div>
+          <div class="contact-list">
+            <a href="tel:+12265034286">(226) 503-4286</a>
+            <a href="mailto:maxim.antonovich@icloud.com">maxim.antonovich@icloud.com</a>
+            <a href="book?want=check">Free website check →</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> Hills &amp; Pixels · Web &amp; logo design in Halton Hills, Ontario · Serving <a href="web-design-georgetown">Georgetown</a>, <a href="web-design-acton">Acton</a> and <a href="web-design-milton">Milton</a></span>
-    <span class="footer-end">
-      <span class="footer-links"><a href="mailto:maxim.antonovich@icloud.com">Email</a> · <a href="tel:+12265034286">(226) 503-4286</a> · <a href="privacy">Privacy Policy</a> · <a href="terms">Terms &amp; Conditions</a></span>
-      <a class="footer-a11y" href="accessibility" aria-label="Accessibility settings" title="Accessibility settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </span>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a href="./" class="brand"><svg viewBox="34 34 1980 1980" aria-hidden="true" focusable="false"><circle cx="1024" cy="1024" r="956" fill="none" stroke="currentColor" stroke-width="68"/><path d="M235.6 1564.7C628.6 1277.3 742 1059 1024 1059C1306 1059 1419.4 1277.3 1812.4 1564.7A956 956 0 0 1 235.6 1564.7Z" fill="currentColor"/><rect x="742.5" y="683" width="153" height="153" fill="#e5262e"/><rect x="947.5" y="683" width="153" height="153" fill="#16a34a"/><rect x="1152.5" y="683" width="153" height="153" fill="#1d4ed8"/></svg>Hills &amp; Pixels</a>
+          <p>Web, logo and graphic design for small businesses in Halton Hills, Ontario.</p>
+        </div>
+        <div><h4>Services</h4><ul><li><a href="website-design">Website design</a></li><li><a href="logo-design">Logo design</a></li><li><a href="graphic-design">Graphic design</a></li><li><a href="services">Prices</a></li><li><a href="nonprofits">Non-profits</a></li></ul></div>
+        <div><h4>Towns</h4><ul><li><a href="web-design-georgetown">Georgetown</a></li><li><a href="web-design-acton">Acton</a></li><li><a href="web-design-milton">Milton</a></li><li><a href="start-a-business-halton-hills">Starting a business</a></li></ul></div>
+        <div><h4>Studio</h4><ul><li><a href="portfolio">Portfolio</a></li><li><a href="mission">About me</a></li><li><a href="book">Book a call</a></li><li><a href="tel:+12265034286">(226) 503-4286</a></li></ul></div>
+      </div>
+      <div class="foot-end">
+        <span>© <span id="year"></span> Hills &amp; Pixels · Maxim Antonovich</span>
+        <span><a href="privacy">Privacy</a><a href="terms">Terms</a><a class="footer-a11y" href="accessibility"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.6" r="2.1" fill="currentColor"/><path d="M4.5 8.6 12 10l7.5-1.4M12 10v4.6m0 0-3.2 6.4M12 14.6l3.2 6.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Accessibility</a></span>
+      </div>
+    </div>
   </footer>
 
-  <script src="script.js?v=4.9.16"></script>
-  <script src="a11y.js?v=4.5.0"></script>
+  <script src="site.js?v=5.1.0"></script>
+  <script src="a11y.js?v=4.5.1"></script>
 </body>
 </html>

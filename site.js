@@ -33,9 +33,9 @@
 
   // ---------- BUTTON SHAPES ----------
   // Every button gets its own shape, different on each visit (styles in site.css).
-  // "split" needs the button's arrow; cut, ticket and slant only suit filled buttons.
-  const SHAPES = ["pill", "split", "leaf", "leaf-r", "tab-l", "tab-r", "drop", "arch", "soft", "cut", "slant", "ticket"];
-  const FILLED_ONLY = ["cut", "slant", "ticket"];
+  // "split" needs the button's arrow; cut and slant only suit filled buttons.
+  const SHAPES = ["pill", "split", "leaf", "leaf-r", "tab-l", "tab-r", "drop", "arch", "soft", "cut", "slant"];
+  const FILLED_ONLY = ["cut", "slant"];
   {
     const mix = () => SHAPES.slice().sort(() => Math.random() - .5);
     let left = mix();
@@ -171,6 +171,17 @@
       ["images/graphics/14-span-architects-business-card.jpg?v=3", "Span Architects folding business card concept"],
       ["images/graphics/15-common-ground-mediation-business-card.jpg?v=3", "Common Ground Mediation business card concept"],
       ["images/graphics/16-clarity-counselling-business-card.jpg?v=3", "Clarity Counselling business card concept"],
+    ],
+    site: [
+      ["images/sites/car-dealership.jpg", "Apex Auto House concept website"],
+      ["images/sites/car-detailing.jpg", "Chromejob car detailing concept website"],
+      ["images/sites/restaurant.jpg", "Vela restaurant concept website"],
+      ["images/sites/cafe.jpg", "Little Bean café concept website"],
+      ["images/sites/medical-clinic.jpg", "Northpine Health clinic concept website"],
+      ["images/sites/dental-clinic.jpg", "Smile Club Dental concept website"],
+      ["images/sites/law-firm.jpg", "Whitcombe Lyle LLP concept website"],
+      ["images/sites/music-artist.jpg", "saint vire concept website"],
+      ["images/sites/contractor.jpg", "Ironline Renovations concept website"],
     ],
     phone: [
       ["images/sites/car-dealership-phone.jpg", "Apex Auto House concept website on a phone"],
@@ -473,22 +484,25 @@
   track?.addEventListener("scroll", updateCases, { passive: true });
 
   // ---------- 04 PROCESS: the step in the middle of the screen lights up ----------
-  const steps = [...document.querySelectorAll(".step")];
-  const counter = document.querySelector(".counter");
-  const updateSteps = () => {
-    if (!steps.length) return;
+  // (each list of steps on a page counts on its own)
+  const stepGroups = [...document.querySelectorAll(".steps")].map((ol) => ({
+    steps: [...ol.querySelectorAll(".step")],
+    counter: ol.closest(".process-grid")?.querySelector(".counter"),
+  }));
+  const updateSteps = () => stepGroups.forEach(({ steps, counter }) => {
     let on = 0;
     steps.forEach((s, i) => { if (s.getBoundingClientRect().top < vh() * .6) on = i; });
     steps.forEach((s, i) => s.classList.toggle("on", i <= on));
     counter?.style.setProperty("--step", on);
-  };
+  });
 
   // ---------- 05 PRICING ----------
   const pricing = document.querySelector(".pricing");
   if (pricing) {
+    // a pricing block with tabs (several services), or just one service's packages
     const tabs = [...pricing.querySelectorAll('.seg [role="tab"]')];
     const pill = pricing.querySelector(".seg-pill");
-    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+    const panels = tabs.length ? tabs.map((t) => document.getElementById(t.getAttribute("aria-controls"))) : [...pricing.querySelectorAll(".price-panel")];
     const care = pricing.querySelector(".switch");
     const sumAmt = pricing.querySelector("[data-sum]");
     const sumName = pricing.querySelector("[data-sum-name]");
@@ -515,6 +529,7 @@
     };
     const movePill = () => {
       const t = tabs.find((x) => x.getAttribute("aria-selected") === "true");
+      if (!t || !pill) return;
       pill.style.width = t.offsetWidth + "px";
       pill.style.transform = `translateX(${t.offsetLeft}px)`;
     };
@@ -538,7 +553,7 @@
     care.addEventListener("click", () => { care.setAttribute("aria-checked", care.getAttribute("aria-checked") !== "true"); update(); });
     addEventListener("resize", movePill);
     document.fonts?.ready.then(movePill);
-    select(0);
+    if (tabs.length) select(0); else update();
   }
 
   // ---------- HERO COLLAGE: pieces drift apart as you scroll, and lean toward the pointer ----------
@@ -564,13 +579,39 @@
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -12% 0px" });
-  document.querySelectorAll(".rise, .shot.clip, .shot").forEach((n) => io.observe(n));
+  document.querySelectorAll(".rise, .shot.clip, .shot, .feats").forEach((n) => io.observe(n));
+  document.querySelectorAll(".feats").forEach((f) => [...f.children].forEach((c, i) => c.style.setProperty("--i", i)));
+
+  // ---------- PORTFOLIO: the category bar follows along, and old ?tab= links still land ----------
+  const catLinks = [...document.querySelectorAll(".cat-nav a")];
+  const cats = catLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const updateCats = () => {
+    if (!cats.length) return;
+    let on = 0;
+    cats.forEach((c, i) => { if (c.getBoundingClientRect().top < vh() * .4) on = i; });
+    catLinks.forEach((a, i) => a.classList.toggle("on", i === on));
+  };
+  const OLD_TABS = { web: "#websites", design: "#logos", graphic: "#graphics" };
+  const tab = new URLSearchParams(location.search).get("tab");
+  if (tab && OLD_TABS[tab] && document.querySelector(OLD_TABS[tab])) {
+    addEventListener("load", () => document.querySelector(OLD_TABS[tab]).scrollIntoView());
+  }
+
+  // ---------- GUIDES & POLICIES: the contents list shows where you are ----------
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const tocHeads = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const updateToc = () => {
+    if (!tocHeads.length) return;
+    let on = 0;
+    tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh() * .3) on = i; });
+    tocLinks.forEach((a, i) => a.classList.toggle("on", i === on));
+  };
 
   // ---------- one loop for everything that follows the scroll ----------
   let ticking = false;
   const frame = () => {
     ticking = false;
-    updateNav(); updateTone(); updateStory(); updateSvc(); updateCases(); updateSteps(); updateRibbons(); updateCollage();
+    updateNav(); updateTone(); updateStory(); updateSvc(); updateCases(); updateSteps(); updateRibbons(); updateCollage(); updateCats(); updateToc();
   };
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", requestTick, { passive: true });

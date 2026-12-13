@@ -20,7 +20,7 @@
 - Graphic design (business cards, flyers, menus, social media graphics): Starter $150, Standard $450.
 - Care plan (optional): $45 CAD a month, no contract, cancel anytime. A monthly check-up; for websites, help with SEO; for logos and brands, keeping in touch about updates and advertising ideas.
 - Clients own the finished work once it's paid for.
-- Client work includes the website for Art Classes by Elena Ant, a drawing and painting school in London, Ontario (https://artclasslondon.ca). Client work also includes the logo for Turnwood Contracting. The 9 sites under /examples are concepts.
+- Client work includes the website for Art Classes by Elena Ant, a drawing and painting school in London, Ontario (https://artclasslondon.ca). Client work also includes the logo for Turnwood Contracting. The 9 sites under /examples are concepts, shown on the Portfolio page.
 
 ## Pages
 
@@ -29,7 +29,7 @@
 - [Services and prices](https://hillsandpixels.ca/services): packages, process and FAQ
 - [Non-profits and community groups](https://hillsandpixels.ca/nonprofits): design for Halton Hills non-profits, clubs and community events at no cost (a limited number of projects each year)
 - [Portfolio](https://hillsandpixels.ca/portfolio): websites, logos and graphic design, and about Maxim
-- [Website examples](https://hillsandpixels.ca/examples): 9 concept websites for made-up businesses
+- [Website examples](https://hillsandpixels.ca/portfolio#websites): 9 concept websites for made-up businesses, on the Portfolio page
 - [Book a free call](https://hillsandpixels.ca/book): contact form
 - [Website design](https://hillsandpixels.ca/website-design)
 - [Logo design](https://hillsandpixels.ca/logo-design)
