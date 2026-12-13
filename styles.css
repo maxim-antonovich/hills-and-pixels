@@ -94,6 +94,7 @@
 /* ACCENT COLOURS
    Put data-accent="green", "blue" or "yellow" on the page (<html>) or on any
    section. Home: red (default). Work: green. About: blue. Services: yellow.
+   Newer pages mix all four (e.g. My Mission: blue) so they are not all one colour.
    On the home page the Work, About and Services sections take their own colour. */
 [data-accent="green"]  { --accent: #34d17a; --accent-rgb: 52 209 122; --accent-ink: #07210f; }
 [data-accent="blue"]   { --accent: #4c9dff; --accent-rgb: 76 157 255; --accent-ink: #04172e; }
