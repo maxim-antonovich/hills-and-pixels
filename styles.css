@@ -463,6 +463,13 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .review figcaption { color: var(--muted); font-size: .9rem; margin-top: auto; }
 .review-inline { margin-top: 1.25rem; padding-left: 1rem; border-left: 3px solid var(--accent, currentColor); }
 
+/* FREE WEBSITE CHECK: the easy first step, on the home page, the Book page and the service pages */
+.check-line { margin: .9rem 0 0; font-size: .95rem; color: var(--muted); }
+.check-offer { margin-top: 1.75rem; padding: 1.25rem 1.4rem; border-radius: 14px; border: 1px solid var(--accent, currentColor); }
+.check-offer h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.check-offer p { margin: 0 0 .75rem; color: var(--muted); }
+.check-offer a { font-weight: 600; }
+
 /* SERVICES */
 .services-intro { max-width: 60ch; color: var(--muted); margin: -0.5rem 0 3rem; }
 .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
