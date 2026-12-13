@@ -92,11 +92,26 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .btn svg { width: 16px; height: 16px; transition: translate .3s var(--ease); }
 .btn-ink { background: var(--ink); color: var(--white); }
 .btn-ink:hover { background: #2a2a2a; }
-.btn-line { border-color: currentColor; background: transparent; }
+/* Outlined buttons are glassy: a faint frosted fill, no shadow. The outline is drawn by
+   ::before so it can fade: thin and solid along the top and bottom, melting away into the
+   rounded ends on the left and right. */
+.btn-line {
+  position: relative; isolation: isolate; border-color: transparent;
+  background: rgb(255 255 255 / .22); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+}
+.btn-line::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, currentColor 35%, transparent) 9%, currentColor 26%, currentColor 74%, color-mix(in srgb, currentColor 35%, transparent) 91%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity .25s;
+}
+.btn-line:hover::before { opacity: 0; }
+.dark .btn-line, .black .btn-line, .on-dark .btn-line { background: rgb(255 255 255 / .06); }
 .btn-line:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .btn-white { background: var(--white); color: var(--ink); }
 .btn-white:hover { background: var(--paper); }
-.dark .btn-line:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
+.dark .btn-line:hover, .black .btn-line:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 .btn-sm { height: 42px; padding: 0 18px; font-size: .95rem; }
 
 /* THE BUTTON: a pill, with the arrow in its own circle tucked into the right end,
@@ -107,7 +122,9 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .btn:hover svg { translate: 0 0; }
 .btn-ink svg { background: var(--white); color: var(--ink); }
 .btn-white svg { background: var(--ink); color: var(--white); }
-.btn-line svg { padding: 13px; border: 1px solid currentColor; }
+.btn-line svg { padding: 13px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.btn-line svg path { stroke-opacity: .75; }
+.btn-line:hover svg path { stroke-opacity: 1; }
 .btn:hover svg { background: var(--ta); color: var(--ink); border-color: var(--ta); }
 .nav .btn { height: 44px; padding: 0 4px 0 20px; border-radius: 99px; gap: 12px; font-size: .95rem; }
 .nav .btn svg { width: 12px; height: 12px; padding: 12px; border-radius: 50%; }
