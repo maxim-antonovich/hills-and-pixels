@@ -1096,6 +1096,21 @@ if (themeToggle) {
   });
 }
 
+// The services picker (in the dropdown, and its copy in the phone Menu): choose one
+// service, then each town link goes to that town's page with the service highlighted
+// (?go=svc-… scrolls to its card; see the "chosen" bit below)
+const wirePicker = (root, onPick) => {
+  const towns = root.querySelectorAll("a[data-town]");
+  towns.forEach((a) => { a.dataset.base = a.getAttribute("href"); });
+  root.addEventListener("change", (e) => {
+    if (!e.target.matches('input[type="radio"]')) return;
+    towns.forEach((a) => { a.href = `${a.dataset.base}?go=svc-${e.target.value}`; });
+    onPick?.();
+  });
+};
+// town pages: the card for the service picked in the menu stands out
+if (goTo?.startsWith("svc-")) document.getElementById(goTo)?.classList.add("chosen");
+
 // Services dropdown in the top bar (see .nav-drop in styles.css). Pointing at it opens
 // it with CSS alone; the arrow button opens and closes it on a click, tap or Enter /
 // Space, and Escape or clicking elsewhere closes it
@@ -1105,6 +1120,9 @@ document.querySelectorAll(".nav-drop").forEach((drop) => {
     drop.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
   };
+  // once a service is picked, the panel stays open (even if the pointer slips off)
+  // until a town is clicked, or Escape or a click elsewhere
+  wirePicker(drop, () => { drop.classList.remove("closed"); setOpen(true); });
   btn.addEventListener("click", () => {
     const open = !drop.classList.contains("open");
     drop.classList.remove("closed");
@@ -1142,13 +1160,25 @@ if (navList) {
     panel.append(el.querySelector(".nav-drop-link").cloneNode(true));
     const sub = document.createElement("div");
     sub.className = "nav-sub";
+    const hint = document.createElement("span");
+    hint.className = "nav-sub-hint";
+    hint.textContent = el.querySelector(".nav-drop-hint").textContent;
+    sub.append(hint);
     el.querySelectorAll(".nav-drop-col").forEach((col) => {
       const label = document.createElement("span");
       label.className = "nav-sub-label";
       label.textContent = col.querySelector(".nav-drop-label").textContent;
       sub.append(label);
-      col.querySelectorAll("a").forEach((a) => sub.append(a.cloneNode(true)));
+      const body = col.querySelector(".svc-pick") || col.querySelector("ul");
+      if (body.matches(".svc-pick")) {
+        const pick = body.cloneNode(true);
+        pick.removeAttribute("aria-labelledby");
+        pick.setAttribute("aria-label", label.textContent);
+        pick.querySelectorAll("input").forEach((i) => { i.name = "svc-menu"; i.checked = false; });
+        sub.append(pick);
+      } else body.querySelectorAll("a").forEach((a) => sub.append(a.cloneNode(true)));
     });
+    wirePicker(sub);
     panel.append(sub);
   });
   navList.append(menuBtn, panel);

@@ -100,27 +100,28 @@
       <a href="portfolio">Portfolio</a>
       <a href="examples">Examples</a>
       <a href="./?go=process">How it works</a>
-      <a href="mission">My Mission</a>
+      <a href="mission">About me</a>
       <div class="nav-drop">
         <a href="services" class="nav-drop-link">Services</a>
         <button class="nav-drop-toggle" type="button" aria-expanded="false" aria-controls="services-menu" aria-label="More services and towns"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
         <div class="nav-drop-panel" id="services-menu">
           <div class="nav-drop-col">
             <p class="nav-drop-label" id="drop-services">Services</p>
-            <ul aria-labelledby="drop-services">
-              <li><a href="website-design">Websites</a></li>
-              <li><a href="graphic-design">Graphics</a></li>
-              <li><a href="logo-design">Logo Design</a></li>
-            </ul>
+            <div class="svc-pick" role="radiogroup" aria-labelledby="drop-services">
+              <label><input type="radio" name="svc" value="website"><span>Websites</span></label>
+              <label><input type="radio" name="svc" value="graphic"><span>Graphics</span></label>
+              <label><input type="radio" name="svc" value="logo"><span>Logo Design</span></label>
+            </div>
           </div>
           <div class="nav-drop-col">
             <p class="nav-drop-label" id="drop-towns">Cities / Towns</p>
             <ul aria-labelledby="drop-towns">
-              <li><a href="web-design-georgetown">Georgetown</a></li>
-              <li><a href="web-design-acton">Acton</a></li>
-              <li><a href="web-design-milton">Milton</a></li>
+              <li><a href="web-design-georgetown" data-town>Georgetown</a></li>
+              <li><a href="web-design-acton" data-town>Acton</a></li>
+              <li><a href="web-design-milton" data-town>Milton</a></li>
             </ul>
           </div>
+          <p class="nav-drop-hint">Pick a service, then your town</p>
         </div>
       </div>
       <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false">
