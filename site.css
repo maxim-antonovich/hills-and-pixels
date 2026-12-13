@@ -314,14 +314,34 @@ main { display: block; }
 .js .big em .w { color: rgb(255 255 255 / .16); background: none; }
 .js .big em .w.lit { color: var(--ta); }
 .story .ribbon { inset: 0; }
-.story-art { position: absolute; inset: 0; pointer-events: none; }
-.story-art figure { position: absolute; margin: 0; width: clamp(110px, 13vw, 190px); border-radius: 12px; overflow: hidden; opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease), scale .5s var(--ease); box-shadow: 0 30px 60px -25px rgb(0 0 0 / .7); pointer-events: auto; }
+.story-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.story-pin > .wrap { position: relative; z-index: 1; } /* the ribbon passes behind the words and the things */
+.story-art figure { position: absolute; margin: 0; opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease), scale .5s var(--ease); pointer-events: auto; }
 .story-art figure.in { opacity: 1; transform: none; }
-.story-art .s2 img { aspect-ratio: 4 / 5; }
-.story-art img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.story-art .s1 { right: 7%; top: 14%; }
-.story-art .s2 { right: 18%; bottom: 12%; }
-.story-art .s3 { right: 3%; bottom: 34%; width: clamp(90px, 10vw, 150px); }
+.story-art figure.in:hover { scale: 1.04; }
+/* mock-ups: the work printed on things. Flat colours with a soft shadow underneath */
+.mk { --bg: #f2f2f0; filter: drop-shadow(0 26px 34px rgb(0 0 0 / .6)); }
+.mk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mk .body { fill: var(--bg); }
+.mk .seam { fill: none; stroke: rgb(0 0 0 / .16); stroke-width: 2.5; stroke-linecap: round; }
+/* hanging shop sign */
+.mk-sign { left: 52%; top: 11%; width: clamp(150px, 13vw, 220px); }
+.mk-sign .bracket rect { fill: #8d8d8d; }
+.mk-sign .bracket .arm { stroke: #b9b9b9; stroke-width: 6; stroke-linecap: round; fill: none; }
+.mk-sign .bracket .chain { stroke: #9b9b9b; stroke-width: 2.5; stroke-dasharray: 5 3; fill: none; }
+.mk-sign .sign { width: 84%; margin: -1px auto 0; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bg); border: 7px solid #d6d6d2; }
+.mk-sign .sign img { width: 100%; height: 100%; object-fit: cover; }
+/* t-shirt: the shirt takes the logo's colour, so the print sits right in the fabric */
+.mk-shirt { right: 2%; top: 8%; width: clamp(240px, 26vw, 420px); }
+.mk-shirt img { position: absolute; left: 29%; top: 20%; width: 42%; aspect-ratio: 1; object-fit: cover; }
+/* framed poster */
+.mk-poster { left: 51%; top: 47%; width: clamp(170px, 15vw, 250px); }
+.mk-poster .mat { padding: 9%; background: #faf8f3; border: 10px solid #cdb48c; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+.mk-poster img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* tote bag */
+.mk-tote { right: 7%; bottom: 5%; width: clamp(180px, 16vw, 270px); }
+.mk-tote .handle { fill: none; stroke: var(--bg); stroke-width: 9; stroke-linecap: round; }
+.mk-tote img { position: absolute; left: 19%; top: 39%; width: 62%; aspect-ratio: 1; object-fit: cover; }
 .story-note { margin-top: 40px; color: var(--muted-d); font-size: 1rem; }
 
 /* ---------- 02 SERVICES, TOLD BY SCROLLING ---------- */
@@ -635,12 +655,12 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 .a11y-motion *, .a11y-motion *::before, .a11y-motion *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 
 /* ---------- PICTURES: straight, a thin border, and they grow a little on hover ---------- */
-.shot, .tile, .frame, .phone, .story-art figure, .over.badge, .over.print, .case, .dd-preview { border: 1.5px solid rgb(0 0 0 / .14); }
-:is(.dark, .black) :is(.shot, .tile, .frame, .phone, .story-art figure, .over.badge, .over.print, .case) { border-color: rgb(255 255 255 / .2); }
+.shot, .tile, .frame, .phone, .over.badge, .over.print, .case, .dd-preview { border: 1.5px solid rgb(0 0 0 / .14); }
+:is(.dark, .black) :is(.shot, .tile, .frame, .phone, .over.badge, .over.print, .case) { border-color: rgb(255 255 255 / .2); }
 .shot, .tile { transition: scale .5s var(--ease), clip-path 1.2s var(--ease); }
 .case { transition: scale .6s var(--ease); }
 .collage > * { transition: scale .5s var(--ease); }
-.shot:hover, .tile:hover, .collage > figure:hover, .story-art figure.in:hover { scale: 1.03; }
+.shot:hover, .tile:hover, .collage > figure:hover { scale: 1.03; }
 .case:hover { scale: 1.015; }
 .still .shot:hover, .still .tile:hover, .still .case:hover, .still .collage > figure:hover { scale: 1; }
 .js .shot.clip { transition: clip-path 1.2s var(--ease), scale .5s var(--ease); }

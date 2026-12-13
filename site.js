@@ -131,30 +131,31 @@
   // ---------- RANDOM PICTURES ----------
   // Pictures marked data-random="logo|graphic|phone" get a random piece from the
   // portfolio on every visit, never the same one twice on a page. Only used where no
-  // caption names the piece. EDIT: add new work to these lists.
+  // caption names the piece. EDIT: add new work to these lists. A logo's third value
+  // is its background colour: a t-shirt, tote or sign it's printed on takes that colour.
   const POOL = {
     logo: [
-      ["images/logos/01-whitmore-kane-law.webp", "Whitmore & Kane law firm logo concept"],
-      ["images/logos/02-vantage-legal.webp", "Vantage Legal logo concept"],
-      ["images/logos/03-brightleaf-dental.webp", "Brightleaf Dental Studio logo concept"],
-      ["images/logos/05-northpoint-family-health.webp", "Northpoint Family Health Clinic logo concept"],
-      ["images/logos/06-ember-and-oak.webp", "Ember & Oak wood-fired kitchen logo concept"],
-      ["images/logos/07-sora-izakaya.webp", "Sora Izakaya logo concept"],
-      ["images/logos/08-apex-motors.webp", "Apex Motors logo concept"],
-      ["images/logos/11-ironclad-builders.webp", "Ironclad Builders logo concept"],
-      ["images/logos/12-maison-lune-interiors.webp", "Maison Lune Interior Design logo concept"],
-      ["images/logos/13-fernwood-florals.webp", "Fernwood Florals logo concept"],
-      ["images/logos/15-sharp-and-co-barbershop.webp", "Sharp & Co. Barbershop logo concept"],
-      ["images/logos/16-golden-crumb-bakery.webp", "Golden Crumb Artisan Bakery logo concept"],
-      ["images/logos/17-keystone-realty.webp", "Keystone Realty Group logo concept"],
-      ["images/logos/18-evergreen-lawn-landscape.webp", "Evergreen Lawn and Landscape logo concept"],
-      ["images/logos/19-lotus-and-breath-yoga.webp", "Lotus & Breath yoga studio logo concept"],
-      ["images/logos/20-paws-and-bubbles.webp", "Paws & Bubbles pet grooming logo concept"],
-      ["images/logos/21-aperture-photo-studio.webp", "Aperture Photography Studio logo concept"],
-      ["images/logos/22-hop-hollow-brewing.webp", "Hop Hollow Brewing Company logo concept"],
-      ["images/logos/23-flowright-plumbing.webp", "FlowRight Plumbing and Heating logo concept"],
-      ["images/logos/24-night-owl-books.webp", "Night Owl Bookshop and Café logo concept"],
-      ["images/logos/25-turnwood-contracting.jpg", "Turnwood Contracting logo, a client project"],
+      ["images/logos/01-whitmore-kane-law.webp", "Whitmore & Kane law firm logo concept", "#14213d"],
+      ["images/logos/02-vantage-legal.webp", "Vantage Legal logo concept", "#f5f1e8"],
+      ["images/logos/03-brightleaf-dental.webp", "Brightleaf Dental Studio logo concept", "#eaf7f3"],
+      ["images/logos/05-northpoint-family-health.webp", "Northpoint Family Health Clinic logo concept", "#ffffff"],
+      ["images/logos/06-ember-and-oak.webp", "Ember & Oak wood-fired kitchen logo concept", "#1c1917"],
+      ["images/logos/07-sora-izakaya.webp", "Sora Izakaya logo concept", "#f6f1e7"],
+      ["images/logos/08-apex-motors.webp", "Apex Motors logo concept", "#0e0f12"],
+      ["images/logos/11-ironclad-builders.webp", "Ironclad Builders logo concept", "#ffc400"],
+      ["images/logos/12-maison-lune-interiors.webp", "Maison Lune Interior Design logo concept", "#efe6da"],
+      ["images/logos/13-fernwood-florals.webp", "Fernwood Florals logo concept", "#f7e9e4"],
+      ["images/logos/15-sharp-and-co-barbershop.webp", "Sharp & Co. Barbershop logo concept", "#f3ebdd"],
+      ["images/logos/16-golden-crumb-bakery.webp", "Golden Crumb Artisan Bakery logo concept", "#fff3d9"],
+      ["images/logos/17-keystone-realty.webp", "Keystone Realty Group logo concept", "#0f3d3e"],
+      ["images/logos/18-evergreen-lawn-landscape.webp", "Evergreen Lawn and Landscape logo concept", "#f1f5ec"],
+      ["images/logos/19-lotus-and-breath-yoga.webp", "Lotus & Breath yoga studio logo concept", "#f6f0fa"],
+      ["images/logos/20-paws-and-bubbles.webp", "Paws & Bubbles pet grooming logo concept", "#e6f7f8"],
+      ["images/logos/21-aperture-photo-studio.webp", "Aperture Photography Studio logo concept", "#f2f2f0"],
+      ["images/logos/22-hop-hollow-brewing.webp", "Hop Hollow Brewing Company logo concept", "#1f3a2e"],
+      ["images/logos/23-flowright-plumbing.webp", "FlowRight Plumbing and Heating logo concept", "#ffffff"],
+      ["images/logos/24-night-owl-books.webp", "Night Owl Bookshop and Café logo concept", "#1b2340"],
+      ["images/logos/25-turnwood-contracting.jpg", "Turnwood Contracting logo, a client project", "#1e3a2a"],
     ],
     // portrait pieces only, so they fill a tall box
     graphic: [
@@ -194,6 +195,7 @@
     if (!next) return;
     img.src = next[0];
     img.alt = next[1];
+    if (next[2]) img.closest(".mk")?.style.setProperty("--bg", next[2]);
   });
 
   // ---------- THE FLIPPING WORD (hero) ----------
@@ -428,7 +430,7 @@
     const p = clamp(-r.top / (r.height - vh()));
     const n = Math.round(clamp((p - .05) / .7) * words.length);
     words.forEach((w, i) => w.classList.toggle("lit", i < n));
-    storyArt.forEach((f, i) => f.classList.toggle("in", p > .2 + i * .18));
+    storyArt.forEach((f, i) => f.classList.toggle("in", p > .12 + i * .14));
   };
 
   // ---------- 02 SERVICES: a meter fills as each one scrolls past ----------

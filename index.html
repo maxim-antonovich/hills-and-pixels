@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=5.0.3">
+  <link rel="stylesheet" href="site.css?v=5.0.5">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -195,11 +195,24 @@
       <div class="story-pin">
         <div class="ribbon" data-tone="rose" data-w="24" aria-hidden="true"
              data-pts="-0.05,0.08 0.24,0.03 0.5,0.08 0.66,0.2 0.62,0.38 0.5,0.32 0.56,0.16 0.74,0.1 0.88,0.28 0.84,0.52 0.92,0.74 1.06,0.92"
-             data-front="0.3-1"></div>
+             data-front="0-0.18"></div>
+        <!-- the work out in the world: a sign, a t-shirt, a framed poster and a tote bag.
+             The logos and the poster are picked at random on each visit (site.js), and the
+             sign, shirt and bag take the logo's own background colour -->
         <div class="story-art" aria-hidden="true">
-          <figure class="s1"><img data-random="logo" src="images/logos/07-sora-izakaya.webp" alt="" width="1200" height="1200" loading="lazy"></figure>
-          <figure class="s2"><img data-random="graphic" src="images/graphics/10-jazz-on-the-green-poster.jpg?v=3" alt="" width="1248" height="1600" loading="lazy"></figure>
-          <figure class="s3"><img data-random="logo" src="images/logos/23-flowright-plumbing.webp" alt="" width="1200" height="1200" loading="lazy"></figure>
+          <figure class="mk mk-sign s1">
+            <svg class="bracket" viewBox="0 0 200 64" aria-hidden="true"><rect x="0" y="0" width="10" height="22" rx="2"/><path class="arm" d="M8 9 H194"/><path class="chain" d="M58 10 V64 M142 10 V64"/></svg>
+            <div class="sign"><img data-random="logo" src="images/logos/15-sharp-and-co-barbershop.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+          </figure>
+          <figure class="mk mk-shirt s2" style="--bg:#1c1917">
+            <svg viewBox="0 0 200 210" aria-hidden="true"><path class="body" d="M62 8 Q100 42 138 8 L186 30 L200 78 L168 90 L168 204 L32 204 L32 90 L0 78 L14 30 Z"/><path class="seam" d="M62 8 Q100 42 138 8 M32 90 L40 34 M168 90 L160 34"/></svg>
+            <img data-random="logo" src="images/logos/06-ember-and-oak.webp" alt="" width="1200" height="1200" loading="lazy">
+          </figure>
+          <figure class="mk mk-poster s3"><div class="mat"><img data-random="graphic" src="images/graphics/16-clarity-counselling-business-card.jpg?v=3" alt="" width="1240" height="1600" loading="lazy"></div></figure>
+          <figure class="mk mk-tote s4" style="--bg:#f6f1e7">
+            <svg viewBox="0 0 160 210" aria-hidden="true"><path class="handle" d="M50 70 C50 8 110 8 110 70"/><path class="body" d="M14 64 H146 L152 206 H8 Z"/><path class="seam" d="M14 76 H146"/></svg>
+            <img data-random="logo" src="images/logos/07-sora-izakaya.webp" alt="" width="1200" height="1200" loading="lazy">
+          </figure>
         </div>
         <div class="wrap">
           <p class="chap" id="story-title"><span>01</span>First impressions</p>
@@ -558,7 +571,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=5.0.3"></script>
+  <script src="site.js?v=5.0.5"></script>
   <script src="a11y.js?v=4.5.0"></script>
 </body>
 </html>
