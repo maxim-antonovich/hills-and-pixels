@@ -1096,6 +1096,32 @@ if (themeToggle) {
   });
 }
 
+// Services dropdown in the top bar (see .nav-drop in styles.css). Pointing at it opens
+// it with CSS alone; the arrow button opens and closes it on a click, tap or Enter /
+// Space, and Escape or clicking elsewhere closes it
+document.querySelectorAll(".nav-drop").forEach((drop) => {
+  const btn = drop.querySelector(".nav-drop-toggle");
+  const setOpen = (open) => {
+    drop.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => {
+    const open = !drop.classList.contains("open");
+    drop.classList.remove("closed");
+    setOpen(open);
+    if (!open) drop.classList.add("closed"); // stays shut under the pointer until it leaves
+  });
+  drop.addEventListener("pointerleave", () => drop.classList.remove("closed"));
+  drop.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (drop.classList.contains("open") || drop.matches(":hover")) {
+      setOpen(false); drop.classList.add("closed"); btn.focus();
+    }
+  });
+  document.addEventListener("pointerdown", (e) => { if (!drop.contains(e.target)) setOpen(false); });
+  drop.addEventListener("focusout", (e) => { if (e.relatedTarget && !drop.contains(e.relatedTarget)) setOpen(false); });
+});
+
 // Phones: the page links don't fit in the top bar, so a Menu button opens them,
 // with "Book a call", in a panel under the bar (see .nav-menu in styles.css)
 const navList = document.querySelector(".nav nav");
@@ -1110,7 +1136,21 @@ if (navList) {
   panel.className = "nav-panel";
   panel.id = "nav-panel";
   panel.hidden = true;
-  navList.querySelectorAll(":scope > a").forEach((a) => panel.append(a.cloneNode(true)));
+  navList.querySelectorAll(":scope > a, :scope > .nav-drop").forEach((el) => {
+    if (!el.classList.contains("nav-drop")) { panel.append(el.cloneNode(true)); return; }
+    // Services, then its services and towns indented underneath
+    panel.append(el.querySelector(".nav-drop-link").cloneNode(true));
+    const sub = document.createElement("div");
+    sub.className = "nav-sub";
+    el.querySelectorAll(".nav-drop-col").forEach((col) => {
+      const label = document.createElement("span");
+      label.className = "nav-sub-label";
+      label.textContent = col.querySelector(".nav-drop-label").textContent;
+      sub.append(label);
+      col.querySelectorAll("a").forEach((a) => sub.append(a.cloneNode(true)));
+    });
+    panel.append(sub);
+  });
   navList.append(menuBtn, panel);
   navList.closest(".nav").classList.add("has-menu");
   const setMenu = (open) => {
