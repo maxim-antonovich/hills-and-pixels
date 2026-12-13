@@ -520,8 +520,10 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .step p { color: var(--muted); margin: 0; }
 .step h4 { margin: 0 0 .4rem; font-size: 1.1rem; } /* package names on the Services page */
-/* "What you get" on the service pages: glass cards (.step), each with an icon
-   in the page's accent colour, a short heading and one line */
+/* "What you get" on the service pages: glass cards (.step), each with a short
+   heading and one line. Each card has its own colour, taken in turn from the
+   logo's pixels (red, blue, green) and the yellow accent: a bar along the top
+   and a small square above the heading */
 /* a 12-column grid, so every row is full: 3 a row, 5 cards go 3 + 2,
    7 cards go 4 + 3; 2 a row on tablets, 1 on phones */
 .perks {
@@ -538,12 +540,18 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 @media (max-width: 560px) {
   .perks .step:nth-child(n), .perks:has(> :nth-child(7):last-child) > :nth-child(n) { grid-column: span 12; }
 }
-.perk-icon {
-  display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.1rem; border-radius: 12px;
-  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+.perks .step:nth-child(4n+1) { --pc: var(--px-r); }
+.perks .step:nth-child(4n+2) { --pc: var(--px-b); }
+.perks .step:nth-child(4n+3) { --pc: #f2b705; }
+.perks .step:nth-child(4n+4) { --pc: var(--px-g); }
+.perks .step { overflow: hidden; padding-top: 2rem; }
+.perks .step::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 2; background: var(--pc);
 }
-.perk-icon svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.perks .step > * { position: relative; z-index: 2; }
+.perks .step h3::before { /* a small square in the card's colour, like a pixel in the logo */
+  content: ""; display: block; width: .7rem; height: .7rem; margin-bottom: 1rem; border-radius: 2px; background: var(--pc);
+}
 .perks h3 { margin: 0 0 .45rem; font: 400 1.4rem/1.15 var(--serif); letter-spacing: -.01em; color: var(--strong); }
 .perks p { font-size: .98rem; line-height: 1.5; }
 /* graphic design: the list of things I design, a size up */
