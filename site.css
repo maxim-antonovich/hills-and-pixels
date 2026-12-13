@@ -806,6 +806,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 .cat-nav a.on { background: var(--ink); color: var(--white); }
 [data-cat] { scroll-margin-top: calc(var(--nav-h) + 20px); }
 .sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px); }
+.sites.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .site { position: relative; display: block; color: inherit; text-decoration: none; }
 .site.wide { grid-column: 1 / -1; }
 .site-view { position: relative; }
@@ -913,7 +914,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
   .page-grid, .sec-head, .split, .faq-grid, .doc, .book-grid, .thanks-grid.has-summary { grid-template-columns: minmax(0, 1fr); }
   .faq-grid > :first-child, .toc, .book-side { position: static; }
   .svc-cards { grid-template-columns: 1fr; }
-  .sites { grid-template-columns: 1fr; }
+  .sites, .sites.three { grid-template-columns: 1fr; }
   .toc { display: none; }
   .hero-art { max-width: 560px; }
 }
