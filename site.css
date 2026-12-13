@@ -861,7 +861,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 .next-steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: ns; }
 .next-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline; color: var(--muted); }
 .next-steps li::before { content: counter(ns); counter-increment: ns; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ink); color: var(--ink); font-size: .8rem; font-weight: 600; }
-.contact-lines { display: grid; gap: 4px; margin-top: 20px; }
+.contact-lines { margin-top: 20px; line-height: 1.8; }
 .contact-lines a { font-weight: 500; }
 
 /* ---------- THANK-YOU ---------- */
