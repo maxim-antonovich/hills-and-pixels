@@ -85,7 +85,7 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 /* ---------- BUTTONS & LINKS (flat: colour changes on hover, nothing bounces) ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: .6em; height: 52px; padding: 0 26px;
-  border-radius: 14px; border: 1px solid transparent; font: 500 1rem/1 var(--sans);
+  border-radius: 99px; border: 1px solid transparent; font: 500 1rem/1 var(--sans);
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color .25s, color .25s, border-color .25s;
 }
@@ -99,19 +99,18 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .dark .btn-line:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 .btn-sm { height: 42px; padding: 0 18px; font-size: .95rem; }
 
-/* THE BUTTON: a soft square, with the arrow in its own smaller square tucked into the
-   right end. The corners are nested (outer 14px, inner 9px, 5px apart), so the two shapes
-   sit inside each other evenly. Pointing at it fills the arrow's square with the section's
+/* THE BUTTON: a pill, with the arrow in its own circle tucked into the right end,
+   5px in from the edge. Pointing at it fills the arrow's circle with the section's
    colour. Every button has the arrow: site.js adds one where the page doesn't. */
-.btn { border-radius: 14px; padding: 0 5px 0 22px; gap: 16px; }
-.btn svg { box-sizing: content-box; flex: none; width: 14px; height: 14px; padding: 14px; border-radius: 9px; transition: background-color .3s, color .3s, translate .3s var(--ease); }
+.btn { border-radius: 99px; padding: 0 5px 0 24px; gap: 16px; }
+.btn svg { box-sizing: content-box; flex: none; width: 14px; height: 14px; padding: 14px; border-radius: 50%; transition: background-color .3s, color .3s, translate .3s var(--ease); }
 .btn:hover svg { translate: 0 0; }
 .btn-ink svg { background: var(--white); color: var(--ink); }
 .btn-white svg { background: var(--ink); color: var(--white); }
 .btn-line svg { padding: 13px; border: 1px solid currentColor; }
 .btn:hover svg { background: var(--ta); color: var(--ink); border-color: var(--ta); }
-.nav .btn { height: 44px; padding: 0 4px 0 18px; border-radius: 12px; gap: 12px; }
-.nav .btn svg { width: 12px; height: 12px; padding: 12px; border-radius: 8px; }
+.nav .btn { height: 44px; padding: 0 4px 0 20px; border-radius: 99px; gap: 12px; font-size: .95rem; }
+.nav .btn svg { width: 12px; height: 12px; padding: 12px; border-radius: 50%; }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: .45em; font-weight: 500; text-decoration: none;
@@ -150,7 +149,6 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .on-dark .nav-links > a:hover, .on-dark .dd-btn:hover, .on-dark .dd.is-open .dd-btn { background: rgb(255 255 255 / .1); }
 .dd-btn svg { width: 10px; height: 10px; transition: rotate .3s var(--ease); }
 .dd.is-open .dd-btn svg { rotate: 180deg; }
-.nav .btn { height: 42px; padding: 0 20px; font-size: .95rem; }
 .on-dark .nav-cta { background: var(--white); color: var(--ink); }
 .on-dark .nav-cta:hover { background: var(--paper); }
 
