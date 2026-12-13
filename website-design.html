@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Hills &amp; Pixels: websites that feel like you. Web and logo design in Halton Hills, Ontario, by Maxim Antonovich.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="styles.css?v=4.9.14">
+  <link rel="stylesheet" href="styles.css?v=4.9.16">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=4.5.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -270,13 +270,30 @@
   </header>
 
   <main id="top" class="services-page">
-    <section class="page-head">
-      <p class="eyebrow">Website design · Halton Hills and Ontario</p>
-      <h1>Website design in Halton Hills <span class="h1-sub">for small businesses</span></h1>
-      <p>I'm Maxim, a web designer in Halton Hills, Ontario. I design and build custom websites for small businesses and creatives that look like you, load fast on phones and make it easy for people to call, book or buy. Prices are on the page: websites from $700 CAD.</p>
-      <div class="hero-actions" style="margin-top:1.5rem">
-        <a href="book" class="btn btn-primary">Book a free call</a>
-        <a href="examples" class="btn btn-ghost">See website examples</a>
+    <section class="page-head has-stack">
+      <div class="hero-text">
+        <p class="eyebrow">Website design · Halton Hills and Ontario</p>
+        <h1>Website design in Halton Hills <span class="h1-sub">for small businesses</span></h1>
+        <p>I'm Maxim, a web designer in Halton Hills, Ontario. I design and build custom websites for small businesses and creatives that look like you, load fast on phones and make it easy for people to call, book or buy. Prices are on the page: websites from $700 CAD.</p>
+        <div class="hero-actions" style="margin-top:1.5rem">
+          <a href="book" class="btn btn-primary">Book a free call</a>
+          <a href="examples" class="btn btn-ghost">See website examples</a>
+        </div>
+      </div>
+
+      <!-- FEATURED WEBSITES: 3 random websites from the Work page, as the same
+           stack of cards as the home page (script.js) -->
+      <div class="hero-stack" data-kind="web" role="region" aria-roledescription="carousel" aria-label="Website examples">
+        <div class="stack-stage">
+          <button class="stack-arrow prev" type="button" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="stack-cards"></div>
+          <button class="stack-arrow next" type="button" aria-label="Next project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="stack-dots" role="group" aria-label="Choose a project"></div>
       </div>
     </section>
 
@@ -349,7 +366,7 @@
     </span>
   </footer>
 
-  <script src="script.js?v=4.9.13"></script>
+  <script src="script.js?v=4.9.15"></script>
   <script src="a11y.js?v=4.5.0"></script>
 </body>
 </html>
