@@ -234,6 +234,24 @@ const sendBooking = async (fields) => {
 
 const form = document.getElementById("booking");
 if (form) {
+  // Free website check: book?want=check (or the link on this page) picks it in the form.
+  // For a check, the website link is the one thing I need, so that box becomes required.
+  const type = form.elements.namedItem("type");
+  const links = form.elements.namedItem("links");
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const callTime = form.elements.namedItem("availability").closest("label"); // no call for a check
+  const CHECK = "Free website check (video)";
+  const syncCheck = () => {
+    const isCheck = type.value === CHECK;
+    links.required = isCheck;
+    callTime.hidden = isCheck;
+    links.placeholder = isCheck ? "Your website's address, e.g. yourbusiness.ca" : "Links, handles…";
+    submitBtn.textContent = isCheck ? "Get my free website check" : "Book my free call";
+  };
+  const pickCheck = () => { type.value = CHECK; syncCheck(); links.focus(); };
+  type.addEventListener("change", syncCheck);
+  document.querySelectorAll(".check-pick").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); pickCheck(); }));
+  if (new URLSearchParams(location.search).get("want") === "check") pickCheck();
   const status = form.querySelector(".form-status");
   const sendBtn = form.querySelector('button[type="submit"]');
   // back from a failed send ("Edit my request"): put their answers back in the form
