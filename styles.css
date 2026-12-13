@@ -160,6 +160,70 @@ img { max-width: 100%; display: block; }
 .nav nav a { text-decoration: none; font-size: .95rem; color: var(--soft); }
 .nav nav a { transition: color .2s; }
 .nav nav a:hover { color: var(--strong); }
+
+/* SERVICES DROPDOWN: the Services link has a small arrow; pointing anywhere on the
+   word or the arrow (a generous invisible area around both) opens a panel with the
+   services and the towns. It also opens with a click or tap on the arrow, or Enter /
+   Space on it from the keyboard (script.js). Phones show the same links in the
+   Menu panel instead */
+.nav-drop {
+  position: relative; display: inline-flex; align-items: center; gap: .15rem;
+  /* the hit area: padding all round, pulled back with a negative margin so the
+     row of links doesn't move */
+  padding: .9rem .6rem; margin: -.9rem -.6rem;
+}
+.nav-drop-toggle {
+  display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--soft); cursor: pointer;
+  transition: color .2s;
+}
+.nav-drop-toggle svg {
+  width: .75rem; height: .75rem; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; transition: rotate .3s var(--ease);
+}
+.nav-drop:hover .nav-drop-link, .nav-drop:hover .nav-drop-toggle, .nav-drop.open .nav-drop-toggle { color: var(--strong); }
+.nav-drop.open .nav-drop-toggle svg { rotate: 180deg; }
+.nav-drop-panel {
+  position: absolute; top: 100%; left: 50%; z-index: 20;
+  display: grid; grid-template-columns: auto auto;
+  min-width: 25rem; padding: 1.4rem .6rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 24px 48px -20px var(--sh);
+  /* hidden until opened; the short delay before hiding lets the pointer cross the
+     small gap into the panel without it closing */
+  opacity: 0; visibility: hidden; translate: -50% -.4rem;
+  transition: opacity .2s, translate .25s var(--ease), visibility 0s .2s;
+}
+.nav-drop.open .nav-drop-panel { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .2s, translate .25s var(--ease), visibility 0s; }
+@media (hover: hover) {
+  .nav-drop:hover .nav-drop-panel { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .2s, translate .25s var(--ease), visibility 0s; }
+  .nav-drop:hover .nav-drop-toggle svg { rotate: 180deg; }
+  .nav-drop.closed .nav-drop-panel { opacity: 0; visibility: hidden; } /* after Escape, until the pointer leaves */
+  .nav-drop.closed .nav-drop-toggle svg { rotate: 0deg; }
+}
+.nav-drop-col { padding: 0 1rem; min-width: 0; }
+.nav-drop-col + .nav-drop-col { border-left: 1px solid var(--line); }
+.nav-drop-label {
+  margin: 0 0 .7rem; padding: 0 .75rem;
+  font: 500 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.nav-drop-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.nav .nav-drop-panel a {
+  display: block; padding: .55rem .75rem; border-radius: 8px; white-space: nowrap;
+  font-size: 1rem; color: var(--ink); transition: background .15s, color .15s;
+}
+.nav .nav-drop-panel a:hover, .nav .nav-drop-panel a:focus-visible {
+  background: var(--glass-1); color: var(--strong);
+  text-decoration: underline 1px; text-underline-offset: 4px;
+}
+:root[data-theme="light"] .nav .nav-drop-panel a:hover,
+:root[data-theme="light"] .nav .nav-drop-panel a:focus-visible { background: rgb(0 0 0 / .06); }
+@media (max-width: 1040px) { .nav nav > .nav-drop { display: none; } }
+/* inside the phone Menu panel: the services and towns sit under Services */
+.nav .nav-panel .nav-drop-link { border-bottom: 0; }
+.nav .nav-panel .nav-sub { display: flex; flex-direction: column; padding: .3rem 0 .6rem 1rem; border-bottom: 1px solid var(--line); }
+.nav .nav-panel .nav-sub-label { margin: .5rem 0 .1rem; font: 500 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nav .nav-panel .nav-sub a { padding: .45rem 0; font-size: .98rem; color: var(--soft); border-bottom: 0; }
 /* Shrinks a little once you scroll. It slides up and re-centres its contents
    rather than changing height: changing the height made the browser lay out
    the whole page again on every frame, which made scrolling stutter */
