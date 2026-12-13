@@ -2,7 +2,8 @@
    Licences: see fonts/LICENSES.txt. Browsers only download a font file when a page
    actually uses it, so listing them all here costs nothing on pages that don't. */
 
-/* ---- Space Grotesk: the site's main font; the rest are for the rotating word in the home hero ---- */
+/* ---- DM Sans is the main text font and DM Serif Display the heading font. Space Grotesk is kept
+   for the back button on the example sites; the rest are for the rotating word in the home hero ---- */
 /* Bricolage Grotesque 800, normal, latin */
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -58,6 +59,37 @@
   font-display: swap;
   src: url("playfair-display-italic-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* DM Sans, variable 100 to 1000: the site's main text font */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("dm-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("dm-sans-italic.woff2") format("woff2");
+}
+/* DM Serif Display 400, normal (headings) */
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("dm-serif-display-regular.woff2") format("woff2");
+}
+/* DM Serif Display 400, italic (headings) */
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("dm-serif-display-italic.woff2") format("woff2");
 }
 /* Space Grotesk 400, normal, latin */
 @font-face {

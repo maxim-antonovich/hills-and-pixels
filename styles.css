@@ -49,7 +49,8 @@
   --edge-hover: rgb(255 255 255 / .36);
 
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --sans: "Space Grotesk", system-ui, sans-serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --serif: "DM Serif Display", Georgia, serif; /* headings */
 
 }
 
@@ -214,7 +215,7 @@ img { max-width: 100%; display: block; }
 /* LAYOUT */
 main { padding: 0 clamp(1rem, 5vw, 4rem); max-width: 1200px; margin: 0 auto; }
 .section { padding: clamp(4rem, 10vw, 7rem) 0; position: relative; }
-h1, h2 { font-family: var(--sans); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; margin: 0 0 1.5rem; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; margin: 0 0 1.5rem; }
 h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); color: var(--strong); }
 h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 
@@ -228,12 +229,12 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .hero { position: relative; padding: clamp(4rem, 12vw, 9rem) 0 clamp(4rem, 10vw, 7rem); }
 .eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; color: var(--muted); }
 .hero h1 {
-  font: 700 clamp(2.5rem, min(12.5cqi, 9vw), 7rem)/1 var(--sans); /* cqi: fits its column */
-  letter-spacing: -.035em; color: var(--strong);
+  font: 400 clamp(2.5rem, min(12.5cqi, 9vw), 7rem)/1 var(--serif); /* cqi: fits its column */
+  letter-spacing: -.015em; color: var(--strong);
 }
 /* each line is fixed, so changing the word never re-wraps the headline */
 .hero h1 .line { display: block; white-space: nowrap; }
-/* Space Grotesk has no italic, so the browser slants the letters, which pokes
+/* Italic letters lean which pokes
    out past the word's box and can get trimmed. The padding makes the box
    bigger; the matching negative margin keeps everything where it was. */
 .hero h1 em {
@@ -448,7 +449,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 }
 .step:hover { transform: translateY(-4px); }
 .step .num {
-  font: 700 3rem/1 var(--sans); letter-spacing: -.04em; display: block; margin-bottom: 1rem;
+  font: 400 3rem/1 var(--serif); letter-spacing: -.01em; display: block; margin-bottom: 1rem;
   background: linear-gradient(120deg, var(--ink), var(--gray), var(--soft), var(--ink));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -474,7 +475,7 @@ h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .service:hover { transform: translateY(-4px); }
 /* the small coloured label ("Website design") is the card's heading; the big line under it is an h4 */
 .service .tag { margin: 0; font-size: .75rem; font-weight: 400; line-height: 1.6; text-transform: uppercase; letter-spacing: .15em; color: var(--c); }
-.service h4 { font: 700 1.55rem/1.15 var(--sans); letter-spacing: -.03em; color: var(--strong); margin: .5rem 0 .8rem; }
+.service h4 { font: 400 1.7rem/1.15 var(--serif); letter-spacing: -.01em; color: var(--strong); margin: .5rem 0 .8rem; }
 .service > p { color: var(--muted); margin: 0; }
 /* package comparison: every package lists the same things, with a check mark
    for what's included and a grayed-out X for what isn't */
@@ -687,6 +688,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
     0 30px 60px -24px var(--sh);
 }
 .tile:focus-visible { border-color: var(--accent); }
+.tile.has-link { cursor: pointer; } /* website tiles open the site (work.js) */
 .tile .thumb, .tile img {
   position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto;
   object-fit: cover; border-radius: var(--tile-inner);
@@ -936,7 +938,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .services-page .service { --c: var(--accent); }
 .services-page .service .guide { margin-top: .5rem; }
 .services-page .service .chips li { font-style: normal; }
-.price { font: 700 2.2rem/1 var(--sans); letter-spacing: -.03em; color: var(--strong); margin: .3rem 0 .9rem; }
+.price { font: 400 2.4rem/1 var(--serif); letter-spacing: -.01em; color: var(--strong); margin: .3rem 0 .9rem; }
 
 .faq-list { display: grid; gap: .75rem; }
 .faq {
@@ -1174,7 +1176,7 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
 .a11y-modal[hidden] { display: none; }
 .a11y-modal-box { width: min(26rem, 100%); padding: 1.3rem 1.4rem; border-radius: 18px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .a11y-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .8rem; }
-.a11y-modal-head h2 { margin: 0; font-size: 1.2rem; letter-spacing: -.01em; }
+.a11y-modal-head h2 { margin: 0; font: 700 1.2rem var(--sans); font-size: 1.2rem; letter-spacing: -.01em; }
 .a11y-close {
   width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink);
   font: 400 1.4rem/1 var(--sans); cursor: pointer;
@@ -1214,7 +1216,8 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
   .lede, .card-desc, .tile-more, .tile-meta, .a11y-desc, .hero-sub):not(.eyebrow, .price, .chips li) {
   font-family: "OpenDyslexic", "Comic Sans MS", sans-serif; letter-spacing: 0; line-height: 1.7;
 }
-.a11y-dyslexic :is(h1, h2, h3, h4, b, strong, summary, dt, th, .logo, .btn, .nav-cta, .price, .eyebrow, .filter, .tag, .chips li, .when, .a11y-name, kbd) {
+.a11y-dyslexic :is(h1, h2, .step .num, .service h4, .price, .mission-cards .step h3, .pull-quote p) { font-family: var(--serif); }
+.a11y-dyslexic :is(h3, h4, b, strong, summary, dt, th, .logo, .btn, .nav-cta, .eyebrow, .filter, .tag, .chips li, .when, .a11y-name, kbd) {
   font-family: var(--sans);
 }
 
@@ -1281,7 +1284,7 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
   box-shadow: inset 0 1px 0 var(--rim), 0 20px 40px -24px var(--sh);
 }
 .summary-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.summary-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+.summary-head h2 { margin: 0; font-family: var(--sans); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
 .booking-summary dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; margin: 0; }
 .booking-summary dl > div { min-width: 0; }
 .booking-summary dl > .wide { grid-column: 1 / -1; }
@@ -1413,11 +1416,11 @@ kbd { font: 600 .85rem ui-monospace, Menlo, monospace; padding: .15rem .5rem; bo
 .pull-quote { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--accent); }
 .pull-quote blockquote { margin: 0; }
 .pull-quote p {
-  margin: 0; color: var(--strong); font-weight: 600; letter-spacing: -.02em;
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.3;
+  margin: 0; color: var(--strong); font-family: var(--serif); font-weight: 400; letter-spacing: -.005em;
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem); line-height: 1.25;
 }
 .pull-quote.big { margin: 0; }
 .pull-quote.big p { font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.2; }
 .pull-quote figcaption { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
 .mission-cards { margin-top: .5rem; }
-.mission-cards .step h3 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--strong); }
+.mission-cards .step h3 { margin: 0 0 .5rem; font: 400 1.45rem/1.15 var(--serif); color: var(--strong); }

@@ -183,6 +183,31 @@ walls.forEach((wall) => {
       }, 120);
     };
 
+    // Website tiles: the whole tile opens the site, the same as the "View …" link in
+    // its panel (a real site in a new tab, a concept site in this one). With a mouse
+    // one click opens it; on touch the first tap shows the description, the next opens it
+    const link = tile.querySelector(".desc-link");
+    if (link) {
+      tile.classList.add("has-link");
+      let downType = "mouse", wasActive = false;
+      tile.addEventListener("pointerdown", (e) => {
+        downType = e.pointerType;
+        wasActive = tile.classList.contains("active");
+      });
+      const go = (newTab) => {
+        if (newTab || link.target === "_blank") window.open(link.href, "_blank", "noopener");
+        else location.href = link.href;
+      };
+      tile.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return; // the link itself already does it
+        if (downType !== "mouse" && !wasActive) return;
+        go(e.metaKey || e.ctrlKey);
+      });
+      tile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target === tile) go(e.metaKey || e.ctrlKey);
+      });
+    }
+
     tile.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
     tile.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { tile.blur(); off(); } });
     tile.addEventListener("focus", on);
