@@ -598,10 +598,10 @@ const flip = document.querySelector(".flip");
 if (flip && !reduceMotion) {
   const word = flip.querySelector(".flip-word");
   const words = ["Websites", "Graphics", "Designs"]; // add "Videos" back here to bring it back
-  // EDIT: the fonts are loaded in index.html. size scales a font that looks
+  // EDIT: the fonts are loaded in fonts/fonts.css. size scales a font that looks
   // smaller or bigger than the rest, without changing the line height
   const fonts = [
-    { family: '"Space Grotesk"', weight: 700 },                                        // the site's own font
+    { family: '"DM Serif Display"', weight: 400 },                                     // the site's heading font
     { family: '"Instrument Serif"', weight: 400, style: "italic", size: 1.12, spacing: "-.01em" }, // elegant, slightly cursive
     { family: '"Fraunces"', weight: 600, style: "italic", spacing: "-.02em",
       fvs: '"SOFT" 100, "WONK" 1' },                                                   // soft, curly italic

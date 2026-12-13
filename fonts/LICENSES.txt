@@ -6,8 +6,18 @@ The full licence text for each font is in the licenses/ folder next to this file
 Source: Google Fonts (github.com/google/fonts), except OpenDyslexic (github.com/antijingoist/opendyslexic).
 Only the Latin character sets are included, plus only the weights the site actually uses.
 
+DM Serif Display
+  Used for: Headings, subtitles, prices, big numbers and pull quotes, regular and italic
+  Files: dm-serif-display-*.woff2
+  Licence: SIL OFL 1.1, see licenses/DM-Serif-Display-OFL.txt
+
+DM Sans
+  Used for: Main site text: paragraphs, buttons, cards and the logo
+  Files: dm-sans*.woff2 (variable, every weight in one file)
+  Licence: SIL OFL 1.1, see licenses/DM-Sans-OFL.txt
+
 Space Grotesk
-  Used for: Main site text and headings
+  Used for: Back button on the example sites
   Files: space-grotesk-*.woff2
   Licence: SIL OFL 1.1, see licenses/SpaceGrotesk-OFL.txt
 
