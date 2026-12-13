@@ -46,8 +46,6 @@
       const r = s.getBoundingClientRect();
       return r.top <= y && r.bottom >= y;
     }));
-    const max = document.documentElement.scrollHeight - vh();
-    nav.style.setProperty("--read", max > 0 ? (scrollY / max).toFixed(4) : 0);
   };
 
   // dropdowns: open on hover (with a short grace period) or on click; Escape closes
@@ -110,6 +108,123 @@
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggleMenu(false); });
   }
 
+  // ---------- RANDOM PICTURES ----------
+  // Pictures marked data-random="logo|graphic|phone" get a random piece from the
+  // portfolio on every visit, never the same one twice on a page. Only used where no
+  // caption names the piece. EDIT: add new work to these lists.
+  const POOL = {
+    logo: [
+      ["images/logos/01-whitmore-kane-law.webp", "Whitmore & Kane law firm logo concept"],
+      ["images/logos/02-vantage-legal.webp", "Vantage Legal logo concept"],
+      ["images/logos/03-brightleaf-dental.webp", "Brightleaf Dental Studio logo concept"],
+      ["images/logos/05-northpoint-family-health.webp", "Northpoint Family Health Clinic logo concept"],
+      ["images/logos/06-ember-and-oak.webp", "Ember & Oak wood-fired kitchen logo concept"],
+      ["images/logos/07-sora-izakaya.webp", "Sora Izakaya logo concept"],
+      ["images/logos/08-apex-motors.webp", "Apex Motors logo concept"],
+      ["images/logos/11-ironclad-builders.webp", "Ironclad Builders logo concept"],
+      ["images/logos/12-maison-lune-interiors.webp", "Maison Lune Interior Design logo concept"],
+      ["images/logos/13-fernwood-florals.webp", "Fernwood Florals logo concept"],
+      ["images/logos/15-sharp-and-co-barbershop.webp", "Sharp & Co. Barbershop logo concept"],
+      ["images/logos/16-golden-crumb-bakery.webp", "Golden Crumb Artisan Bakery logo concept"],
+      ["images/logos/17-keystone-realty.webp", "Keystone Realty Group logo concept"],
+      ["images/logos/18-evergreen-lawn-landscape.webp", "Evergreen Lawn and Landscape logo concept"],
+      ["images/logos/19-lotus-and-breath-yoga.webp", "Lotus & Breath yoga studio logo concept"],
+      ["images/logos/20-paws-and-bubbles.webp", "Paws & Bubbles pet grooming logo concept"],
+      ["images/logos/21-aperture-photo-studio.webp", "Aperture Photography Studio logo concept"],
+      ["images/logos/22-hop-hollow-brewing.webp", "Hop Hollow Brewing Company logo concept"],
+      ["images/logos/23-flowright-plumbing.webp", "FlowRight Plumbing and Heating logo concept"],
+      ["images/logos/24-night-owl-books.webp", "Night Owl Bookshop and Café logo concept"],
+      ["images/logos/25-turnwood-contracting.jpg", "Turnwood Contracting logo, a client project"],
+    ],
+    // portrait pieces only, so they fill a tall box
+    graphic: [
+      ["images/graphics/01-maple-and-oak-business-cards.jpg?v=3", "Maple & Oak Woodworks business card concept"],
+      ["images/graphics/02-lumen-dental-business-cards.jpg?v=3", "Lumen Dental Studio business card concept"],
+      ["images/graphics/04-northline-six-week-shred-post.jpg?v=3", "Northline Fitness social media post concept"],
+      ["images/graphics/05-petal-and-stem-valentines-story.jpg?v=3", "Petal & Stem Valentine's Instagram story concept"],
+      ["images/graphics/08-glow-nail-bar-poster.jpg?v=3", "Glow Nail Bar promo poster concept"],
+      ["images/graphics/09-ridgeview-makers-market-flyer.jpg?v=3", "Ridgeview Makers Market flyer concept"],
+      ["images/graphics/10-jazz-on-the-green-poster.jpg?v=3", "Jazz on the Green concert poster concept"],
+      ["images/graphics/11-paws-and-claws-grooming-menu.jpg?v=3", "Paws & Claws grooming menu concept"],
+      ["images/graphics/13-shutter-photography-business-card.jpg?v=3", "Shutter Photography die-cut business card concept"],
+      ["images/graphics/14-span-architects-business-card.jpg?v=3", "Span Architects folding business card concept"],
+      ["images/graphics/15-common-ground-mediation-business-card.jpg?v=3", "Common Ground Mediation business card concept"],
+      ["images/graphics/16-clarity-counselling-business-card.jpg?v=3", "Clarity Counselling business card concept"],
+    ],
+    phone: [
+      ["images/sites/car-dealership-phone.jpg", "Apex Auto House concept website on a phone"],
+      ["images/sites/car-detailing-phone.jpg", "Chromejob car detailing concept website on a phone"],
+      ["images/sites/restaurant-phone.jpg", "Vela restaurant concept website on a phone"],
+      ["images/sites/cafe-phone.jpg", "Little Bean café concept website on a phone"],
+      ["images/sites/medical-clinic-phone.jpg", "Northpine Health clinic concept website on a phone"],
+      ["images/sites/dental-clinic-phone.jpg", "Smile Club Dental concept website on a phone"],
+      ["images/sites/law-firm-phone.jpg", "Whitcombe Lyle LLP concept website on a phone"],
+      ["images/sites/music-artist-phone.jpg", "saint vire concept website on a phone"],
+      ["images/sites/contractor-phone.jpg", "Ironline Renovations concept website on a phone"],
+    ],
+  };
+  const shuffled = {};
+  for (const k in POOL) {
+    const a = POOL[k].slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    shuffled[k] = a;
+  }
+  document.querySelectorAll("img[data-random]").forEach((img) => {
+    const next = shuffled[img.dataset.random]?.shift();
+    if (!next) return;
+    img.src = next[0];
+    img.alt = next[1];
+  });
+
+  // ---------- THE FLIPPING WORD (hero) ----------
+  // Every few seconds the first word changes, each time in another font and colour.
+  // 3 words and 5 fonts, so the pairings keep changing. EDIT: words, fonts and colours.
+  const flip = document.querySelector(".flip");
+  if (flip) {
+    const word = flip.querySelector(".flip-word");
+    const WORDS = ["Websites", "Graphics", "Designs"];
+    const FONTS = [
+      { family: '"DM Serif Display"', weight: 400 },
+      { family: '"Instrument Serif"', weight: 400, style: "italic" },
+      { family: '"Fraunces"', weight: 600, style: "italic" },
+      { family: '"Bricolage Grotesque"', weight: 800, stretch: "75%" },
+      { family: '"Playfair Display"', weight: 700, style: "italic" },
+    ];
+    const COLOURS = ["#0d0d0d", "#e3173a", "#2c55f0", "#0d9f57", "#ea7a00", "#8a3cf0"];
+    let n = 0;
+    const style = (k) => {
+      const f = FONTS[k % FONTS.length];
+      word.style.fontFamily = `${f.family}, var(--serif)`;
+      word.style.fontWeight = f.weight;
+      word.style.fontStyle = f.style || "normal";
+      word.style.fontStretch = f.stretch || "normal";
+      word.style.color = COLOURS[k % COLOURS.length];
+    };
+    const fit = () => { flip.style.width = word.getBoundingClientRect().width + "px"; };
+    // fonts only download when first used, so fetch them all now; the width is
+    // measured once the word's own font is in, or the gap after it comes out wrong
+    const spec = (f) => `${f.style || "normal"} ${f.weight} 1em ${f.family}`;
+    const ready = (f) => (document.fonts ? document.fonts.load(spec(f)).catch(() => {}) : Promise.resolve());
+    FONTS.forEach(ready);
+    style(0);
+    document.fonts?.ready.then(fit);
+    setInterval(() => {
+      if (isStill() || document.hidden) return;
+      n++;
+      word.classList.add("out");
+      setTimeout(() => {
+        word.textContent = WORDS[n % WORDS.length];
+        style(n);
+        word.classList.remove("out");
+        word.classList.add("enter");
+        fit();
+        ready(FONTS[n % FONTS.length]).then(fit);
+        requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove("enter")));
+      }, 350);
+    }, 3000);
+    addEventListener("resize", fit);
+  }
+
   // ---------- RIBBONS ----------
   // Each .ribbon has data-pts: points as fractions of its box ("x,y x,y ..."), and
   // data-tone. Optional: data-front (boxes "x,y,w,h ..." where it passes over the
@@ -155,7 +270,7 @@
     const W = r.box.clientWidth, H = r.box.clientHeight;
     if (!W || !H) return;
     r.W = W; r.H = H;
-    r.w = r.wBase * clamp(W / 1300, .5, 1.15);
+    r.w = r.wBase * clamp(W / 1300, .6, 1.1);
     const w = r.w;
     r.paths = [];
     for (const svg of [r.back, r.front]) {
@@ -166,11 +281,7 @@
       const defs = el("defs", {}, svg);
       const g = el("linearGradient", { id: sid + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: W, y2: H * .4 }, defs);
       el("stop", { offset: "0", "stop-color": r.tone[0] }, g);
-      el("stop", { offset: ".55", "stop-color": r.tone[1] }, g);
-      el("stop", { offset: "1", "stop-color": r.tone[0] }, g);
-      // the tube's own shape, so the shading never spills past its edges
-      const mask = el("mask", { id: sid + "m", maskUnits: "userSpaceOnUse", x: -W, y: -H, width: W * 3, height: H * 3 }, defs);
-      const mp = el("path", { fill: "none", stroke: "#fff", "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, mask);
+      el("stop", { offset: "1", "stop-color": r.tone[1] }, g);
       let layer = svg;
       if (isFront) {
         // only the parts listed in data-front are drawn over the text
@@ -178,23 +289,18 @@
         if (!r.fronts.length) el("rect", { width: 0, height: 0 }, clip);
         r.fronts.forEach(([x, y, fw, fh]) => el("rect", { x: x * W, y: y * H, width: fw * W, height: fh * H }, clip));
         layer = el("g", { "clip-path": `url(#${sid}c)` }, svg);
+      } else {
+        const f = el("filter", { id: sid + "s", filterUnits: "userSpaceOnUse", x: -W, y: -H, width: W * 3, height: H * 3 }, defs);
+        el("feGaussianBlur", { stdDeviation: (w * .3).toFixed(1) }, f);
       }
-      const P = (attrs, parent = layer) => {
-        const p = el("path", Object.assign({ fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, attrs), parent);
+      const P = (attrs) => {
+        const p = el("path", Object.assign({ fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, attrs), layer);
         r.paths.push(p);
         return p;
       };
-      r.paths.push(mp);
-      // soft shadow: wide, faint strokes below the tube (cheaper than a blur filter). Only
-      // behind the text: cut into the front boxes it would show hard edges
-      if (!isFront) P({ stroke: "#000", "stroke-opacity": .035, "stroke-width": w * 2.8, transform: `translate(${w * .35} ${w * 1.15})` });
-      if (!isFront) P({ stroke: "#000", "stroke-opacity": .04, "stroke-width": w * 1.9, transform: `translate(${w * .25} ${w * .85})` });
-      if (!isFront) P({ stroke: "#000", "stroke-opacity": .05, "stroke-width": w * 1.2, transform: `translate(${w * .15} ${w * .55})` });
+      // the line, then (behind the text only) a small soft shadow under it
+      if (!isFront) P({ stroke: "#000", "stroke-opacity": .18, "stroke-width": w, transform: `translate(0 ${(w * .4).toFixed(1)})`, filter: `url(#${sid}s)` });
       P({ stroke: `url(#${sid}g)`, "stroke-width": w });
-      const shade = el("g", { mask: `url(#${sid}m)` }, layer);
-      P({ stroke: r.tone[2], "stroke-opacity": .55, "stroke-width": w * .55, transform: `translate(${w * .26} ${w * .32})` }, shade);
-      P({ stroke: "#fff", "stroke-opacity": .5, "stroke-width": w * .3, transform: `translate(${-w * .17} ${-w * .22})` }, shade);
-      P({ stroke: "#fff", "stroke-opacity": .85, "stroke-width": w * .08, transform: `translate(${-w * .2} ${-w * .26})` }, shade);
     }
     drawRibbon(r, true);
   };
@@ -259,12 +365,6 @@
     let current = null;
     toned.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) current = s; });
     if (current && root.dataset.tone !== current.dataset.tone) root.dataset.tone = current.dataset.tone;
-    // headings' highlighted words slide their colours along as they pass
-    document.querySelectorAll("h1 em, h2 em").forEach((em) => {
-      const r = em.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh()) return;
-      em.style.setProperty("--shift", clamp(1 - (r.top + r.height / 2) / vh()).toFixed(3));
-    });
   };
 
   // ---------- 01 STORY: words light up as you scroll ----------
