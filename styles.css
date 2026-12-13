@@ -907,6 +907,18 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 .page-head h1 .h1-sub { display: block; margin-top: .3em; font-size: .42em; line-height: 1.15; letter-spacing: -.025em; }
 .page-head h1:has(.h1-sub)::after { content: none; }
 .page-head h1 .h1-sub::after { content: "."; color: var(--accent); }
+/* service pages (logo, graphic and website design): the home page's stack of
+   cards fills the right side. The heading scales to its column (.hero-text is a
+   container), so the longest word still fits next to the cards */
+.page-head.has-stack {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 32%, 400px);
+  align-items: center; gap: clamp(2rem, 5vw, 4.5rem);
+}
+.page-head.has-stack h1 { font-size: clamp(2.6rem, 14cqw, 6rem); }
+@media (max-width: 900px) {
+  .page-head.has-stack { grid-template-columns: minmax(0, 1fr); }
+  .page-head.has-stack h1 { font-size: clamp(3rem, 9vw, 6rem); } /* full width again: same as before */
+}
 .page-block { padding: 0 0 clamp(3rem, 6vw, 5rem); }
 
 /* Portfolio page: portrait on the left, intro text beside it; stacks on phones */
