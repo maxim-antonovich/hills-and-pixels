@@ -613,7 +613,8 @@
   // Four things, all transforms written straight onto small elements (site.css, "STORY MOTION"):
   //  - stages: a big statement centre stage that plays its arrival once (below)
   //  - bands: two rows of huge words slide past in opposite directions
-  //  - headings and pictures arrive stretched and tilted, and lean with the speed of the scroll
+  //  - pictures arrive stretched and tilted, and lean with the speed of the scroll
+  //    (section headings stay still: plain type reads better)
   //  - the home headline bends away as you scroll down from it
   // Nothing bends with Reduce motion on or on a slower computer (lite).
   const motionOn = () => !isStill() && !isLite();
@@ -631,20 +632,17 @@
   // watched by its words, so it starts once they're on screen, not when the section's edge is
   document.querySelectorAll(".stage .stage-type").forEach((t) => stageIO.observe(t));
   const bands = [...document.querySelectorAll(".band")].map((b) => ({ b, rows: [...b.querySelectorAll(".band-row")].map((el) => ({ el })) }));
-  // headings in a sticky column only lean with the speed; they never "arrive"
-  const STICKY = ".svc-copy, .process-side, .cases-pin, .faq-grid > :first-child, .book-side, .stage";
-  const heads = [...document.querySelectorAll("main .h2, .cta .display")].map((el) => ({ el, sticky: !!el.closest(STICKY) }));
   const pics = [...document.querySelectorAll("main .shot, main .site-view")].filter((el) => !el.closest(".svc-copy, .cases-pin")).map((el) => ({ el }));
   const heroHead = document.querySelector(".hero .display");
   const hero = heroHead ? { el: heroHead } : null;
-  const motionAll = () => [...bands.flatMap((g) => g.rows), ...heads, ...pics, ...(hero ? [hero] : [])];
+  const motionAll = () => [...bands.flatMap((g) => g.rows), ...pics, ...(hero ? [hero] : [])];
   let motionWas = null;
   const measureMotion = () => {
     const on = motionOn();
     if (!on && motionWas !== false) motionAll().forEach((o) => { o.tf = ""; o.el.style.transform = ""; });
     motionWas = on;
     bands.forEach((g) => { g.top = layoutTop(g.b); g.h = g.b.offsetHeight; });
-    [...heads, ...pics].forEach((o) => { o.top = layoutTop(o.el); o.h = o.el.offsetHeight; });
+    pics.forEach((o) => { o.top = layoutTop(o.el); o.h = o.el.offsetHeight; });
   };
   // the speed of the scroll, smoothed: it eases back to nothing when you stop
   let lastY = scrollY, lastT = performance.now(), vel = 0;
@@ -655,7 +653,7 @@
     lastY = y; lastT = now;
     vel += (raw - vel) * .22;
     if (Math.abs(vel) < .004) vel = 0;
-    const lean = clamp(-vel * 1.1, -3.2, 3.2); // degrees, for headings and pictures
+    const lean = clamp(-vel * 1.1, -3.2, 3.2); // degrees, for pictures
     const near = (o) => o.top - y < VH + 120 && o.top + o.h - y > -120;
 
     // bands: the rows slide while the band crosses the screen, and slant with speed
@@ -666,13 +664,6 @@
         const x = i % 2 ? -46 + p * 30 : -4 - p * 30;
         set(o, `translate3d(${f2(x)}%,0,0) skewX(${f2(clamp(-vel * 7, -14, 14) * (i % 2 ? -1 : 1))}deg)`);
       });
-    });
-
-    // headings: arrive from below stretched tall and leaning, then lean with the speed
-    heads.forEach((o) => {
-      if (!o.sticky && !near(o)) return;
-      const a = o.sticky ? 0 : Math.pow(1 - clamp((y + VH - o.top) / (VH * .5)), 2);
-      set(o, a < .001 && !lean ? "" : `translate3d(0,${f2(a * 40)}px,0) skewY(${f2(a * 3 + lean)}deg) scaleY(${f2(1 + a * .45)})`);
     });
 
     // pictures: tip forward and stretch as they rise into view, and lean a little with speed

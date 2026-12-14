@@ -1063,8 +1063,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 /* ---------- the home headline: bigger, and it bends away as you scroll down ---------- */
 .hero .display { font-size: clamp(3.4rem, 11.6vw, 12.4rem); transform-origin: 0 100%; }
 
-/* section headings and pictures: transform-origin for the bend site.js gives them */
-.js .h2, .js .cta .display { transform-origin: 0 100%; }
+/* pictures: transform-origin for the bend site.js gives them */
 .js .shot, .js .site-view { transform-origin: 50% 100%; }
 
 /* phones: the stage keeps its words wide and readable */
@@ -1077,7 +1076,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 
 /* still and lite: the statements sit in a normal section, nothing pinned or bent */
 :is(.still, .lite) .stage :is(.sl, .px) { opacity: 1 !important; animation: none !important; }
-:is(.still, .lite) :is(.h2, .cta .display, .hero .display, .shot, .site-view) { transform: none !important; }
+:is(.still, .lite) :is(.hero .display, .shot, .site-view) { transform: none !important; }
 :is(.still, .lite) .band-row { transform: translateX(-12%) !important; }
 :is(.still, .lite) .band-row + .band-row { transform: translateX(-38%) !important; }
 :is(.still, .lite) :is(.band-row, .hero .display) { will-change: auto; }
