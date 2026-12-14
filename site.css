@@ -1037,7 +1037,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 .stage.black .stage-type { color: var(--white); }
 .stage-note { margin: 0; max-width: 38ch; font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--muted); }
 .stage.black .stage-note { color: var(--muted-d); }
-.js .band-row, .js .hero .display { will-change: transform; }
+.js .band-row { will-change: transform; }
 
 /* ---------- BAND: two rows of huge words that slide past in opposite directions ---------- */
 .band { position: relative; padding: clamp(56px, 8vw, 120px) 0; overflow: clip; border-top: 1px solid var(--line); }
@@ -1052,7 +1052,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 .band-row .ghost { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 
 /* ---------- the home headline: bigger, and it bends away as you scroll down ---------- */
-.hero .display { font-size: clamp(3.4rem, 11.6vw, 12.4rem); transform-origin: 0 100%; }
+.hero .display { font-size: clamp(3.4rem, 11.6vw, 12.4rem); }
 
 /* pictures: transform-origin for the bend site.js gives them */
 .js .shot, .js .site-view { transform-origin: 50% 100%; }
@@ -1067,10 +1067,10 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 
 /* still and lite: the statements sit in a normal section, nothing pinned or bent */
 :is(.still, .lite) .stage :is(.sl, .px) { opacity: 1 !important; animation: none !important; }
-:is(.still, .lite) :is(.hero .display, .shot, .site-view) { transform: none !important; }
+:is(.still, .lite) :is(.shot, .site-view) { transform: none !important; }
 :is(.still, .lite) .band-row { transform: translate3d(-12%, 0, 0) !important; }
 :is(.still, .lite) .band-row + .band-row { transform: translate3d(-38%, 0, 0) !important; }
-:is(.still, .lite) :is(.band-row, .hero .display) { will-change: auto; }
+:is(.still, .lite) .band-row { will-change: auto; }
 @media (prefers-reduced-motion: reduce) { /* the same without waiting for site.js */
   .band-row { transform: translate3d(-12%, 0, 0) !important; will-change: auto !important; }
   .band-row + .band-row { transform: translate3d(-38%, 0, 0) !important; }
