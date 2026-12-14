@@ -1085,12 +1085,14 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
    2. it moves to the top and shrinks, and three columns of pictures rise in, each
       starting at a different height. While you scroll, the middle one moves up and
       the outer two move down (data-dir="up|down" on each .sc-col)
-   3. a client's words appear over the dimmed pictures, then everything fades and the
+   3. a line on why it's worth having appears over the dimmed pictures, then everything fades and the
       next act starts
    Without JavaScript, or with Reduce motion (.still), it's a plain section: the
    heading, three offset columns of pictures and the quote, nothing pinned.
    ===================================================================== */
 .showcase { position: relative; background: var(--black); color: var(--white); }
+/* it sits inside the services section, between its heading and the first service */
+.svc-head + .showcase, .wrap + .showcase { margin-bottom: clamp(48px, 7vw, 100px); }
 .sc-act { position: relative; }
 .sc-pin { position: relative; padding: clamp(80px, 10vw, 140px) var(--gut); }
 .sc-word {

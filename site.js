@@ -719,7 +719,7 @@
   // ---------- SHOWCASE: my work, one kind at a time (site.css, "SHOWCASE") ----------
   // In each act the word grows to fill the screen, moves to the top and shrinks, three
   // columns of pictures rise in and slide (data-dir: the middle one up, the outer two
-  // down), then a client's words appear and it all fades before the next act.
+  // down), then a line on why it's worth having appears and it all fades before the next act.
   // Measured once per size; each frame only writes transforms and opacity on the word,
   // the columns, the three strips and the quote of the act on screen.
   const showcase = document.querySelector(".showcase");
