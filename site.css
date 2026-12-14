@@ -998,3 +998,13 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
   .story .story-rb { display: block; inset: -110px -24px auto -24px; height: 230px; }
   .footer { padding-bottom: 96px; }
 }
+
+/* ---------- LITE MODE (slower computers only) ----------
+   boot.js and site.js add .lite to <html> only on a computer that can't keep up
+   (see "LITE MODE" in site.js). Frosted-glass blur is the most work for the graphics
+   card, so it becomes a plain, slightly more solid fill. Newer devices never see this. */
+.lite .btn-line, .lite .nav-menu, .lite .chap span, .lite .a11y-reset,
+.lite .nav.is-scrolled, .lite .story-piece, .lite .cat-nav div { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lite .nav.is-scrolled { background: rgb(236 236 234); }
+.lite .nav.on-dark.is-scrolled { background: rgb(20 20 21); }
+.lite .story-piece { background: rgb(255 255 255 / .1); }

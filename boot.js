@@ -33,3 +33,24 @@ document.addEventListener("error", function (e) {
     });
   } catch (e) {}
 })();
+
+// LITE MODE: older or slower computers get a lighter version of the effects (no
+// frosted-glass blur, calmer ribbons). Decided here, before anything is drawn, from
+// what this browser remembered last time (site.js measures and remembers it), or from
+// a device that says it is low-powered. Test it with ?lite=1, turn it off with ?lite=0,
+// and ?lite=auto goes back to measuring. Nothing is ever sent anywhere.
+(function () {
+  var root = document.documentElement;
+  try {
+    var q = /[?&]lite=(1|0|auto)\b/.exec(location.search);
+    if (q) {
+      if (q[1] === "auto") localStorage.removeItem("lite");
+      else localStorage.setItem("lite", q[1] === "1" ? "on" : "off");
+    }
+    var v = localStorage.getItem("lite") || "";
+    var n = navigator, weak = (n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.deviceMemory && n.deviceMemory <= 2) || (n.connection && n.connection.saveData);
+    // "auto:<time>" is a measurement from site.js, kept for 30 days and then re-checked
+    var measured = v.indexOf("auto:") === 0 && +v.slice(5) > Date.now();
+    if (v === "on" || (v !== "off" && (weak || measured))) root.classList.add("lite");
+  } catch (e) {}
+})();

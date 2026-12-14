@@ -37,6 +37,8 @@
   const syncStill = () => root.classList.toggle("still", isStill());
   syncStill();
   motionQuery.addEventListener?.("change", syncStill);
+  // lite mode: a slower computer gets lighter effects (boot.js, and "LITE MODE" below)
+  const isLite = () => root.classList.contains("lite");
   new MutationObserver(syncStill).observe(root, { attributes: true, attributeFilter: ["class"] });
 
   // ---------- BUTTONS ----------
@@ -313,7 +315,7 @@
   const buildRibbon = (r) => {
     const W = r.box.clientWidth, H = r.box.clientHeight;
     if (!W || !H) return;
-    r.W = W; r.H = H;
+    r.W = W; r.H = H; r.lite = isLite();
     r.w = r.wBase * clamp(W / 1300, .6, 1.1);
     const w = r.w;
     r.paths = []; r.fpaths = [];
@@ -327,8 +329,12 @@
       el("stop", { offset: "0", "stop-color": r.tone[0] }, g);
       el("stop", { offset: "1", "stop-color": r.tone[1] }, g);
       const layer = svg;
-      if (!isFront) {
-        const f = el("filter", { id: sid + "s", filterUnits: "userSpaceOnUse", x: -W, y: -H, width: W * 3, height: H * 3 }, defs);
+      // lite mode leaves out the blurred shadow: re-blurring it as the ribbon draws
+      // in is the heaviest thing on the page for an older graphics card
+      if (!isFront && !r.lite) {
+        // the shadow only needs a margin around the box, not three times its size:
+        // a smaller area is much less for the graphics card to blur
+        const f = el("filter", { id: sid + "s", filterUnits: "userSpaceOnUse", x: -W * .25, y: -H * .25, width: W * 1.5, height: H * 1.5 }, defs);
         el("feGaussianBlur", { stdDeviation: (w * .3).toFixed(1) }, f);
       }
       const P = (attrs) => {
@@ -337,7 +343,7 @@
         return p;
       };
       // the line, then (behind the text only) a small soft shadow under it
-      if (!isFront) P({ stroke: "#000", "stroke-opacity": .18, "stroke-width": w, transform: `translate(0 ${(w * .4).toFixed(1)})`, filter: `url(#${sid}s)` });
+      if (!isFront && !r.lite) P({ stroke: "#000", "stroke-opacity": .18, "stroke-width": w, transform: `translate(0 ${(w * .4).toFixed(1)})`, filter: `url(#${sid}s)` });
       P({ stroke: `url(#${sid}g)`, "stroke-width": w });
     }
     drawRibbon(r, true);
@@ -391,7 +397,7 @@
       const enter = clamp((VH - top) / (VH * .55 + r.span.h * .45));
       r.draw = still ? 1 : r.auto ? (r.introDraw ?? 1) : enter;
       drawRibbon(r);
-      const drift = still ? 0 : ((VH - top) / (VH + r.span.h) - .5) * r.amp * -14;
+      const drift = still || r.lite ? 0 : ((VH - top) / (VH + r.span.h) - .5) * r.amp * -14;
       const tf = `translate3d(0,${drift.toFixed(1)}px,0)`;
       if (tf !== r.tf) { r.tf = tf; r.back.style.transform = tf; r.front.style.transform = tf; }
     });
@@ -426,10 +432,12 @@
   // ---------- 02 SERVICES: a meter fills as each one scrolls past ----------
   const svcItems = [...document.querySelectorAll(".svc-item")];
   let svcSpans = [];
-  const measureSvc = () => { svcSpans = svcItems.map((s) => ({ s, ...span(s), v: "" })); };
+  // The meter's fill is moved directly. (Setting a CSS variable on the whole item
+  // made the browser re-check the style of everything inside it on every frame.)
+  const measureSvc = () => { svcSpans = svcItems.map((s) => ({ s, fill: s.querySelector(".meter i"), ...span(s), v: "" })); };
   const updateSvc = (y) => svcSpans.forEach((t) => {
     const v = clamp((y + VH * .5 - t.top) / t.h).toFixed(3);
-    if (v !== t.v) { t.v = v; t.s.style.setProperty("--p", v); }
+    if (v !== t.v && t.fill) { t.v = v; t.fill.style.transform = `scaleX(${v})`; }
   });
 
   // ---------- 03 CASES: scrolling down moves the row of cases sideways ----------
@@ -437,6 +445,8 @@
   const track = cases?.querySelector(".track");
   const caseCards = track ? [...track.children] : [];
   const nowEl = cases?.querySelector("[data-case-now]");
+  const barFill = cases?.querySelector(".bar i");
+  let casesP = "", casesNow = "";
   const sizeCases = () => {
     if (!cases) return;
     if (isStill() || narrow.matches) { cases.style.height = ""; track.style.transform = ""; return; }
@@ -459,8 +469,12 @@
       p = clamp((y - casesTop) / Math.max(1, casesExtra));
       track.style.transform = `translate3d(${(-p * casesExtra).toFixed(1)}px,0,0)`;
     }
-    cases.style.setProperty("--p", p.toFixed(3));
-    if (nowEl) nowEl.textContent = String(Math.min(caseCards.length - 1, Math.round(p * (caseCards.length - 2)) + 1)).padStart(2, "0");
+    // only touch the page when something actually changed: rewriting the counter's
+    // text (even with the same number) makes the browser lay the page out again
+    const ps = p.toFixed(3);
+    if (ps !== casesP) { casesP = ps; if (barFill) barFill.style.transform = `scaleX(${ps})`; }
+    const now = String(Math.min(caseCards.length - 1, Math.round(p * (caseCards.length - 2)) + 1)).padStart(2, "0");
+    if (nowEl && now !== casesNow) { casesNow = now; nowEl.textContent = now; }
   };
   track?.addEventListener("scroll", () => updateCases(scrollY), { passive: true });
 
@@ -558,6 +572,7 @@
     // the pointer only moves the collage, in its own frame, not the whole scroll loop
     let pTick = false;
     addEventListener("pointermove", (e) => {
+      if (isLite()) return;
       px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
       if (!pTick) { pTick = true; requestAnimationFrame(() => { pTick = false; updateCollage(); }); }
     }, { passive: true });
@@ -615,7 +630,7 @@
     measureNav(); measureTone(); measureSvc(); measureCases(); measureSteps(); measureRibbons(); measureCats(); measureToc();
   };
   // rebuild a ribbon only when its box has actually changed size
-  const rebuildRibbons = () => ribbons.forEach((r) => { if (r.box.clientWidth !== r.W || r.box.clientHeight !== r.H) buildRibbon(r); });
+  const rebuildRibbons = () => ribbons.forEach((r) => { if (r.box.clientWidth !== r.W || r.box.clientHeight !== r.H || r.lite !== isLite()) buildRibbon(r); });
   const relayout = () => { VH = innerHeight; sizeCases(); rebuildRibbons(); measure(); frame(); };
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
@@ -623,6 +638,46 @@
   // pictures arriving or sections drawing in later change the page's height: measure again
   let mt;
   if ("ResizeObserver" in window) new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(() => { measure(); requestTick(); }, 100); }).observe(document.body);
+
+  // ---------- LITE MODE: does this computer keep up? ----------
+  // While the visitor scrolls, count how often the screen misses its next frame. A
+  // computer that misses many of them (an older laptop on a sharp screen, say) gets
+  // .lite, and this browser remembers it for 30 days (boot.js). Newer computers and
+  // phones stay far under the bar, so they never see lite mode. A screen that simply
+  // runs at a lower rate (a battery saver capping it at 30 a second) isn't counted as
+  // slow: only frames well over its own steady rate are. Not measured when ?lite= has
+  // chosen already, or with Reduce motion on (nothing moves then anyway).
+  const liteSaved = (() => { try { return localStorage.getItem("lite") || ""; } catch (e) { return "off"; } })();
+  if (!isLite() && liteSaved !== "on" && liteSaved !== "off") {
+    const WINDOW = 120;     // frames per verdict (about 2 seconds of scrolling)
+    const SLOW_SHARE = .35; // lite when more than this share of frames came late
+    let gaps = [], last = 0, until = 0, running = false, goodWindows = 0, done = false, armed = false;
+    const verdict = () => {
+      const base = Math.max(6, Math.min(...gaps)); // the screen's own frame time
+      const late = Math.max(28, base * 1.7);
+      const share = gaps.filter((g) => g > late).length / gaps.length;
+      gaps = [];
+      if (share > SLOW_SHARE) {
+        done = true;
+        try { localStorage.setItem("lite", "auto:" + (Date.now() + 30 * 864e5)); } catch (e) {}
+        root.classList.add("lite");
+      } else if (++goodWindows >= 4) done = true; // clearly fine: stop measuring
+    };
+    const loop = (now) => {
+      if (done) { running = false; return; }
+      if (last && !document.hidden && !isStill()) gaps.push(now - last);
+      last = now;
+      if (gaps.length >= WINDOW) verdict();
+      if (now < until && !done) requestAnimationFrame(loop); else { running = false; last = 0; }
+    };
+    const arm = () => setTimeout(() => { armed = true; }, 1500);
+    if (document.readyState === "complete") arm(); else addEventListener("load", arm);
+    addEventListener("scroll", () => {
+      if (!armed || done) return;
+      until = performance.now() + 250;
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+  }
 
   relayout();
   intro();
