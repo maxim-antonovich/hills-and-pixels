@@ -198,6 +198,8 @@
       ["images/sites/contractor-phone.jpg", "Ironline Renovations concept website on a phone"],
     ],
   };
+  // "any": one piece from the whole portfolio (logos, print work and websites)
+  POOL.any = [...POOL.logo, ...POOL.graphic, ...POOL.site];
   const shuffled = {};
   for (const k in POOL) {
     const a = POOL[k].slice();
@@ -210,6 +212,8 @@
     setPic(img, next[0]);
     img.alt = next[1];
     if (next[2]) img.closest(".mk")?.style.setProperty("--bg", next[2]);
+    const cap = img.closest("figure")?.querySelector("[data-random-cap]");
+    if (cap) cap.textContent = next[1];
   });
 
   // ---------- THE FLIPPING WORD (hero) ----------
@@ -376,18 +380,13 @@
 
 
   // how far each ribbon is drawn: it draws itself in as its section scrolls into
-  // view, and drifts gently as you scroll on. A ribbon inside a pinned (sticky) part
-  // follows its section instead, since the pinned part itself doesn't move.
-  const measureRibbons = () => ribbons.forEach((r) => {
-    const pin = r.box.closest(".story");
-    r.span = pin ? { top: pageTop(pin), h: VH, pinned: pin.offsetHeight - VH } : span(r.box);
-  });
+  // view, and drifts gently as you scroll on.
+  const measureRibbons = () => ribbons.forEach((r) => { r.span = span(r.box); });
   const updateRibbons = (y) => {
     const still = isStill();
     ribbons.forEach((r) => {
       if (!r.span) return;
-      let top = r.span.top - y;
-      if (r.span.pinned) top = Math.max(0, top) + Math.min(0, top + r.span.pinned); // held at the top while pinned
+      const top = r.span.top - y;
       if (top + r.span.h < -200 || top > VH + 200) return;
       const enter = clamp((VH - top) / (VH * .55 + r.span.h * .45));
       r.draw = still ? 1 : r.auto ? (r.introDraw ?? 1) : enter;
@@ -422,40 +421,6 @@
     let current = null;
     tonedSpans.forEach((t) => { if (t.top <= mid && t.top + t.h >= mid) current = t.s; });
     if (current && root.dataset.tone !== current.dataset.tone) root.dataset.tone = current.dataset.tone;
-  };
-
-  // ---------- 01 STORY: words light up as you scroll ----------
-  const story = document.querySelector(".story");
-  const words = [];
-  if (story) {
-    const big = story.querySelector(".big");
-    const split = (node) => {
-      [...node.childNodes].forEach((n) => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.append(part); return; }
-            const s = document.createElement("span");
-            s.className = "w"; s.textContent = part;
-            frag.append(s); words.push(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) split(n);
-      });
-    };
-    split(big);
-  }
-  const storyArt = story ? [...story.querySelectorAll(".story-art figure")] : [];
-  let storySpan = null, litCount = -1;
-  const measureStory = () => { storySpan = story ? span(story) : null; litCount = -1; };
-  const updateStory = (y) => {
-    if (!story || !storySpan) return;
-    if (isStill() || narrow.matches) { words.forEach((w) => w.classList.add("lit")); storyArt.forEach((f) => f.classList.add("in")); return; }
-    const p = clamp((y - storySpan.top) / Math.max(1, storySpan.h - VH));
-    const n = Math.round(clamp((p - .05) / .7) * words.length);
-    if (n !== litCount) { litCount = n; words.forEach((w, i) => w.classList.toggle("lit", i < n)); } // only when it changes
-    storyArt.forEach((f, i) => f.classList.toggle("in", p > .12 + i * .14));
   };
 
   // ---------- 02 SERVICES: a meter fills as each one scrolls past ----------
@@ -640,14 +605,14 @@
   const frame = () => {
     ticking = false;
     const y = scrollY;
-    updateNav(y); updateTone(y); updateStory(y); updateSvc(y); updateCases(y); updateSteps(y); updateRibbons(y); updateCollage(y); updateCats(y); updateToc(y);
+    updateNav(y); updateTone(y); updateSvc(y); updateCases(y); updateSteps(y); updateRibbons(y); updateCollage(y); updateCats(y); updateToc(y);
   };
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", requestTick, { passive: true });
   // measure everything in one go (all reads together, then one frame of writes)
   const measure = () => {
     VH = innerHeight;
-    measureNav(); measureTone(); measureStory(); measureSvc(); measureCases(); measureSteps(); measureRibbons(); measureCats(); measureToc();
+    measureNav(); measureTone(); measureSvc(); measureCases(); measureSteps(); measureRibbons(); measureCats(); measureToc();
   };
   // rebuild a ribbon only when its box has actually changed size
   const rebuildRibbons = () => ribbons.forEach((r) => { if (r.box.clientWidth !== r.W || r.box.clientHeight !== r.H) buildRibbon(r); });
