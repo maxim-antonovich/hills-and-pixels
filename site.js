@@ -337,7 +337,8 @@
     const front = el("svg", { class: "rb-front", "aria-hidden": "true", focusable: "false" }, box);
     const r = { box, id, tone, back, front, pts: nums(box.dataset.pts), fronts: (box.dataset.front || "").trim().split(/\s+/).filter(Boolean).map((g) => g.split("-").map(Number)),
       wBase: +box.dataset.w || 30, amp: +(box.dataset.amp ?? 1), auto: box.hasAttribute("data-auto"),
-      paths: [], fpaths: [], p: 0, shown: false, phase: Math.random() * 6 };
+      paths: [], fpaths: [], p: 0, shown: false, phase: Math.random() * 6,
+      sc: !!box.closest(".showcase") }; // the showcase draws its own (SHOWCASE below)
     return r;
   });
 
@@ -420,7 +421,7 @@
   const updateRibbons = (y) => {
     const still = isStill();
     ribbons.forEach((r) => {
-      if (!r.span) return;
+      if (!r.span || r.sc) return;
       const top = r.span.top - y;
       if (top + r.span.h < -200 || top > VH + 200) return;
       const enter = clamp((VH - top) / (VH * .55 + r.span.h * .45));
@@ -726,6 +727,7 @@
   const scActs = showcase ? [...showcase.querySelectorAll(".sc-act")].map((el) => ({
     el, word: { el: el.querySelector(".sc-word") }, cols: { el: el.querySelector(".sc-cols") }, quote: { el: el.querySelector(".sc-quote") },
     strips: [...el.querySelectorAll(".sc-col")].map((c, i) => ({ el: c.querySelector(".sc-strip"), up: c.dataset.dir === "up", i })),
+    rb: ribbons.find((r) => r.box.closest(".sc-act") === el),
   })) : [];
   const scParts = (a) => [a.word, a.cols, a.quote, ...a.strips];
   let scOn = false;
@@ -740,6 +742,8 @@
       scActs.forEach((a) => scParts(a).forEach((o) => { o.tf = o.op = undefined; o.el.style.transform = ""; o.el.style.opacity = ""; }));
     }
     if (!on) return;
+    // the ribbons were hidden until now: build them at their new size
+    scActs.forEach((a) => { if (a.rb && (a.rb.box.clientWidth !== a.rb.W || a.rb.box.clientHeight !== a.rb.H || a.rb.lite !== isLite())) { buildRibbon(a.rb); a.rb.op = a.rb.tf = undefined; } });
     const VW = document.documentElement.clientWidth;
     const navH = nav ? nav.offsetHeight : 72;
     scActs.forEach((a) => {
@@ -789,6 +793,16 @@
         const ty = st.up ? st.start - q * a.T : st.start - a.T + q * a.T;
         scSet(st, `translate3d(0,${ty.toFixed(1)}px,0)`, "");
       });
+      // the ribbon draws in as the columns arrive and winds on through them, then fades before the quote arrives
+      if (a.rb && a.rb.W) {
+        const rb = a.rb;
+        rb.draw = ease(clamp((p - .3) / .42));
+        drawRibbon(rb);
+        const op = (clamp((p - .28) / .06) * (1 - clamp((p - .62) / .08))).toFixed(3); // gone before the quote
+        const tf = rb.lite ? "" : `translate3d(0,${((.5 - q) * 70).toFixed(1)}px,0)`;
+        if (op !== rb.op) { rb.op = op; rb.back.style.opacity = op; rb.front.style.opacity = op; }
+        if (tf !== rb.tf) { rb.tf = tf; rb.back.style.transform = tf; rb.front.style.transform = tf; }
+      }
       // the quote
       const qi = ease(clamp((p - .66) / .1));
       scSet(a.quote, `translate3d(-50%,calc(-50% + ${((1 - qi) * 40).toFixed(1)}px),0)`, (qi * out).toFixed(3));
