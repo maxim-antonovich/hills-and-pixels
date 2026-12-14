@@ -611,10 +611,10 @@
 
   // ---------- STORY MOTION: type and pictures bend a little as they move ----------
   // Four things, all transforms written straight onto small elements (site.css, "STORY MOTION"):
-  //  - stages: a big statement pinned centre stage. Its lines arrive stretched and slanted,
-  //    settle and hold still to be read, then stretch away as you scroll on
+  //  - stages: a big statement centre stage that plays its arrival once (below)
   //  - bands: two rows of huge words slide past in opposite directions
-  //  - headings and pictures arrive stretched and tilted, and lean with the speed of the scroll
+  //  - pictures arrive stretched and tilted, and lean with the speed of the scroll
+  //    (section headings stay still: plain type reads better)
   //  - the home headline bends away as you scroll down from it
   // Nothing bends with Reduce motion on or on a slower computer (lite).
   const motionOn = () => !isStill() && !isLite();
@@ -624,25 +624,25 @@
   const ease = (k) => 1 - Math.pow(1 - k, 3);
   const f2 = (n) => n.toFixed(2);
   const set = (o, tf) => { if (tf !== o.tf) { o.tf = tf; o.el.style.transform = tf; } };
-  const stages = [...document.querySelectorAll(".stage")].map((s) => ({
-    s, lines: [...s.querySelectorAll(".sl")].map((el) => ({ el })), pxs: [...s.querySelectorAll(".px")].map((el) => ({ el })),
-  }));
+  // stages: the big statement plays its arrival once, the first time it's well into view
+  // (site.css, "STAGE"), then rests. Nothing about it follows the scroll.
+  const stageIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.closest(".stage").classList.add("play"); stageIO.unobserve(e.target); }
+  }), { threshold: .5 });
+  // watched by its words, so it starts once they're on screen, not when the section's edge is
+  document.querySelectorAll(".stage .stage-type").forEach((t) => stageIO.observe(t));
   const bands = [...document.querySelectorAll(".band")].map((b) => ({ b, rows: [...b.querySelectorAll(".band-row")].map((el) => ({ el })) }));
-  // headings in a sticky column only lean with the speed; they never "arrive"
-  const STICKY = ".svc-copy, .process-side, .cases-pin, .faq-grid > :first-child, .book-side, .stage";
-  const heads = [...document.querySelectorAll("main .h2, .cta .display")].map((el) => ({ el, sticky: !!el.closest(STICKY) }));
   const pics = [...document.querySelectorAll("main .shot, main .site-view")].filter((el) => !el.closest(".svc-copy, .cases-pin")).map((el) => ({ el }));
   const heroHead = document.querySelector(".hero .display");
   const hero = heroHead ? { el: heroHead } : null;
-  const motionAll = () => [...stages.flatMap((g) => [...g.lines, ...g.pxs]), ...bands.flatMap((g) => g.rows), ...heads, ...pics, ...(hero ? [hero] : [])];
+  const motionAll = () => [...bands.flatMap((g) => g.rows), ...pics, ...(hero ? [hero] : [])];
   let motionWas = null;
   const measureMotion = () => {
     const on = motionOn();
     if (!on && motionWas !== false) motionAll().forEach((o) => { o.tf = ""; o.el.style.transform = ""; });
     motionWas = on;
-    stages.forEach((g) => { g.top = layoutTop(g.s); g.h = g.s.offsetHeight; });
     bands.forEach((g) => { g.top = layoutTop(g.b); g.h = g.b.offsetHeight; });
-    [...heads, ...pics].forEach((o) => { o.top = layoutTop(o.el); o.h = o.el.offsetHeight; });
+    pics.forEach((o) => { o.top = layoutTop(o.el); o.h = o.el.offsetHeight; });
   };
   // the speed of the scroll, smoothed: it eases back to nothing when you stop
   let lastY = scrollY, lastT = performance.now(), vel = 0;
@@ -653,35 +653,8 @@
     lastY = y; lastT = now;
     vel += (raw - vel) * .22;
     if (Math.abs(vel) < .004) vel = 0;
-    const lean = clamp(-vel * 1.1, -3.2, 3.2); // degrees, for headings and pictures
+    const lean = clamp(-vel * 1.1, -3.2, 3.2); // degrees, for pictures
     const near = (o) => o.top - y < VH + 120 && o.top + o.h - y > -120;
-
-    // stages: p runs 0 to 1 from the section's top meeting the bottom of the screen to its
-    // bottom leaving the top. The words pin in the middle from about p .5.
-    stages.forEach((g) => {
-      if (!near(g)) return;
-      const p = clamp((y + VH - g.top) / (g.h)), pinAt = VH / g.h;
-      const n = g.lines.length;
-      g.lines.forEach((o, i) => {
-        const d = i % 2 ? 1 : -1;
-        // arrive: from when the line comes up over the bottom of the screen until the words
-        // pin, each line a touch later than the last
-        const a = Math.pow(1 - clamp((p - .06 - i * .03) / Math.max(.2, pinAt - .1 - (n - 1) * .03)), 1.6);
-        // leave: in the last stretch, lines go one after another
-        const l = ease(clamp((p - .8 - i * .025) / .17));
-        const tx = d * (a * 30 - l * 14), ty = a * 18 - l * 22;
-        const sx = 1 - a * .22 + l * .28, sy = 1 + a * 1.1 - l * .55;
-        const sk = d * (a * 22 + l * 16) + lean * 2;
-        set(o, `translate3d(${f2(tx)}vw,${f2(ty)}vh,0) skewX(${f2(sk)}deg) scale(${f2(sx)},${f2(sy)})`);
-      });
-      // the three pixels fly in from scattered places and line up under the words
-      g.pxs.forEach((o, i) => {
-        const a = Math.pow(1 - clamp((p - .1 - i * .05) / Math.max(.2, pinAt - .14)), 1.6);
-        const l = ease(clamp((p - .84) / .14));
-        const dx = [-38, 6, 40][i % 3], dy = [-30, 34, -18][i % 3];
-        set(o, `translate3d(${f2(dx * a + (i - 1) * l * 30)}vw,${f2(dy * a - l * 12)}vh,0) rotate(${f2((a * 180 + l * 90) * (i % 2 ? -1 : 1))}deg) scale(${f2(1 + a * 1.4 + l * .6)})`);
-      });
-    });
 
     // bands: the rows slide while the band crosses the screen, and slant with speed
     bands.forEach((g) => {
@@ -691,13 +664,6 @@
         const x = i % 2 ? -46 + p * 30 : -4 - p * 30;
         set(o, `translate3d(${f2(x)}%,0,0) skewX(${f2(clamp(-vel * 7, -14, 14) * (i % 2 ? -1 : 1))}deg)`);
       });
-    });
-
-    // headings: arrive from below stretched tall and leaning, then lean with the speed
-    heads.forEach((o) => {
-      if (!o.sticky && !near(o)) return;
-      const a = o.sticky ? 0 : Math.pow(1 - clamp((y + VH - o.top) / (VH * .5)), 2);
-      set(o, a < .001 && !lean ? "" : `translate3d(0,${f2(a * 40)}px,0) skewY(${f2(a * 3 + lean)}deg) scaleY(${f2(1 + a * .45)})`);
     });
 
     // pictures: tip forward and stretch as they rise into view, and lean a little with speed
