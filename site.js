@@ -10,6 +10,7 @@
   const setPic = (img, p) => {
     const a = avif(p);
     if (a !== p) img.dataset.fallback = p; else delete img.dataset.fallback;
+    if (img.getAttribute("src") !== a) img.classList.remove("is-loaded"); // its skeleton shows until the new one arrives
     img.src = a;
   };
 
@@ -40,13 +41,6 @@
   // lite mode: a slower computer gets lighter effects (boot.js, and "LITE MODE" below)
   const isLite = () => root.classList.contains("lite");
   new MutationObserver(syncStill).observe(root, { attributes: true, attributeFilter: ["class"] });
-
-  // ---------- BUTTONS ----------
-  // Every button ends in its arrow square (site.css); add the arrow where a page has none
-  document.querySelectorAll(".btn").forEach((b) => {
-    if (b.querySelector("svg")) return;
-    b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
-  });
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const narrow = matchMedia("(max-width: 760px)");
@@ -99,6 +93,7 @@
         setTimeout(() => {
           setPic(img, item.dataset.preview);
           if (cap) cap.textContent = item.dataset.caption || "";
+          img.alt = item.dataset.caption || "";
           if (url) url.textContent = item.dataset.url || "";
           if (item.dataset.bg) fig.style.setProperty("--site-bg", item.dataset.bg);
           img.classList.remove("is-out");
@@ -225,12 +220,13 @@
   if (flip) {
     const word = flip.querySelector(".flip-word");
     const WORDS = ["Websites", "Graphics", "Designs"];
+    // all upright: no italic words in the heading
     const FONTS = [
       { family: '"DM Serif Display"', weight: 400 },
-      { family: '"Instrument Serif"', weight: 400, style: "italic" },
-      { family: '"Fraunces"', weight: 600, style: "italic" },
+      { family: '"Space Grotesk"', weight: 700 },
       { family: '"Bricolage Grotesque"', weight: 800, stretch: "75%" },
-      { family: '"Playfair Display"', weight: 700, style: "italic" },
+      { family: '"DM Sans"', weight: 800 },
+      { family: '"Bricolage Grotesque"', weight: 600 },
     ];
     const COLOURS = ["#0d0d0d", "#e3173a", "#2c55f0", "#0d9f57", "#ea7a00", "#8a3cf0"];
     let n = 0;

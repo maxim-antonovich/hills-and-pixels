@@ -126,12 +126,12 @@ if (countdown) {
     if (left === 0) { location.replace(pageHref(to)); return; } // replace: Back won't land here again
     timer = setTimeout(tick, ms - (left - 1) * 1000);
   };
-  const startCountdown = () => {
+  const startCountdown = (before = "") => {
     started = true;
     countdown.hidden = false;
     stopBtn.hidden = false;
     end = performance.now() + total * 1000;
-    sr.textContent = `You'll be taken back to the home page in ${total} seconds. Choose "Stay on this page" to stop this.`;
+    sr.textContent = `${before}You'll be taken back to the home page in ${total} seconds. Choose "Stay on this page" to stop this.`;
     // start full, then begin emptying on the next frame (so the first glide animates)
     requestAnimationFrame(() => requestAnimationFrame(tick));
   };
@@ -180,6 +180,7 @@ if (countdown) {
     const setState = (s, words) => { state.dataset.state = s; label.textContent = words; };
     const attempt = async () => {
       setState("sending", "Sending…");
+      eyebrow.textContent = "Sending your request…";
       sr.textContent = "Sending your request…";
       retryBtn.hidden = true;
       try {
@@ -187,16 +188,22 @@ if (countdown) {
         store.drop(DRAFT_KEY);
         setState("sent", "Sent");
         eyebrow.textContent = "Request sent";
-        title.textContent = "Thank you";
-        lede.textContent = thanksText;
+        title.textContent = "Thank you for getting in touch";
+        // the success message, in plain words: it went through, and what happens next
+        const done = document.createElement("strong");
+        done.textContent = "Your request was sent.";
+        const email = String(fields.email || "").trim();
+        lede.replaceChildren(done, email ? ` Maxim Antonovich will reply to ${email} within 48 hours.` : " Maxim Antonovich will contact you within 48 hours.");
+        lede.classList.add("is-success");
         editLink.hidden = true;
         goLink.hidden = false;
-        startCountdown();
+        startCountdown("Your request was sent. Maxim will reply within 48 hours. ");
       } catch {
         setState("failed", "Not sent");
         store.set(DRAFT_KEY, fields); // "Edit my request" brings their answers back
         eyebrow.textContent = "Not sent yet";
-        title.textContent = "Almost there";
+        title.textContent = "Let's try that again";
+        lede.classList.remove("is-success");
         const mail = document.createElement("a");
         mail.href = "mailto:maxim.antonovich@icloud.com";
         mail.textContent = "maxim.antonovich@icloud.com";

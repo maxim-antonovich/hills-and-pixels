@@ -30,10 +30,11 @@
   };
 
   // ---------- floating button + quick menu ----------
+  // the international accessibility figure, cut out of a solid disc (site.css colours the figure)
   const icon = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <circle cx="16" cy="16" r="14.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
-      <circle cx="16" cy="8.6" r="2.4" fill="currentColor"/>
-      <path d="M8.4 12.4 16 14l7.6-1.6M16 14v5.2m0 0-3.4 6.6M16 19.2l3.4 6.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="16" cy="16" r="15" fill="currentColor"/>
+      <circle class="fig" cx="16" cy="8.6" r="1.2" fill="none" stroke-width="2.4"/>
+      <path class="fig" d="M8.4 12.4 16 14l7.6-1.6M16 14v5.2l-3.4 6.6M16 19.2l3.4 6.6" fill="none" stroke-width="2.4" stroke-linejoin="miter"/>
     </svg>`;
   const wrap = document.createElement("div");
   wrap.className = "a11y";
