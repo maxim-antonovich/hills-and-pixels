@@ -26,6 +26,7 @@
   document.addEventListener("error", function (e) {
     var img = e.target;
     if (!img || img.tagName !== "IMG") return;
+    if (img.hasAttribute("srcset")) return; // the full-size picture is next (below)
     if (img.dataset && img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) return; // the fallback is on its way
     done(img); // nothing more is coming: stop the shimmer
   }, true);
@@ -40,6 +41,8 @@
 // here, in the <head>, catches every picture on the page, even before site.js runs.
 document.addEventListener("error", function (e) {
   var img = e.target;
+  // a smaller copy (srcset) that's missing or can't be shown: use the full-size picture
+  if (img && img.tagName === "IMG" && img.hasAttribute("srcset")) { img.removeAttribute("srcset"); return; }
   if (img && img.tagName === "IMG" && img.dataset && img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) {
     img.src = img.dataset.fallback;
   }

@@ -7,8 +7,29 @@
 
   // the smaller AVIF copy of a JPEG or PNG; boot.js swaps back to the original if needed
   const avif = (p) => (/\.(jpe?g|png)(\?|$)/i.test(p) ? p.replace(/\.(jpe?g|png)(\?.*)?$/i, ".avif") : p);
+  // Smaller copies for small screens live in images/resized/, named like the original plus
+  // their width ("cafe-480.avif"). The browser picks one (srcset). If a copy is missing,
+  // boot.js falls back to the full-size picture, so a new picture works without copies.
+  const COPIES = { logos: [240, 480, 800], graphics: [240, 480, 800], sites: [480, 960], phone: [240, 360] };
+  // full size of each picture, by kind; the print pieces that aren't 1240 wide are listed
+  const GRAPHIC_W = { "04": 1314, "05": 954, "08": 1414, "09": 1284, "10": 1248, "11": 1128 };
+  const picInfo = (p) => {
+    const [, dir, name] = /images\/(\w+)\/([^/?]+)\.\w+(?:\?.*)?$/.exec(p) || [];
+    const kind = /-phone$/.test(name || "") ? "phone" : dir;
+    const size = { logos: [1200, 1200], sites: [1440, 900], phone: [462, 1000], graphics: [GRAPHIC_W[(name || "").slice(0, 2)] || 1240, 1600] }[kind];
+    return { dir, name, kind, size };
+  };
+  const srcset = (p) => {
+    const { dir, name, kind, size } = picInfo(p);
+    if (!COPIES[kind]) return "";
+    const full = avif(p), ext = /\.(\w+)(?:\?.*)?$/.exec(full)[1];
+    return [...COPIES[kind].map((w) => `images/resized/${dir}/${name}-${w}.${ext} ${w}w`), `${full} ${size[0]}w`].join(", ");
+  };
   const setPic = (img, p) => {
     const a = avif(p);
+    // only pictures that say how wide they're drawn (sizes) get the smaller copies
+    const set = img.sizes && srcset(p);
+    if (set) img.srcset = set; else img.removeAttribute("srcset");
     if (a !== p) img.dataset.fallback = p; else delete img.dataset.fallback;
     if (img.getAttribute("src") !== a) img.classList.remove("is-loaded"); // its skeleton shows until the new one arrives
     img.src = a;
@@ -32,7 +53,7 @@
 
   // ---------- motion setting ----------
   // "still" when the device asks for less motion or the visitor turns on Reduce
-  // motion in the accessibility menu: everything shows finished and nothing is pinned.
+  // motion on the Accessibility page: everything shows finished and nothing is pinned.
   const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
   const isStill = () => motionQuery.matches || root.classList.contains("a11y-motion");
   const syncStill = () => root.classList.toggle("still", isStill());
@@ -83,8 +104,10 @@
     const fig = dd.querySelector(".dd-preview");
     if (!fig) return;
     const img = fig.querySelector("img"), cap = fig.querySelector("figcaption"), url = fig.querySelector("[data-url]");
+    // fetch the menu's pictures the first time someone reaches for it, not on every visit
+    const fetchPreviews = () => dd.querySelectorAll("[data-preview]").forEach((item) => { new Image().src = avif(item.dataset.preview); });
+    ["pointerenter", "focusin"].forEach((type) => dd.addEventListener(type, fetchPreviews, { once: true }));
     dd.querySelectorAll("[data-preview]").forEach((item) => {
-      new Image().src = avif(item.dataset.preview);
       const show = () => {
         dd.querySelectorAll(".dd-item.is-on").forEach((i) => i.classList.remove("is-on"));
         item.classList.add("is-on");
@@ -203,11 +226,22 @@
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     shuffled[k] = a;
   }
+  // a business that already has its own place on the page is never picked as well, so
+  // nobody sees the same piece twice on one scroll (a site and its phone version count as one)
+  const pieceOf = (p) => p.split("/").pop().replace(/(-phone)?\.\w+(\?.*)?$/, "");
+  const placed = new Set([...document.querySelectorAll("main img:not([data-random])")].map((i) => pieceOf(i.getAttribute("src"))));
   document.querySelectorAll("img[data-random]").forEach((img) => {
-    const next = shuffled[img.dataset.random]?.shift();
-    if (!next) return;
+    const list = shuffled[img.dataset.random];
+    if (!list?.length) return;
+    const [next] = list.splice(Math.max(0, list.findIndex((n) => !placed.has(pieceOf(n[0])))), 1);
+    placed.add(pieceOf(next[0]));
     setPic(img, next[0]);
     img.alt = next[1];
+    const { size } = picInfo(next[0]);
+    if (size) { // its real shape, so its space is held before it arrives
+      [img.width, img.height] = size;
+      img.closest(".story-piece")?.style.setProperty("--ar", (size[0] / size[1]).toFixed(4));
+    }
     if (next[2]) img.closest(".mk")?.style.setProperty("--bg", next[2]);
     const cap = img.closest("figure")?.querySelector("[data-random-cap]");
     if (cap) cap.textContent = next[1];
@@ -472,6 +506,15 @@
     if (nowEl && now !== casesNow) { casesNow = now; nowEl.textContent = now; }
   };
   track?.addEventListener("scroll", () => updateCases(scrollY), { passive: true });
+  // moving through the cards with the keyboard: scroll the page to where that card is in view
+  track?.addEventListener("focusin", (e) => {
+    const card = e.target.closest(".case");
+    if (!card || !card.matches(":focus-visible") || isStill() || narrow.matches) return;
+    requestAnimationFrame(() => {
+      const spare = Math.max(0, track.clientWidth - card.offsetWidth) / 2;
+      scrollTo({ top: pageTop(cases) + clamp(card.offsetLeft - spare, 0, +cases.dataset.extra || 0), behavior: "instant" });
+    });
+  });
 
   // ---------- 04 PROCESS: the step in the middle of the screen lights up ----------
   // (each list of steps on a page counts on its own)
