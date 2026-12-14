@@ -226,6 +226,8 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
 .mnav details div { display: grid; gap: 2px; padding: 8px 0 14px; }
 .mnav details a { padding: 9px 0; text-decoration: none; font-size: 1.1rem; color: var(--muted); }
 .mnav .btn { margin-top: 22px; justify-content: center; }
+/* the menu's button is a normal button: body font, arrow tucked into the right end like every pill */
+.mnav > a.btn { height: 58px; padding: 0 5px 0 26px; border-bottom: 0; font: 500 1.05rem/1 var(--sans); justify-content: space-between; }
 body.menu-open { overflow: hidden; }
 body.menu-open .nav { color: var(--ink); background: var(--paper); }
 
