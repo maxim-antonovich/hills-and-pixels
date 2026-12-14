@@ -286,6 +286,7 @@ h1.display em { color: inherit; }
 .proof { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 26px 0 0; font-size: .92rem; color: var(--muted); }
 .proof b { color: var(--ink); font-weight: 600; }
 .stars { letter-spacing: 2px; color: var(--ink); }
+:is(.dark, .black) .stars { color: var(--white); }
 
 /* hero collage: real work, slightly layered. It spreads apart as you scroll */
 .collage { position: relative; aspect-ratio: 1.25; }
@@ -361,9 +362,10 @@ h1.display em { color: inherit; }
 .svc-copy h3 { font: 400 clamp(2.4rem, 4.4vw, 3.8rem)/1 var(--serif); letter-spacing: -.01em; margin-bottom: 18px; }
 .svc-copy > p { color: var(--muted); max-width: 44ch; }
 .ticks { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 10px; }
-.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+/* plain block items (not a grid), so links and bold words stay inline in the sentence */
+.ticks li { position: relative; padding-left: 32px; }
 /* a ring with a dot of the tone colour in the middle */
-.ticks li::before { content: ""; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1.5px solid var(--ink); box-shadow: inset 0 0 0 3.5px var(--paper), inset 0 0 0 9px var(--ta); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1.5px solid var(--ink); box-shadow: inset 0 0 0 3.5px var(--paper), inset 0 0 0 9px var(--ta); }
 .svc-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 20px; }
 .svc-price span { color: var(--muted); }
 .svc-price b { font: 400 2.4rem/1 var(--serif); }
@@ -933,3 +935,51 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 }
 .still .feats .feat { opacity: 1 !important; transform: none !important; }
 .cta .display.cta-sm { font-size: clamp(2.6rem, 6vw, 6rem); max-width: 15ch; }
+
+/* ---------- LAYOUT FIXES (site-wide QA) ---------- */
+/* cards that sit in a dark section are dark too, so their headings and coloured labels read */
+:is(.dark, .black) .svc-card { background: var(--graphite-2); border-color: var(--line-d); }
+:is(.dark, .black) .svc-card:hover { border-color: var(--xa, var(--ta)); }
+:is(.dark, .black) .svc-card > p { color: var(--muted-d); }
+.svc-cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 960px) { .svc-cards.two { grid-template-columns: 1fr; } }
+/* card grids are balanced: no card left alone on the last row */
+@media (min-width: 961px) {
+  .feats:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feats:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .feats:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .feats:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+@media (min-width: 561px) and (max-width: 960px) {
+  .feats:not(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feats:not(:has(> :nth-child(3):last-child)) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* the "Your turn" label sits above the ribbon, never under it */
+.cta .chap { position: relative; z-index: 3; }
+/* on phones and tablets a ribbon always passes behind the words, so no line of text is crossed out */
+@media (max-width: 960px) {
+  .ribbon .rb-front { display: none; }
+  /* at the top of a page the text fills the width, so the ribbon there steps back */
+  .page-hero > .ribbon { opacity: .35; }
+}
+/* a shorter scroll for the About page quote (phones and reduced motion get no scroll at all) */
+.story.short { height: 200vh; }
+@media (max-width: 760px) { .story.short { height: auto; } }
+.still .story.short { height: auto; }
+/* a paragraph straight under a section heading gets room to breathe */
+.h2 + p, .h2 + .prose-lg { margin-top: clamp(18px, 2vw, 28px); }
+/* grey card text on a dark section uses the lighter grey */
+:is(.dark, .black) .site-info p.desc { color: var(--muted-d); }
+/* a long section label that wraps on a phone keeps its little line right after the last word */
+@media (max-width: 760px) {
+  .chap { display: block; line-height: 1.7; }
+  .chap span { margin-right: 10px; vertical-align: middle; }
+  .chap::after { display: inline-block; vertical-align: middle; margin-left: 12px; }
+}
+/* keyboard keys written on a dark section */
+:is(.dark, .black) kbd { background: var(--graphite-2); border-color: var(--line-d); color: var(--white); }
+/* the top-of-page ribbon starts under the menu bar, so it never runs behind the menu links */
+.page-hero > .ribbon { inset: var(--nav-h) 0 0 0; }
+/* the white "See all" card at the end of a work slider keeps dark text, even in a dark section */
+:is(.dark, .black) a.case-more { color: var(--ink); }
+.case-more > span:not(.arrow-dot) { color: var(--muted); }
