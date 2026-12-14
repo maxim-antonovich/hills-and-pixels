@@ -229,7 +229,7 @@
   // a business that already has its own place on the page is never picked as well, so
   // nobody sees the same piece twice on one scroll (a site and its phone version count as one)
   const pieceOf = (p) => p.split("/").pop().replace(/(-phone)?\.\w+(\?.*)?$/, "");
-  const placed = new Set([...document.querySelectorAll("main img:not([data-random])")].map((i) => pieceOf(i.getAttribute("src"))));
+  const placed = new Set([...document.querySelectorAll("main img:not([data-random]):not(.showcase img)")].map((i) => pieceOf(i.getAttribute("src"))));
   document.querySelectorAll("img[data-random]").forEach((img) => {
     const list = shuffled[img.dataset.random];
     if (!list?.length) return;
@@ -716,13 +716,92 @@
     return vel !== 0; // still easing: ask for another frame
   };
 
+  // ---------- SHOWCASE: my work, one kind at a time (site.css, "SHOWCASE") ----------
+  // In each act the word grows to fill the screen, moves to the top and shrinks, three
+  // columns of pictures rise in and slide (data-dir: the middle one up, the outer two
+  // down), then a client's words appear and it all fades before the next act.
+  // Measured once per size; each frame only writes transforms and opacity on the word,
+  // the columns, the three strips and the quote of the act on screen.
+  const showcase = document.querySelector(".showcase");
+  const scActs = showcase ? [...showcase.querySelectorAll(".sc-act")].map((el) => ({
+    el, word: { el: el.querySelector(".sc-word") }, cols: { el: el.querySelector(".sc-cols") }, quote: { el: el.querySelector(".sc-quote") },
+    strips: [...el.querySelectorAll(".sc-col")].map((c, i) => ({ el: c.querySelector(".sc-strip"), up: c.dataset.dir === "up", i })),
+  })) : [];
+  const scParts = (a) => [a.word, a.cols, a.quote, ...a.strips];
+  let scOn = false;
+  const scLerp = (a, b, k) => a + (b - a) * k;
+  const easeIO = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const measureShowcase = () => {
+    if (!showcase) return;
+    const on = !isStill();
+    if (on !== scOn) {
+      scOn = on;
+      showcase.classList.toggle("sc-on", on);
+      scActs.forEach((a) => scParts(a).forEach((o) => { o.tf = o.op = undefined; o.el.style.transform = ""; o.el.style.opacity = ""; }));
+    }
+    if (!on) return;
+    const VW = document.documentElement.clientWidth;
+    const navH = nav ? nav.offsetHeight : 72;
+    scActs.forEach((a) => {
+      a.top = layoutTop(a.el); a.h = a.el.offsetHeight;
+      const w0 = a.word.el.offsetWidth, h0 = a.word.el.offsetHeight, base = parseFloat(getComputedStyle(a.word.el).fontSize) || 1;
+      a.sBig = Math.min(VW * .92 / w0, VH * .7 / h0);
+      a.sStart = Math.min(a.sBig * .5, clamp(VW * .07, 40, 104) / base);
+      a.sTop = Math.min(a.sBig, clamp(VW * .085, 46, 150) / base, VW * .9 / w0);
+      a.tyTop = navH + 10 + h0 * a.sTop / 2 - VH / 2;
+      const band = navH + 10 + h0 * a.sTop + 18; // the strips start just under the word
+      a.T = VH * 1.05; // how far a strip travels through the act
+      // copies of the tiles, so each strip stays taller than the screen the whole way
+      const need = VH + a.T + VH * .35;
+      a.strips.forEach((st) => {
+        const orig = [...st.el.children].filter((n) => !n.classList.contains("sc-clone"));
+        for (let k = 0; st.el.offsetHeight < need && k < 40; k++) {
+          const c = orig[k % orig.length].cloneNode(true);
+          c.classList.add("sc-clone"); c.setAttribute("aria-hidden", "true");
+          c.querySelectorAll("img").forEach((im) => { im.alt = ""; });
+          st.el.appendChild(c);
+        }
+        st.start = band + [VH * .04, VH * .22, VH * .12][st.i % 3]; // unaligned
+      });
+    });
+  };
+  const scSet = (o, tf, op) => {
+    if (tf !== o.tf) { o.tf = tf; o.el.style.transform = tf; }
+    if (op !== o.op) { o.op = op; o.el.style.opacity = op; }
+  };
+  const updateShowcase = (y) => {
+    if (!scOn) return;
+    scActs.forEach((a) => {
+      if (a.top - y > VH || a.top + a.h - y < 0) return;
+      const p = clamp((y - a.top) / Math.max(1, a.h - VH));
+      const out = 1 - clamp((p - .88) / .1);
+      // the word: grows, holds, then moves up and shrinks
+      const grow = ease(clamp(p / .2)), move = easeIO(clamp((p - .26) / .16));
+      const s = scLerp(scLerp(a.sStart, a.sBig, grow), a.sTop, move);
+      scSet(a.word, `translate(-50%,-50%) translate3d(0,${(move * a.tyTop).toFixed(1)}px,0) scale(${s.toFixed(4)})`, (clamp(p / .04) * out).toFixed(3));
+      // the columns rise in (fading in, since the strips that move down reach above
+      // their column), dim behind the quote, then fade
+      const rise = ease(clamp((p - .26) / .18));
+      scSet(a.cols, `translate3d(0,${((1 - rise) * VH * .8).toFixed(1)}px,0)`, (clamp((p - .26) / .08) * (1 - .84 * clamp((p - .64) / .1)) * out).toFixed(3));
+      // the strips slide the whole time they're showing
+      const q = clamp((p - .26) / .74);
+      a.strips.forEach((st) => {
+        const ty = st.up ? st.start - q * a.T : st.start - a.T + q * a.T;
+        scSet(st, `translate3d(0,${ty.toFixed(1)}px,0)`, "");
+      });
+      // the quote
+      const qi = ease(clamp((p - .66) / .1));
+      scSet(a.quote, `translate3d(-50%,calc(-50% + ${((1 - qi) * 40).toFixed(1)}px),0)`, (qi * out).toFixed(3));
+    });
+  };
+
   // ---------- one loop for everything that follows the scroll ----------
   // Each frame reads scrollY once and only writes; nothing in here measures the page.
   let ticking = false;
   const frame = () => {
     ticking = false;
     const y = scrollY;
-    updateNav(y); updateTone(y); updateSvc(y); updateCases(y); updateSteps(y); updateRibbons(y); updateCollage(y); updateCats(y); updateToc(y);
+    updateNav(y); updateTone(y); updateSvc(y); updateCases(y); updateSteps(y); updateRibbons(y); updateCollage(y); updateCats(y); updateToc(y); updateShowcase(y);
     if (updateMotion(y)) requestTick();
   };
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
@@ -730,6 +809,7 @@
   // measure everything in one go (all reads together, then one frame of writes)
   const measure = () => {
     VH = innerHeight;
+    measureShowcase(); // first: it can switch the showcase between plain and pinned, which moves everything below
     measureNav(); measureTone(); measureSvc(); measureCases(); measureSteps(); measureRibbons(); measureCats(); measureToc(); measureMotion();
   };
   // rebuild a ribbon only when its box has actually changed size

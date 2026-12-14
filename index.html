@@ -32,7 +32,7 @@
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-serif-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=7.3.1">
+  <link rel="stylesheet" href="site.css?v=7.4.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=6.1.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -420,6 +420,115 @@
       </div>
     </section>
 
+    <!-- SHOWCASE: my work, one kind at a time. While you scroll, the word grows to fill the
+         screen, then moves to the top to reveal three columns of pictures that slide past
+         (the middle one up, the outer ones down: flip a column with data-dir), then a
+         client's words. Then the same for logos and graphic design (site.js, "SHOWCASE").
+         With Reduce motion, or without JavaScript, it's a plain section. -->
+    <div class="showcase black" aria-label="My work">
+      <section class="sc-act" data-tone="iris" aria-labelledby="sc-web">
+        <div class="sc-pin">
+          <h2 class="sc-word" id="sc-web">Websites</h2>
+          <div class="sc-cols">
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/art-class.avif" srcset="images/resized/sites/art-class-480.avif 480w, images/resized/sites/art-class-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/art-class.jpg" width="1440" height="900" alt="Art Classes by Elena Ant website, a client project"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/restaurant.avif" srcset="images/resized/sites/restaurant-480.avif 480w, images/resized/sites/restaurant-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/restaurant.jpg" width="1440" height="900" alt="Vela restaurant concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/law-firm.avif" srcset="images/resized/sites/law-firm-480.avif 480w, images/resized/sites/law-firm-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/law-firm.jpg" width="1440" height="900" alt="Whitcombe Lyle LLP concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/medical-clinic.avif" srcset="images/resized/sites/medical-clinic-480.avif 480w, images/resized/sites/medical-clinic-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/medical-clinic.jpg" width="1440" height="900" alt="Northpine Health clinic concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/music-artist.avif" srcset="images/resized/sites/music-artist-480.avif 480w, images/resized/sites/music-artist-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/music-artist.jpg" width="1440" height="900" alt="saint vire concept website"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="up"><div class="sc-strip">
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/dental-clinic-phone.avif" srcset="images/resized/sites/dental-clinic-phone-240.avif 240w, images/resized/sites/dental-clinic-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/dental-clinic-phone.jpg" width="462" height="1000" alt="Smile Club Dental concept website on a phone"></figure>
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/restaurant-phone.avif" srcset="images/resized/sites/restaurant-phone-240.avif 240w, images/resized/sites/restaurant-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/restaurant-phone.jpg" width="462" height="1000" alt="Vela restaurant concept website on a phone"></figure>
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/contractor-phone.avif" srcset="images/resized/sites/contractor-phone-240.avif 240w, images/resized/sites/contractor-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/contractor-phone.jpg" width="462" height="1000" alt="Ironline Renovations concept website on a phone"></figure>
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/law-firm-phone.avif" srcset="images/resized/sites/law-firm-phone-240.avif 240w, images/resized/sites/law-firm-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/law-firm-phone.jpg" width="462" height="1000" alt="Whitcombe Lyle LLP concept website on a phone"></figure>
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/cafe-phone.avif" srcset="images/resized/sites/cafe-phone-240.avif 240w, images/resized/sites/cafe-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/cafe-phone.jpg" width="462" height="1000" alt="Little Bean café concept website on a phone"></figure>
+            <figure class="sc-tile sc-phone"><img loading="lazy" decoding="async" src="images/sites/medical-clinic-phone.avif" srcset="images/resized/sites/medical-clinic-phone-240.avif 240w, images/resized/sites/medical-clinic-phone-360.avif 360w" sizes="(max-width: 760px) 26vw, 22vw" data-fallback="images/sites/medical-clinic-phone.jpg" width="462" height="1000" alt="Northpine Health clinic concept website on a phone"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/dental-clinic.avif" srcset="images/resized/sites/dental-clinic-480.avif 480w, images/resized/sites/dental-clinic-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/dental-clinic.jpg" width="1440" height="900" alt="Smile Club Dental concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/contractor.avif" srcset="images/resized/sites/contractor-480.avif 480w, images/resized/sites/contractor-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/contractor.jpg" width="1440" height="900" alt="Ironline Renovations concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/cafe.avif" srcset="images/resized/sites/cafe-480.avif 480w, images/resized/sites/cafe-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/cafe.jpg" width="1440" height="900" alt="Little Bean café concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/car-dealership.avif" srcset="images/resized/sites/car-dealership-480.avif 480w, images/resized/sites/car-dealership-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/car-dealership.jpg" width="1440" height="900" alt="Apex Auto House concept website"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/sites/car-detailing.avif" srcset="images/resized/sites/car-detailing-480.avif 480w, images/resized/sites/car-detailing-960.avif 960w" sizes="(max-width: 760px) 34vw, 30vw" data-fallback="images/sites/car-detailing.jpg" width="1440" height="900" alt="Chromejob car detailing concept website"></figure>
+          </div></div>
+          </div>
+          <figure class="sc-quote">
+            <blockquote><p>“Max was very kind and helped me take my business website from a sloppy, self-made site to a clean and professional website! I’ve noticed more new customers as well!”</p></blockquote>
+            <figcaption><b>Ben D.</b>, website client, Google review</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="sc-act" data-tone="fern" aria-labelledby="sc-logo">
+        <div class="sc-pin">
+          <h2 class="sc-word" id="sc-logo">Logos</h2>
+          <div class="sc-cols">
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/01-whitmore-kane-law.webp" srcset="images/resized/logos/01-whitmore-kane-law-240.webp 240w, images/resized/logos/01-whitmore-kane-law-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Whitmore &amp; Kane law firm logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/05-northpoint-family-health.webp" srcset="images/resized/logos/05-northpoint-family-health-240.webp 240w, images/resized/logos/05-northpoint-family-health-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Northpoint Family Health Clinic logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/08-apex-motors.webp" srcset="images/resized/logos/08-apex-motors-240.webp 240w, images/resized/logos/08-apex-motors-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Apex Motors logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/13-fernwood-florals.webp" srcset="images/resized/logos/13-fernwood-florals-240.webp 240w, images/resized/logos/13-fernwood-florals-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Fernwood Florals logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/17-keystone-realty.webp" srcset="images/resized/logos/17-keystone-realty-240.webp 240w, images/resized/logos/17-keystone-realty-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Keystone Realty Group logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/20-paws-and-bubbles.webp" srcset="images/resized/logos/20-paws-and-bubbles-240.webp 240w, images/resized/logos/20-paws-and-bubbles-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Paws &amp; Bubbles pet grooming logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/23-flowright-plumbing.webp" srcset="images/resized/logos/23-flowright-plumbing-240.webp 240w, images/resized/logos/23-flowright-plumbing-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="FlowRight Plumbing and Heating logo concept"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="up"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/02-vantage-legal.webp" srcset="images/resized/logos/02-vantage-legal-240.webp 240w, images/resized/logos/02-vantage-legal-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Vantage Legal logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/06-ember-and-oak.webp" srcset="images/resized/logos/06-ember-and-oak-240.webp 240w, images/resized/logos/06-ember-and-oak-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Ember &amp; Oak wood-fired kitchen logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/11-ironclad-builders.webp" srcset="images/resized/logos/11-ironclad-builders-240.webp 240w, images/resized/logos/11-ironclad-builders-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Ironclad Builders logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/15-sharp-and-co-barbershop.webp" srcset="images/resized/logos/15-sharp-and-co-barbershop-240.webp 240w, images/resized/logos/15-sharp-and-co-barbershop-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Sharp &amp; Co. Barbershop logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/18-evergreen-lawn-landscape.webp" srcset="images/resized/logos/18-evergreen-lawn-landscape-240.webp 240w, images/resized/logos/18-evergreen-lawn-landscape-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Evergreen Lawn and Landscape logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/21-aperture-photo-studio.webp" srcset="images/resized/logos/21-aperture-photo-studio-240.webp 240w, images/resized/logos/21-aperture-photo-studio-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Aperture Photography Studio logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/24-night-owl-books.webp" srcset="images/resized/logos/24-night-owl-books-240.webp 240w, images/resized/logos/24-night-owl-books-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Night Owl Bookshop and Café logo concept"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/03-brightleaf-dental.webp" srcset="images/resized/logos/03-brightleaf-dental-240.webp 240w, images/resized/logos/03-brightleaf-dental-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Brightleaf Dental Studio logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/07-sora-izakaya.webp" srcset="images/resized/logos/07-sora-izakaya-240.webp 240w, images/resized/logos/07-sora-izakaya-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Sora Izakaya logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/12-maison-lune-interiors.webp" srcset="images/resized/logos/12-maison-lune-interiors-240.webp 240w, images/resized/logos/12-maison-lune-interiors-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Maison Lune Interior Design logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/16-golden-crumb-bakery.webp" srcset="images/resized/logos/16-golden-crumb-bakery-240.webp 240w, images/resized/logos/16-golden-crumb-bakery-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Golden Crumb Artisan Bakery logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/19-lotus-and-breath-yoga.webp" srcset="images/resized/logos/19-lotus-and-breath-yoga-240.webp 240w, images/resized/logos/19-lotus-and-breath-yoga-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Lotus &amp; Breath yoga studio logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/22-hop-hollow-brewing.webp" srcset="images/resized/logos/22-hop-hollow-brewing-240.webp 240w, images/resized/logos/22-hop-hollow-brewing-480.webp 480w" sizes="(max-width: 760px) 30vw, 26vw" width="1200" height="1200" alt="Hop Hollow Brewing Company logo concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/logos/25-turnwood-contracting.avif" srcset="images/resized/logos/25-turnwood-contracting-240.avif 240w, images/resized/logos/25-turnwood-contracting-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/logos/25-turnwood-contracting.jpg" width="1200" height="1200" alt="Turnwood Contracting logo, a client project"></figure>
+          </div></div>
+          </div>
+          <figure class="sc-quote">
+            <blockquote><p>“Max is absolutely amazing at attention to detail! … I highly recommend him if you want someone who truly listens and can deliver!”</p></blockquote>
+            <figcaption><b>Jennifer S.</b>, logo client</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="sc-act" data-tone="rose" aria-labelledby="sc-gfx">
+        <div class="sc-pin">
+          <h2 class="sc-word" id="sc-gfx">Graphic design</h2>
+          <div class="sc-cols">
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/01-maple-and-oak-business-cards.avif" srcset="images/resized/graphics/01-maple-and-oak-business-cards-240.avif 240w, images/resized/graphics/01-maple-and-oak-business-cards-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/01-maple-and-oak-business-cards.jpg" width="1240" height="1600" alt="Maple &amp; Oak Woodworks business card concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/04-northline-six-week-shred-post.avif" srcset="images/resized/graphics/04-northline-six-week-shred-post-240.avif 240w, images/resized/graphics/04-northline-six-week-shred-post-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/04-northline-six-week-shred-post.jpg" width="1314" height="1600" alt="Northline Fitness social media post concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/09-ridgeview-makers-market-flyer.avif" srcset="images/resized/graphics/09-ridgeview-makers-market-flyer-240.avif 240w, images/resized/graphics/09-ridgeview-makers-market-flyer-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/09-ridgeview-makers-market-flyer.jpg" width="1284" height="1600" alt="Ridgeview Makers Market flyer concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/13-shutter-photography-business-card.avif" srcset="images/resized/graphics/13-shutter-photography-business-card-240.avif 240w, images/resized/graphics/13-shutter-photography-business-card-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/13-shutter-photography-business-card.jpg" width="1240" height="1600" alt="Shutter Photography die-cut business card concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/16-clarity-counselling-business-card.avif" srcset="images/resized/graphics/16-clarity-counselling-business-card-240.avif 240w, images/resized/graphics/16-clarity-counselling-business-card-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/16-clarity-counselling-business-card.jpg" width="1240" height="1600" alt="Clarity Counselling business card concept"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="up"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/02-lumen-dental-business-cards.avif" srcset="images/resized/graphics/02-lumen-dental-business-cards-240.avif 240w, images/resized/graphics/02-lumen-dental-business-cards-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/02-lumen-dental-business-cards.jpg" width="1240" height="1600" alt="Lumen Dental Studio business card concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/05-petal-and-stem-valentines-story.avif" srcset="images/resized/graphics/05-petal-and-stem-valentines-story-240.avif 240w, images/resized/graphics/05-petal-and-stem-valentines-story-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/05-petal-and-stem-valentines-story.jpg" width="954" height="1600" alt="Petal &amp; Stem Valentine's Instagram story concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/10-jazz-on-the-green-poster.avif" srcset="images/resized/graphics/10-jazz-on-the-green-poster-240.avif 240w, images/resized/graphics/10-jazz-on-the-green-poster-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/10-jazz-on-the-green-poster.jpg" width="1248" height="1600" alt="Jazz on the Green concert poster concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/14-span-architects-business-card.avif" srcset="images/resized/graphics/14-span-architects-business-card-240.avif 240w, images/resized/graphics/14-span-architects-business-card-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/14-span-architects-business-card.jpg" width="1240" height="1600" alt="Span Architects folding business card concept"></figure>
+          </div></div>
+          <div class="sc-col" data-dir="down"><div class="sc-strip">
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/03-bean-there-maple-latte-post.avif" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/03-bean-there-maple-latte-post.jpg" width="1600" height="1600" alt="Bean There Café maple latte social post concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/08-glow-nail-bar-poster.avif" srcset="images/resized/graphics/08-glow-nail-bar-poster-240.avif 240w, images/resized/graphics/08-glow-nail-bar-poster-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/08-glow-nail-bar-poster.jpg" width="1414" height="1600" alt="Glow Nail Bar promo poster concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/11-paws-and-claws-grooming-menu.avif" srcset="images/resized/graphics/11-paws-and-claws-grooming-menu-240.avif 240w, images/resized/graphics/11-paws-and-claws-grooming-menu-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/11-paws-and-claws-grooming-menu.jpg" width="1128" height="1600" alt="Paws &amp; Claws grooming menu concept"></figure>
+            <figure class="sc-tile"><img loading="lazy" decoding="async" src="images/graphics/15-common-ground-mediation-business-card.avif" srcset="images/resized/graphics/15-common-ground-mediation-business-card-240.avif 240w, images/resized/graphics/15-common-ground-mediation-business-card-480.avif 480w" sizes="(max-width: 760px) 30vw, 26vw" data-fallback="images/graphics/15-common-ground-mediation-business-card.jpg" width="1240" height="1600" alt="Common Ground Mediation business card concept"></figure>
+          </div></div>
+          </div>
+          <figure class="sc-quote">
+            <blockquote><p>“Great price and clear communication. I got a starter logo, and he threw in a banner as well! Only took a few days to get it.”</p></blockquote>
+            <figcaption><b>Christopher T.</b>, logo client</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
     <!-- BAND: what I make and where, in two rows of huge words that slide past each other -->
     <section class="band" data-tone="iris" aria-label="What I make, and where">
       <p class="visually-hidden">I make websites, logos, menus, flyers, signs, business cards, posters and social posts for businesses in Georgetown, Acton, Milton, Glen Williams and the rest of Halton Hills.</p>
@@ -706,7 +815,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=7.3.1"></script>
+  <script src="site.js?v=7.4.0"></script>
   <script src="a11y.js?v=4.7.0"></script>
 </body>
 </html>
