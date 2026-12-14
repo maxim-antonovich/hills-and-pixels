@@ -320,7 +320,10 @@ h1.display em { color: inherit; }
 .story-pin > .wrap { position: relative; z-index: 1; } /* the ribbon passes behind the words and the picture */
 /* 01 on the homepage: the words, and one piece of work in a thin glass frame */
 .story-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.story-piece { justify-self: center; width: fit-content; max-width: 100%; margin: 0; padding: 10px; border-radius: 20px; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+.story-art { justify-self: center; max-width: 100%; }
+.story-rb { display: none; } /* phones only, see the end of the file */
+@media (max-width: 960px) { .story-art { justify-self: start; } }
+.story-piece { width: fit-content; max-width: 100%; margin: 0; padding: 10px; border-radius: 20px; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
 .story-piece img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(56vh, 480px); border-radius: 12px; }
 .story-piece figcaption { width: 0; min-width: 100%; padding: 10px 4px 2px; font-size: .85rem; color: var(--muted-d); }
 /* mock-ups: the work printed on things. Flat colours with a soft shadow underneath */
@@ -981,14 +984,17 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 @media (max-width: 960px) {
   .story-pin { min-height: 0; }
   .story-grid { grid-template-columns: minmax(0, 1fr); }
-  .story-piece { justify-self: start; }
   .story-piece img { max-height: min(60vh, 520px); }
 }
-/* phones: the hero ribbon stays up in the headline's band, the story's ribbon steps
-   aside so the paragraph reads cleanly, and the end of the footer clears the round
+/* phones: the hero ribbon stays up in the headline's band, the story's ribbon loops
+   round the picture instead of the paragraph, and the end of the footer clears the round
    accessibility button in the corner */
 @media (max-width: 760px) {
   .page-hero > .ribbon { top: var(--nav-h); bottom: auto; height: 260px; }
-  .story .ribbon { display: none; }
+  .story-pin > .ribbon { display: none; }
+  .story-art { margin-top: 40px; }
+  /* a band across the top of the picture: the loop shows in the gap above it, then the
+     ribbon dips behind the glass frame */
+  .story .story-rb { display: block; inset: -110px -24px auto -24px; height: 230px; }
   .footer { padding-bottom: 96px; }
 }
