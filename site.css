@@ -54,7 +54,7 @@
 
 /* ---------- BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); overflow-x: clip; } /* nothing may push the page sideways */
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font: 400 1.0625rem/1.6 var(--sans); font-optical-sizing: auto;
@@ -154,7 +154,7 @@ h1 em, h2 em, .big em { font-style: italic; color: var(--xa, var(--ta)); }
   color: var(--ink); transition: background-color .35s, color .35s, border-color .35s;
   border-bottom: 1px solid transparent;
 }
-.nav.is-scrolled { background: rgb(236 236 234 / .86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-color: var(--line); }
+.nav.is-scrolled { background: rgb(236 236 234 / .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
 .nav.on-dark { color: var(--white); }
 .nav.on-dark.is-scrolled { background: rgb(20 20 21 / .82); border-color: var(--line-d); }
 .nav-inner { height: 100%; display: flex; align-items: center; gap: 28px; }
@@ -373,8 +373,9 @@ h1.display em { color: inherit; }
 .chips li { padding: 6px 12px; border-radius: 99px; background: var(--white); font-size: .85rem; }
 .svc-visual { display: grid; gap: clamp(20px, 3vw, 32px); }
 .shot { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--white); }
-.js .shot.clip { clip-path: inset(8% 8% 8% 8% round var(--r)); transition: clip-path 1.2s var(--ease); }
-.js .shot.clip.in { clip-path: inset(0 0 0 0 round var(--r)); }
+/* pictures fade and rise in (opacity and transform only, so the graphics card does the work) */
+.js .shot.clip { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform 1.1s var(--ease), scale .5s var(--ease); }
+.js .shot.clip.in { opacity: 1; transform: none; }
 .shot > img { width: 100%; height: 100%; object-fit: cover; }
 .shot .inner { transition: scale 1.4s var(--ease); scale: 1.08; }
 .shot.in .inner { scale: 1; }
@@ -383,7 +384,7 @@ h1.display em { color: inherit; }
   padding: 7px 12px; border-radius: 99px; background: rgb(255 255 255 / .94); color: var(--ink); font-size: .8rem; font-weight: 500;
 }
 .cap em, .shot figcaption em { font-style: normal; color: var(--muted); font-weight: 400; }
-.shot figcaption { max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.shot figcaption { max-width: calc(100% - 28px); display: block; border-radius: 12px; line-height: 1.35; } /* long captions wrap instead of being cut off */
 @media (max-width: 760px) { .duo figcaption em, .logo-wall figcaption em { display: none; } }
 .scene { aspect-ratio: 4 / 3; }
 .scene.tall { aspect-ratio: 4 / 5; }
@@ -409,7 +410,7 @@ h1.display em { color: inherit; }
 .cases-head .h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); max-width: 16ch; }
 .count { font: 400 clamp(1.8rem, 3vw, 2.6rem)/1 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .count small { font: 400 1rem var(--sans); color: var(--muted-d); }
-.track { display: flex; gap: clamp(14px, 2vw, 24px); padding: 0 var(--gut); will-change: transform; min-height: 0; min-width: 0; position: relative; }
+.track { display: flex; gap: clamp(14px, 2vw, 24px); padding: 0 var(--gut); min-height: 0; min-width: 0; position: relative; }
 .case {
   position: relative; flex: none; width: min(64vw, 920px); height: 100%; border-radius: 18px; overflow: hidden;
   background: var(--graphite-2); color: var(--white); text-decoration: none; isolation: isolate;
@@ -427,12 +428,12 @@ h1.display em { color: inherit; }
 .case .over.badge img, .case .over.print img { width: 100%; height: 100%; object-fit: cover; }
 .case-info { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
 /* frosted dark panel so the text reads over any image, even a white website mockup */
-.case-info > div { padding: 14px 18px 16px; border-radius: 14px; background: rgb(14 14 18 / .68); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 16px 40px -18px rgb(0 0 0 / .6); max-width: min(100%, 30rem); }
+.case-info > div { padding: 14px 18px 16px; border-radius: 14px; background: rgb(14 14 18 / .8); border: 1px solid rgb(255 255 255 / .12); /* solid, not blurred: these cards move every frame */ box-shadow: 0 16px 40px -18px rgb(0 0 0 / .6); max-width: min(100%, 30rem); }
 .case-info .badge-k:not(.client) { background: rgb(255 255 255 / .16); }
-.case-info .arrow-dot { background: rgb(14 14 18 / .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.case-info .arrow-dot { background: rgb(14 14 18 / .7); }
 .case-info h3 { font: 400 clamp(1.7rem, 2.6vw, 2.4rem)/1.05 var(--serif); }
 .case-info p { margin: 6px 0 0; color: rgb(255 255 255 / .82); font-size: .92rem; }
-.badge-k { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 10px; border-radius: 99px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; background: rgb(255 255 255 / .14); backdrop-filter: blur(6px); }
+.badge-k { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 5px 10px; border-radius: 99px; font-size: .74rem; font-weight: 600; letter-spacing: .04em; background: rgb(20 20 20 / .5); } /* no blur: these ride on cards that move every frame */
 .badge-k.client { background: var(--white); color: var(--ink); }
 .case:hover .arrow-dot { background: var(--white); color: var(--ink); }
 .case.solid { display: grid; place-items: center; }
@@ -448,13 +449,13 @@ h1.display em { color: inherit; }
 /* ---------- 04 PROCESS ---------- */
 .process-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 7vw, 110px); }
 .process-side { position: sticky; top: calc(var(--nav-h) + 48px); align-self: start; }
-.process-side .h2 { max-width: 10ch; }
+.process-side .h2 { max-width: 11ch; font-size: clamp(2.3rem, 4.6vw, 4.6rem); overflow-wrap: break-word; }
 .counter { display: flex; align-items: baseline; gap: 14px; margin-top: 40px; }
 .counter .n { position: relative; display: inline-block; height: 1em; overflow: hidden; font: 400 clamp(6rem, 13vw, 11rem)/1 var(--serif); }
 .counter .n span { display: block; transition: transform .7s var(--ease); transform: translateY(calc(var(--step, 0) * -1em)); }
 .counter small { color: var(--muted); }
 .steps { list-style: none; margin: 0; padding: 0; position: relative; }
-.steps-wrap .ribbon { --rb-inset: -2% -14% -2% auto; width: 140px; right: -60px; left: auto; }
+.steps-wrap .ribbon { --rb-inset: -2% -14% -2% auto; width: 120px; right: calc(var(--gut) * -1 + 6px); left: auto; }
 .step {
   position: relative; padding: 34px 0 34px 34px; border-left: 1px solid var(--line);
   opacity: .32; transition: opacity .5s;
@@ -671,13 +672,13 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 /* ---------- PICTURES: straight, a thin border, and they grow a little on hover ---------- */
 .shot, .tile, .frame, .phone, .over.badge, .over.print, .case, .dd-preview { border: 1.5px solid rgb(0 0 0 / .14); }
 :is(.dark, .black) :is(.shot, .tile, .frame, .phone, .over.badge, .over.print, .case) { border-color: rgb(255 255 255 / .2); }
-.shot, .tile { transition: scale .5s var(--ease), clip-path 1.2s var(--ease); }
+.shot, .tile { transition: scale .5s var(--ease); }
 .case { transition: scale .6s var(--ease); }
 .collage > * { transition: scale .5s var(--ease); }
 .shot:hover, .tile:hover, .collage > figure:hover { scale: 1.03; }
 .case:hover { scale: 1.015; }
 .still .shot:hover, .still .tile:hover, .still .case:hover, .still .collage > figure:hover { scale: 1; }
-.js .shot.clip { transition: clip-path 1.2s var(--ease), scale .5s var(--ease); }
+
 
 /* =====================================================================
    OTHER PAGES
@@ -813,7 +814,7 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 
 /* ---------- PORTFOLIO ---------- */
 .cat-nav { position: sticky; top: calc(var(--nav-h) + 14px); z-index: 30; display: flex; justify-content: center; height: 0; overflow: visible; }
-.cat-nav div { display: inline-flex; gap: 2px; padding: 5px; border-radius: 99px; background: rgb(236 236 234 / .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); height: max-content; }
+.cat-nav div { display: inline-flex; gap: 2px; padding: 5px; border-radius: 99px; background: rgb(236 236 234 / .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); height: max-content; }
 .cat-nav a { padding: 10px 18px; border-radius: 99px; text-decoration: none; font-weight: 500; font-size: .95rem; transition: background-color .25s, color .25s; white-space: nowrap; }
 .cat-nav a:hover { background: rgb(0 0 0 / .06); }
 .cat-nav a.on { background: var(--ink); color: var(--white); }
@@ -985,3 +986,16 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
 /* the white "See all" card at the end of a work slider keeps dark text, even in a dark section */
 :is(.dark, .black) a.case-more { color: var(--ink); }
 .case-more > span:not(.arrow-dot) { color: var(--muted); }
+
+/* sections far down the page skip rendering until you scroll near them
+   ("auto" remembers their real height once they've been drawn) */
+.footer, .chapter:has(> .wrap > .faq-grid), #logos, #graphics { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* phones: the hero ribbon stays up in the headline's band, the story's ribbon steps
+   aside so the paragraph reads cleanly, and the end of the footer clears the round
+   accessibility button in the corner */
+@media (max-width: 760px) {
+  .page-hero > .ribbon { top: var(--nav-h); bottom: auto; height: 260px; }
+  .story .ribbon { display: none; }
+  .footer { padding-bottom: 96px; }
+}

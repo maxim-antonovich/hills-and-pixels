@@ -47,20 +47,26 @@
   });
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const vh = () => window.innerHeight;
   const narrow = matchMedia("(max-width: 760px)");
+
+  // ---------- MEASUREMENTS ----------
+  // Where things sit on the page is measured once (and again when the page changes
+  // size), never while scrolling. Each scroll frame then only does arithmetic with
+  // scrollY and writes styles, so the browser never has to stop and re-measure.
+  const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
+  const span = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; };
+  let VH = innerHeight;
 
   // ---------- NAV ----------
   const nav = document.querySelector(".nav");
   const darkSections = [...document.querySelectorAll(".dark, .black")];
-  const updateNav = () => {
+  let darkSpans = [], navMid = 36;
+  const measureNav = () => { darkSpans = darkSections.map(span); navMid = (nav?.offsetHeight || 72) / 2; };
+  const updateNav = (y) => {
     if (!nav) return;
-    nav.classList.toggle("is-scrolled", scrollY > 10);
-    const y = nav.offsetHeight / 2;
-    nav.classList.toggle("on-dark", darkSections.some((s) => {
-      const r = s.getBoundingClientRect();
-      return r.top <= y && r.bottom >= y;
-    }));
+    nav.classList.toggle("is-scrolled", y > 10);
+    const at = y + navMid;
+    nav.classList.toggle("on-dark", darkSpans.some((d) => d.top <= at && d.top + d.h >= at));
   };
 
   // dropdowns: open on hover (with a short grace period) or on click; Escape closes
@@ -333,19 +339,20 @@
     drawRibbon(r, true);
   };
 
+  // The curve and its length are worked out once, when the ribbon is built. While
+  // scrolling, only two cheap things change: how much of it is drawn (the dash offset,
+  // and only while it's drawing in) and a gentle drift of the whole ribbon (a transform,
+  // which the graphics card handles without redrawing anything).
   const drawRibbon = (r, force) => {
     if (!r.W) return;
-    const t = r.p * 2.2 + r.phase;
-    const a = r.amp * Math.min(r.W, r.H) * .022;
-    const pts = r.pts.map(([x, y], i) => [
-      x * r.W + Math.sin(t + i * 1.7) * a,
-      y * r.H + Math.cos(t * .8 + i * 1.3) * a,
-    ]);
-    const d = curve(pts);
-    if (!force && d === r.d && r.drawn === r.draw) return;
-    r.d = d;
-    [...r.paths, ...r.fpaths].forEach((p) => p.setAttribute("d", d));
-    const L = r.paths[0].getTotalLength(), D = L * r.draw;
+    if (force) {
+      const d = curve(r.pts.map(([x, y]) => [x * r.W, y * r.H]));
+      [...r.paths, ...r.fpaths].forEach((p) => p.setAttribute("d", d));
+      r.L = r.paths[0].getTotalLength();
+    }
+    const draw = Math.round(r.draw * 1000) / 1000;
+    if (!force && draw === r.drawn) return;
+    const L = r.L, D = L * draw;
     r.paths.forEach((p) => {
       p.setAttribute("stroke-dasharray", `${L.toFixed(1)} ${L.toFixed(1)}`);
       p.setAttribute("stroke-dashoffset", (L - D).toFixed(1));
@@ -364,23 +371,30 @@
       p.style.display = dash.length > 2 ? "" : "none";
       p.setAttribute("stroke-dasharray", dash.map((n) => n.toFixed(1)).join(" "));
     });
-    r.drawn = r.draw;
+    r.drawn = draw;
   };
 
-  const buildAll = () => ribbons.forEach(buildRibbon);
 
   // how far each ribbon is drawn: it draws itself in as its section scrolls into
-  // view, and keeps wriggling slowly as you scroll on
-  const updateRibbons = () => {
+  // view, and drifts gently as you scroll on. A ribbon inside a pinned (sticky) part
+  // follows its section instead, since the pinned part itself doesn't move.
+  const measureRibbons = () => ribbons.forEach((r) => {
+    const pin = r.box.closest(".story");
+    r.span = pin ? { top: pageTop(pin), h: VH, pinned: pin.offsetHeight - VH } : span(r.box);
+  });
+  const updateRibbons = (y) => {
     const still = isStill();
     ribbons.forEach((r) => {
-      const b = r.box.getBoundingClientRect();
-      if (b.bottom < -200 || b.top > vh() + 200) return;
-      const enter = clamp((vh() - b.top) / (vh() * .55 + b.height * .45));
-      r.p = (vh() - b.top) / (vh() + b.height);
+      if (!r.span) return;
+      let top = r.span.top - y;
+      if (r.span.pinned) top = Math.max(0, top) + Math.min(0, top + r.span.pinned); // held at the top while pinned
+      if (top + r.span.h < -200 || top > VH + 200) return;
+      const enter = clamp((VH - top) / (VH * .55 + r.span.h * .45));
       r.draw = still ? 1 : r.auto ? (r.introDraw ?? 1) : enter;
-      if (still) r.p = .4;
       drawRibbon(r);
+      const drift = still ? 0 : ((VH - top) / (VH + r.span.h) - .5) * r.amp * -14;
+      const tf = `translate3d(0,${drift.toFixed(1)}px,0)`;
+      if (tf !== r.tf) { r.tf = tf; r.back.style.transform = tf; r.front.style.transform = tf; }
     });
   };
   // the hero's ribbon draws itself in once when the page opens
@@ -392,7 +406,7 @@
     const step = (now) => {
       const k = clamp((now - start) / dur);
       r.introDraw = 1 - Math.pow(1 - k, 3);
-      updateRibbons();
+      updateRibbons(scrollY);
       if (k < 1) requestAnimationFrame(step);
     };
     r.introDraw = 0;
@@ -401,10 +415,12 @@
 
   // ---------- TONE: the colour of the moment follows the section in view ----------
   const toned = [...document.querySelectorAll("main [data-tone]")].filter((s) => s.matches("section, .svc-item"));
-  const updateTone = () => {
-    const mid = vh() * .5;
+  let tonedSpans = [];
+  const measureTone = () => { tonedSpans = toned.map((s) => ({ s, ...span(s) })); };
+  const updateTone = (y) => {
+    const mid = y + VH * .5;
     let current = null;
-    toned.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) current = s; });
+    tonedSpans.forEach((t) => { if (t.top <= mid && t.top + t.h >= mid) current = t.s; });
     if (current && root.dataset.tone !== current.dataset.tone) root.dataset.tone = current.dataset.tone;
   };
 
@@ -431,21 +447,24 @@
     split(big);
   }
   const storyArt = story ? [...story.querySelectorAll(".story-art figure")] : [];
-  const updateStory = () => {
-    if (!story) return;
+  let storySpan = null, litCount = -1;
+  const measureStory = () => { storySpan = story ? span(story) : null; litCount = -1; };
+  const updateStory = (y) => {
+    if (!story || !storySpan) return;
     if (isStill() || narrow.matches) { words.forEach((w) => w.classList.add("lit")); storyArt.forEach((f) => f.classList.add("in")); return; }
-    const r = story.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - vh()));
+    const p = clamp((y - storySpan.top) / Math.max(1, storySpan.h - VH));
     const n = Math.round(clamp((p - .05) / .7) * words.length);
-    words.forEach((w, i) => w.classList.toggle("lit", i < n));
+    if (n !== litCount) { litCount = n; words.forEach((w, i) => w.classList.toggle("lit", i < n)); } // only when it changes
     storyArt.forEach((f, i) => f.classList.toggle("in", p > .12 + i * .14));
   };
 
   // ---------- 02 SERVICES: a meter fills as each one scrolls past ----------
   const svcItems = [...document.querySelectorAll(".svc-item")];
-  const updateSvc = () => svcItems.forEach((s) => {
-    const r = s.getBoundingClientRect();
-    s.style.setProperty("--p", clamp((vh() * .5 - r.top) / r.height).toFixed(3));
+  let svcSpans = [];
+  const measureSvc = () => { svcSpans = svcItems.map((s) => ({ s, ...span(s), v: "" })); };
+  const updateSvc = (y) => svcSpans.forEach((t) => {
+    const v = clamp((y + VH * .5 - t.top) / t.h).toFixed(3);
+    if (v !== t.v) { t.v = v; t.s.style.setProperty("--p", v); }
   });
 
   // ---------- 03 CASES: scrolling down moves the row of cases sideways ----------
@@ -460,25 +479,25 @@
     const last = track.lastElementChild;
     const pad = parseFloat(getComputedStyle(track).paddingRight) || 0;
     const extra = Math.max(0, last.offsetLeft + last.offsetWidth + pad - track.clientWidth);
-    cases.style.height = `${vh() + extra}px`;
+    cases.style.height = `${VH + extra}px`;
     cases.dataset.extra = extra;
   };
-  const updateCases = () => {
+  let casesTop = 0, casesExtra = 0;
+  const measureCases = () => { if (cases) { casesTop = pageTop(cases); casesExtra = +cases.dataset.extra || 0; } };
+  const updateCases = (y) => {
     if (!cases) return;
     const still = isStill() || narrow.matches;
     let p;
     if (still) {
       p = track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth);
     } else {
-      const r = cases.getBoundingClientRect();
-      const extra = +cases.dataset.extra || 0;
-      p = clamp(-r.top / Math.max(1, extra));
-      track.style.transform = `translate3d(${(-p * extra).toFixed(1)}px,0,0)`;
+      p = clamp((y - casesTop) / Math.max(1, casesExtra));
+      track.style.transform = `translate3d(${(-p * casesExtra).toFixed(1)}px,0,0)`;
     }
     cases.style.setProperty("--p", p.toFixed(3));
     if (nowEl) nowEl.textContent = String(Math.min(caseCards.length - 1, Math.round(p * (caseCards.length - 2)) + 1)).padStart(2, "0");
   };
-  track?.addEventListener("scroll", updateCases, { passive: true });
+  track?.addEventListener("scroll", () => updateCases(scrollY), { passive: true });
 
   // ---------- 04 PROCESS: the step in the middle of the screen lights up ----------
   // (each list of steps on a page counts on its own)
@@ -486,11 +505,15 @@
     steps: [...ol.querySelectorAll(".step")],
     counter: ol.closest(".process-grid")?.querySelector(".counter"),
   }));
-  const updateSteps = () => stepGroups.forEach(({ steps, counter }) => {
+  const measureSteps = () => stepGroups.forEach((g) => { g.tops = g.steps.map(pageTop); g.on = -1; });
+  const updateSteps = (y) => stepGroups.forEach((g) => {
+    if (!g.tops) return;
     let on = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < vh() * .6) on = i; });
-    steps.forEach((s, i) => s.classList.toggle("on", i <= on));
-    counter?.style.setProperty("--step", on);
+    g.tops.forEach((t, i) => { if (t - y < VH * .6) on = i; });
+    if (on === g.on) return; // nothing changed
+    g.on = on;
+    g.steps.forEach((s, i) => s.classList.toggle("on", i <= on));
+    g.counter?.style.setProperty("--step", on);
   });
 
   // ---------- 05 PRICING ----------
@@ -556,19 +579,22 @@
   // ---------- HERO COLLAGE: pieces drift apart as you scroll, and lean toward the pointer ----------
   const collage = [...document.querySelectorAll(".collage [data-depth]")];
   let px = 0, py = 0;
-  const updateCollage = () => {
+  const updateCollage = (y = scrollY) => {
     if (!collage.length) return;
     if (isStill()) { collage.forEach((c) => (c.style.transform = "")); return; }
-    const s = Math.min(scrollY, vh());
+    if (y > VH * 1.5) return; // scrolled well past it
+    const s = Math.min(y, VH);
     collage.forEach((c) => {
       const d = +c.dataset.depth;
       c.style.transform = `translate3d(${(px * d * 18).toFixed(1)}px, ${(-s * d * .35 + py * d * 14).toFixed(1)}px, 0)`;
     });
   };
-  if (matchMedia("(hover: hover)").matches) {
+  if (collage.length && matchMedia("(hover: hover)").matches) {
+    // the pointer only moves the collage, in its own frame, not the whole scroll loop
+    let pTick = false;
     addEventListener("pointermove", (e) => {
       px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
-      requestTick();
+      if (!pTick) { pTick = true; requestAnimationFrame(() => { pTick = false; updateCollage(); }); }
     }, { passive: true });
   }
 
@@ -582,11 +608,13 @@
   // ---------- PORTFOLIO: the category bar follows along, and old ?tab= links still land ----------
   const catLinks = [...document.querySelectorAll(".cat-nav a")];
   const cats = catLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  const updateCats = () => {
-    if (!cats.length) return;
+  let catTops = [], catOn = -1;
+  const measureCats = () => { catTops = cats.map(pageTop); catOn = -1; };
+  const updateCats = (y) => {
+    if (!catTops.length) return;
     let on = 0;
-    cats.forEach((c, i) => { if (c.getBoundingClientRect().top < vh() * .4) on = i; });
-    catLinks.forEach((a, i) => a.classList.toggle("on", i === on));
+    catTops.forEach((t, i) => { if (t - y < VH * .4) on = i; });
+    if (on !== catOn) { catOn = on; catLinks.forEach((a, i) => a.classList.toggle("on", i === on)); }
   };
   const OLD_TABS = { web: "#websites", design: "#logos", graphic: "#graphics" };
   const tab = new URLSearchParams(location.search).get("tab");
@@ -597,25 +625,39 @@
   // ---------- GUIDES & POLICIES: the contents list shows where you are ----------
   const tocLinks = [...document.querySelectorAll(".toc a")];
   const tocHeads = tocLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  const updateToc = () => {
-    if (!tocHeads.length) return;
+  let tocTops = [], tocOn = -1;
+  const measureToc = () => { tocTops = tocHeads.map(pageTop); tocOn = -1; };
+  const updateToc = (y) => {
+    if (!tocTops.length) return;
     let on = 0;
-    tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh() * .3) on = i; });
-    tocLinks.forEach((a, i) => a.classList.toggle("on", i === on));
+    tocTops.forEach((t, i) => { if (t - y < VH * .3) on = i; });
+    if (on !== tocOn) { tocOn = on; tocLinks.forEach((a, i) => a.classList.toggle("on", i === on)); }
   };
 
   // ---------- one loop for everything that follows the scroll ----------
+  // Each frame reads scrollY once and only writes; nothing in here measures the page.
   let ticking = false;
   const frame = () => {
     ticking = false;
-    updateNav(); updateTone(); updateStory(); updateSvc(); updateCases(); updateSteps(); updateRibbons(); updateCollage(); updateCats(); updateToc();
+    const y = scrollY;
+    updateNav(y); updateTone(y); updateStory(y); updateSvc(y); updateCases(y); updateSteps(y); updateRibbons(y); updateCollage(y); updateCats(y); updateToc(y);
   };
   function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   addEventListener("scroll", requestTick, { passive: true });
+  // measure everything in one go (all reads together, then one frame of writes)
+  const measure = () => {
+    VH = innerHeight;
+    measureNav(); measureTone(); measureStory(); measureSvc(); measureCases(); measureSteps(); measureRibbons(); measureCats(); measureToc();
+  };
+  // rebuild a ribbon only when its box has actually changed size
+  const rebuildRibbons = () => ribbons.forEach((r) => { if (r.box.clientWidth !== r.W || r.box.clientHeight !== r.H) buildRibbon(r); });
+  const relayout = () => { VH = innerHeight; sizeCases(); rebuildRibbons(); measure(); frame(); };
   let rt;
-  const relayout = () => { sizeCases(); buildAll(); frame(); };
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 120); });
   new MutationObserver(() => { relayout(); }).observe(root, { attributes: true, attributeFilter: ["class", "data-text"] });
+  // pictures arriving or sections drawing in later change the page's height: measure again
+  let mt;
+  if ("ResizeObserver" in window) new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(() => { measure(); requestTick(); }, 100); }).observe(document.body);
 
   relayout();
   intro();
