@@ -32,7 +32,7 @@
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-serif-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="site.css?v=7.0.0">
+  <link rel="stylesheet" href="site.css?v=7.1.0">
   <!-- saved light/dark and accessibility choices, applied before the page paints -->
   <script src="boot.js?v=6.0.0"></script>
   <!-- business details for Google (schema.org). The same block is on every page.
@@ -218,6 +218,15 @@
       </div>
     </section>
 
+    <!-- STAGE: one big statement, centre stage. Its lines pin in the middle of the screen
+         while you scroll, arriving stretched and leaving stretched (site.js, "STORY MOTION") -->
+    <section class="stage" data-tone="rose">
+      <div class="stage-pin">
+        <p class="stage-type"><span class="sl">Every business</span> <span class="sl sl-serif">has a story</span> <span class="sl">worth telling.</span></p>
+        <span class="px-row" aria-hidden="true"><i class="px r"></i><i class="px g"></i><i class="px b"></i></span>
+      </div>
+    </section>
+
     <!-- 02: what I make. The text holds still while the pictures scroll past -->
     <section class="chapter" id="services" data-tone="sun" aria-labelledby="svc-title">
       <div class="wrap">
@@ -305,6 +314,13 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- BAND: what I make and where, in two rows of huge words that slide past each other -->
+    <section class="band" data-tone="iris" aria-label="What I make, and where">
+      <p class="visually-hidden">I make websites, logos, menus, flyers, signs, business cards, posters and social posts for businesses in Georgetown, Acton, Milton, Glen Williams and the rest of Halton Hills.</p>
+      <div class="band-row" aria-hidden="true"><span>Websites</span><i class="px r"></i><span>Logos</span><i class="px g"></i><span>Menus</span><i class="px b"></i><span>Flyers</span><i class="px r"></i><span>Signs</span><i class="px g"></i><span>Business cards</span><i class="px b"></i><span>Posters</span><i class="px r"></i><span>Social posts</span><i class="px g"></i><span>Websites</span><i class="px b"></i><span>Logos</span><i class="px r"></i><span>Menus</span><i class="px g"></i><span>Flyers</span><i class="px b"></i><span>Signs</span><i class="px r"></i><span>Business cards</span><i class="px g"></i><span>Posters</span><i class="px b"></i><span>Social posts</span><i class="px r"></i></div>
+      <div class="band-row band-serif" aria-hidden="true"><span>Georgetown</span><i class="px r"></i><span>Acton</span><i class="px g"></i><span>Milton</span><i class="px b"></i><span>Glen Williams</span><i class="px r"></i><span>Limehouse</span><i class="px g"></i><span>Halton Hills</span><i class="px b"></i><span>Georgetown</span><i class="px r"></i><span>Acton</span><i class="px g"></i><span>Milton</span><i class="px b"></i><span>Glen Williams</span><i class="px r"></i><span>Limehouse</span><i class="px g"></i><span>Halton Hills</span><i class="px b"></i></div>
     </section>
 
     <!-- 03: selected work. Scrolling down moves the row sideways (a swipeable row on phones) -->
@@ -511,6 +527,14 @@
       </div>
     </section>
 
+    <!-- STAGE: the last chapter, straight into the call to action -->
+    <section class="stage black" data-tone="iris">
+      <div class="stage-pin">
+        <p class="stage-type"><span class="sl">Your next</span> <span class="sl sl-serif">chapter starts</span> <span class="sl">with one call.</span></p>
+        <span class="px-row" aria-hidden="true"><i class="px r"></i><i class="px g"></i><i class="px b"></i></span>
+      </div>
+    </section>
+
     <!-- CALL TO ACTION -->
     <section class="chapter cta black" id="contact" data-tone="iris" aria-labelledby="cta-title">
       <div class="wrap">
@@ -555,7 +579,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=7.0.0"></script>
+  <script src="site.js?v=7.1.0"></script>
   <script src="a11y.js?v=4.6.0"></script>
 </body>
 </html>
