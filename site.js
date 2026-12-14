@@ -5,6 +5,14 @@
   const root = document.documentElement;
   root.classList.add("js");
 
+  // the smaller AVIF copy of a JPEG or PNG; boot.js swaps back to the original if needed
+  const avif = (p) => (/\.(jpe?g|png)(\?|$)/i.test(p) ? p.replace(/\.(jpe?g|png)(\?.*)?$/i, ".avif") : p);
+  const setPic = (img, p) => {
+    const a = avif(p);
+    if (a !== p) img.dataset.fallback = p; else delete img.dataset.fallback;
+    img.src = a;
+  };
+
   // ---------- previewing from files on a computer (file://) ----------
   // Links say "portfolio", not "portfolio.html"; the web host fills in the rest.
   // Straight from the files that doesn't happen, so add ".html" back.
@@ -74,14 +82,14 @@
     if (!fig) return;
     const img = fig.querySelector("img"), cap = fig.querySelector("figcaption"), url = fig.querySelector("[data-url]");
     dd.querySelectorAll("[data-preview]").forEach((item) => {
-      new Image().src = item.dataset.preview;
+      new Image().src = avif(item.dataset.preview);
       const show = () => {
         dd.querySelectorAll(".dd-item.is-on").forEach((i) => i.classList.remove("is-on"));
         item.classList.add("is-on");
-        if (img.getAttribute("src") === item.dataset.preview) return;
+        if (img.getAttribute("src") === avif(item.dataset.preview)) return;
         img.classList.add("is-out");
         setTimeout(() => {
-          img.src = item.dataset.preview;
+          setPic(img, item.dataset.preview);
           if (cap) cap.textContent = item.dataset.caption || "";
           if (url) url.textContent = item.dataset.url || "";
           if (item.dataset.bg) fig.style.setProperty("--site-bg", item.dataset.bg);
@@ -193,7 +201,7 @@
   document.querySelectorAll("img[data-random]").forEach((img) => {
     const next = shuffled[img.dataset.random]?.shift();
     if (!next) return;
-    img.src = next[0];
+    setPic(img, next[0]);
     img.alt = next[1];
     if (next[2]) img.closest(".mk")?.style.setProperty("--bg", next[2]);
   });

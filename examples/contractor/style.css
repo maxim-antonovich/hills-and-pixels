@@ -486,3 +486,8 @@ main > section:not(.hero):not(.quote) { padding: clamp(4rem, 8vw, 6.5rem) var(--
 
 /* room for the Back to examples button in the top-left corner */
 .hdr { top: 0; padding-top: 4.5rem; }
+
+/* the smaller AVIF copy of each photo, where the browser can show it (the JPEG otherwise) */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .ph::after { background-image: var(--img-avif, var(--img)); }
+}

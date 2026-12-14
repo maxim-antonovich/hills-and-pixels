@@ -369,3 +369,8 @@ input[type="date"] { color-scheme: light; }
 
 /* room for the Back to examples button in the top-left corner */
 .masthead { padding-top: 4.5rem; }
+
+/* the smaller AVIF copy of each photo, where the browser can show it (the JPEG otherwise) */
+@supports (background-image: image-set(url("a.avif") type("image/avif"))) {
+  .ph::after { background-image: var(--img-avif, var(--img)); }
+}
