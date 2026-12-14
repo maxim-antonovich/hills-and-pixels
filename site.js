@@ -625,7 +625,7 @@
   const f2 = (n) => n.toFixed(2);
   const set = (o, tf) => { if (tf !== o.tf) { o.tf = tf; o.el.style.transform = tf; } };
   const stages = [...document.querySelectorAll(".stage")].map((s) => ({
-    s, lines: [...s.querySelectorAll(".sl")].map((el) => ({ el })), pxs: [...s.querySelectorAll(".px")].map((el) => ({ el })),
+    s, pin: s.querySelector(".stage-pin"), lines: [...s.querySelectorAll(".sl")].map((el) => ({ el })), pxs: [...s.querySelectorAll(".px")].map((el) => ({ el })),
   }));
   const bands = [...document.querySelectorAll(".band")].map((b) => ({ b, rows: [...b.querySelectorAll(".band-row")].map((el) => ({ el })) }));
   // headings in a sticky column only lean with the speed; they never "arrive"
@@ -640,7 +640,18 @@
     const on = motionOn();
     if (!on && motionWas !== false) motionAll().forEach((o) => { o.tf = ""; o.el.style.transform = ""; });
     motionWas = on;
-    stages.forEach((g) => { g.top = layoutTop(g.s); g.h = g.s.offsetHeight; });
+    // a stage is its words' box plus the scroll it stays pinned for, held in the middle of
+    // the screen (below the menu bar). Written only when it changes.
+    stages.forEach((g) => {
+      const navH = nav?.offsetHeight || 72;
+      g.pinH = g.pin.offsetHeight;
+      g.pinTop = Math.max(navH, Math.round((VH - g.pinH) / 2));
+      const h = on ? `${Math.round(g.pinH + VH * (narrow.matches ? .7 : .85))}px` : "";
+      if (g.s.style.height !== h) g.s.style.height = h;
+      const t = on ? `${g.pinTop}px` : "";
+      if (g.pin.style.getPropertyValue("--pin-top") !== t) g.pin.style.setProperty("--pin-top", t);
+      g.top = layoutTop(g.s); g.h = g.s.offsetHeight;
+    });
     bands.forEach((g) => { g.top = layoutTop(g.b); g.h = g.b.offsetHeight; });
     [...heads, ...pics].forEach((o) => { o.top = layoutTop(o.el); o.h = o.el.offsetHeight; });
   };
@@ -656,19 +667,22 @@
     const lean = clamp(-vel * 1.1, -3.2, 3.2); // degrees, for headings and pictures
     const near = (o) => o.top - y < VH + 120 && o.top + o.h - y > -120;
 
-    // stages: p runs 0 to 1 from the section's top meeting the bottom of the screen to its
-    // bottom leaving the top. The words pin in the middle from about p .5.
+    // stages, by how far the section's top has scrolled past the top of the screen (r):
+    // the words come up from the bottom of the screen, settle as they pin in the middle,
+    // hold still to be read, and leave in the last part of the pinned stretch
     stages.forEach((g) => {
       if (!near(g)) return;
-      const p = clamp((y + VH - g.top) / (g.h)), pinAt = VH / g.h;
+      const r = y - g.top, pinS = -g.pinTop, pinE = g.h - g.pinTop - g.pinH;
+      const A0 = -VH * .95, A1 = pinS - VH * .04, st = VH * .04;
+      const L0 = pinS + (pinE - pinS) * .55, L1 = pinE + VH * .12;
       const n = g.lines.length;
       g.lines.forEach((o, i) => {
         const d = i % 2 ? 1 : -1;
         // arrive: from when the line comes up over the bottom of the screen until the words
         // pin, each line a touch later than the last
-        const a = Math.pow(1 - clamp((p - .06 - i * .03) / Math.max(.2, pinAt - .1 - (n - 1) * .03)), 1.6);
-        // leave: in the last stretch, lines go one after another
-        const l = ease(clamp((p - .8 - i * .025) / .17));
+        const a = Math.pow(1 - clamp((r - A0 - i * st) / Math.max(1, A1 - A0 - (n - 1) * st)), 1.6);
+        // leave: lines go one after another
+        const l = ease(clamp((r - L0 - i * st * .6) / Math.max(1, L1 - L0)));
         const tx = d * (a * 30 - l * 14), ty = a * 18 - l * 22;
         const sx = 1 - a * .22 + l * .28, sy = 1 + a * 1.1 - l * .55;
         const sk = d * (a * 22 + l * 16) + lean * 2;
@@ -676,8 +690,8 @@
       });
       // the three pixels fly in from scattered places and line up under the words
       g.pxs.forEach((o, i) => {
-        const a = Math.pow(1 - clamp((p - .1 - i * .05) / Math.max(.2, pinAt - .14)), 1.6);
-        const l = ease(clamp((p - .84) / .14));
+        const a = Math.pow(1 - clamp((r - A0 - VH * .08 - i * st) / Math.max(1, A1 - A0 - VH * .12)), 1.6);
+        const l = ease(clamp((r - L0 - st) / Math.max(1, L1 - L0)));
         const dx = [-38, 6, 40][i % 3], dy = [-30, 34, -18][i % 3];
         set(o, `translate3d(${f2(dx * a + (i - 1) * l * 30)}vw,${f2(dy * a - l * 12)}vh,0) rotate(${f2((a * 180 + l * 90) * (i % 2 ? -1 : 1))}deg) scale(${f2(1 + a * 1.4 + l * .6)})`);
       });
