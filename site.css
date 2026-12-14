@@ -440,6 +440,11 @@ h1.display em { color: inherit; }
 .process-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 7vw, 110px); }
 .process-side { position: sticky; top: calc(var(--nav-h) + 48px); align-self: start; }
 .process-side .h2 { max-width: 11ch; font-size: clamp(2.3rem, 4.6vw, 4.6rem); overflow-wrap: break-word; }
+.counter { display: flex; align-items: baseline; gap: 14px; margin-top: 40px; }
+.counter .n { position: relative; display: inline-block; height: 1em; overflow: hidden; font: 400 clamp(6rem, 13vw, 11rem)/1 var(--serif); }
+.counter .n span { display: block; transition: transform .7s var(--ease); transform: translateY(calc(var(--step, 0) * -1em)); }
+.counter small { color: var(--muted); }
+.dark .counter small, .black .counter small { color: var(--muted-d); }
 .steps { list-style: none; margin: 0; padding: 0; position: relative; border-bottom: 1px solid var(--line); }
 .steps-wrap .ribbon { --rb-inset: -2% -14% -2% auto; width: 120px; right: calc(var(--gut) * -1 + 6px); left: auto; }
 .step {
@@ -549,6 +554,7 @@ h1.display em { color: inherit; }
   .collage { margin-top: 20px; }
   .svc-item { grid-template-columns: 1fr; }
   .svc-copy, .process-side { position: static; }
+  .counter { display: none; }
   .step { opacity: 1; }
   .tiers { grid-template-columns: 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
