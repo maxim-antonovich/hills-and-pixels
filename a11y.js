@@ -1,5 +1,5 @@
-// Accessibility: the floating button and quick menu (bottom left of every page), the full
-// settings on accessibility.html, and the keyboard shortcuts.
+// Accessibility: the settings on accessibility.html (linked in every page's footer) and the
+// keyboard shortcuts, which work on every page.
 // The visitor's choices are saved in their own browser (localStorage) and applied on every
 // page before it's drawn (boot.js). Nothing is ever sent anywhere.
 (() => {
@@ -12,8 +12,7 @@
     ["links", "Highlight links"],
     ["cursor", "Bigger cursor"],
   ];
-  const SIZES = [["smaller", "Smaller"], ["default", "Default"], ["larger", "Larger"], ["largest", "Largest"]];
-  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "mission", Digit4: "services", Digit5: "book" };
+  const PAGES = { Digit1: "./", Digit2: "portfolio", Digit3: "mission", Digit4: "services", Digit5: "book", KeyA: "accessibility" };
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const alt = isMac ? "Option" : "Alt";
 
@@ -29,47 +28,7 @@
     TOGGLES.forEach(([k]) => root.classList.toggle("a11y-" + k, !!prefs[k]));
   };
 
-  // ---------- floating button + quick menu ----------
-  // the international accessibility figure, cut out of a solid disc (site.css colours the figure)
-  const icon = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <circle cx="16" cy="16" r="15" fill="currentColor"/>
-      <circle class="fig" cx="16" cy="8.6" r="1.2" fill="none" stroke-width="2.4"/>
-      <path class="fig" d="M8.4 12.4 16 14l7.6-1.6M16 14v5.2l-3.4 6.6M16 19.2l3.4 6.6" fill="none" stroke-width="2.4" stroke-linejoin="miter"/>
-    </svg>`;
-  const wrap = document.createElement("div");
-  wrap.className = "a11y";
-  wrap.innerHTML = `
-    <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">${icon}</button>
-    <div class="a11y-panel a11y-controls" id="a11y-panel" role="dialog" aria-labelledby="a11y-panel-title" hidden>
-      <div class="a11y-modal-head">
-        <h2 id="a11y-panel-title">Accessibility</h2>
-        <button class="a11y-close" type="button" aria-label="Close accessibility options">×</button>
-      </div>
-      <p class="a11y-label" id="a11y-size-label">Text size</p>
-      <div class="a11y-sizes" role="group" aria-labelledby="a11y-size-label">
-        ${SIZES.map(([v, l]) => `<button type="button" data-size="${v}" aria-pressed="false">${l}</button>`).join("")}
-      </div>
-      <ul class="a11y-list">
-        ${TOGGLES.map(([k, l]) => `<li><button type="button" role="switch" aria-checked="false" data-toggle="${k}"><span class="a11y-name">${l}</span><span class="a11y-switch" aria-hidden="true"><span class="a11y-state">Off</span><i></i></span></button></li>`).join("")}
-      </ul>
-      <button class="a11y-reset" type="button">Reset all</button>
-      <p class="a11y-panel-foot"><a href="accessibility">All settings, shortcuts and instructions</a></p>
-      <p class="visually-hidden a11y-status" role="status" aria-live="polite"></p>
-    </div>`;
-  document.body.appendChild(wrap);
-  const btn = wrap.querySelector(".a11y-btn");
-  const panel = wrap.querySelector(".a11y-panel");
-  const openPanel = (open) => {
-    if (open) closeModal();
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", String(open));
-    if (open) panel.querySelector("[data-size][aria-pressed='true']")?.focus();
-  };
-  btn.addEventListener("click", () => openPanel(panel.hidden));
-  panel.querySelector(".a11y-close").addEventListener("click", () => { openPanel(false); btn.focus(); });
-  document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !wrap.contains(e.target)) openPanel(false); });
-
-  // ---------- the switches (quick menu and accessibility.html work the same way) ----------
+  // ---------- the switches (accessibility.html) ----------
   const sync = () => {
     document.querySelectorAll(".a11y-controls [data-size]").forEach((b) => b.setAttribute("aria-pressed", String((prefs.text || "default") === b.dataset.size)));
     document.querySelectorAll(".a11y-controls [data-toggle]").forEach((b) => {
@@ -109,7 +68,7 @@
         <button class="a11y-close" type="button" aria-label="Close keyboard shortcuts">×</button>
       </div>
       <ul class="a11y-shortcuts">
-        <li><span><kbd>${alt}</kbd> + <kbd>A</kbd></span><span>Open or close the accessibility menu</span></li>
+        <li><span><kbd>${alt}</kbd> + <kbd>A</kbd></span><span>Accessibility settings</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>1</kbd></span><span>Home</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>2</kbd></span><span>Portfolio</span></li>
         <li><span><kbd>${alt}</kbd> + <kbd>3</kbd></span><span>About me</span></li>
@@ -122,7 +81,7 @@
     </div>`;
   document.body.appendChild(modal);
   let lastFocus = null;
-  const openModal = () => { lastFocus = document.activeElement; openPanel(false); modal.hidden = false; modal.querySelector(".a11y-close").focus(); };
+  const openModal = () => { lastFocus = document.activeElement; modal.hidden = false; modal.querySelector(".a11y-close").focus(); };
   function closeModal() { if (modal.hidden) return; modal.hidden = true; lastFocus?.focus?.(); }
   modal.querySelector(".a11y-close").addEventListener("click", closeModal);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
@@ -140,12 +99,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!modal.hidden) { e.preventDefault(); closeModal(); }
-      else if (!panel.hidden) { e.preventDefault(); openPanel(false); btn.focus(); }
       return;
     }
     if (typing(e.target) || e.ctrlKey || e.metaKey) return;
     // e.code is the physical key, so Option+A on a Mac (which types "å") still works
-    if (e.altKey && !e.shiftKey && e.code === "KeyA") { e.preventDefault(); openPanel(panel.hidden); return; }
     if (e.altKey && !e.shiftKey && PAGES[e.code]) { e.preventDefault(); location.href = typeof pageHref === "function" ? pageHref(PAGES[e.code]) : PAGES[e.code]; return; }
     if (!e.altKey && e.key === "?") { e.preventDefault(); modal.hidden ? openModal() : closeModal(); }
   });
