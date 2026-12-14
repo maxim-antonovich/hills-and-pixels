@@ -13,6 +13,28 @@
   } catch (e) {}
 })();
 
+// Skeletons: a picture shows a grey shimmering placeholder until it arrives (site.css,
+// "SKELETONS"). Listening here, in the <head>, sees every picture's load, even the first.
+// This runs before the AVIF fallback below, so a picture that is switching to its
+// fallback keeps its placeholder until the fallback arrives.
+(function () {
+  document.documentElement.classList.add("sk");
+  var done = function (img) { img.classList.add("is-loaded"); };
+  document.addEventListener("load", function (e) {
+    if (e.target && e.target.tagName === "IMG") done(e.target);
+  }, true);
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.dataset && img.dataset.fallback && img.getAttribute("src") !== img.dataset.fallback) return; // the fallback is on its way
+    done(img); // nothing more is coming: stop the shimmer
+  }, true);
+  // anything that finished before a listener could hear it
+  addEventListener("load", function () {
+    [].forEach.call(document.images, function (img) { if (img.complete) done(img); });
+  });
+})();
+
 // Pictures are AVIF (about half the size of JPEG) with the original kept in
 // data-fallback. A browser that can't show AVIF gets the original instead. Listening
 // here, in the <head>, catches every picture on the page, even before site.js runs.
