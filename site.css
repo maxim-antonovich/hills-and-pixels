@@ -1150,6 +1150,15 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
   .sc-on .sc-quote p { font-size: clamp(1.5rem, 7vw, 2.2rem); }
   .sc-phone { width: 88%; border-radius: 10px; }
 }
+/* the ribbon in each act: the back copy passes behind the columns, the front copy
+   (its data-front stretches) over them, and both stay under the word's band and the
+   quote. Only in the moving version; the plain one has none. */
+.sc-rb { display: none; }
+.sc-on .sc-rb { display: block; inset: 0; }
+.sc-on .sc-rb .rb-back { z-index: 0; }
+.showcase.sc-on .sc-rb .rb-front { display: block; z-index: 1; }
+.sc-on .sc-rb svg { opacity: 0; will-change: opacity; }
 /* lite (slower computers) keeps the sequence: it is only transforms and fades on a
-   handful of elements, with no blur or shadow, and site.js only moves the act that
+   handful of elements, with no blur or shadow (the ribbons drop their soft shadow and
+   don't drift), and site.js only moves the act that
    is on screen. */
