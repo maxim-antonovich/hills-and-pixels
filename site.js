@@ -259,7 +259,7 @@
     const FONTS = [
       { family: '"DM Serif Display"', weight: 400 },
       { family: '"Space Grotesk"', weight: 700 },
-      { family: '"Bricolage Grotesque"', weight: 800, stretch: "75%" },
+      { family: '"Bricolage Grotesque"', weight: 800 },
       { family: '"DM Sans"', weight: 800 },
       { family: '"Bricolage Grotesque"', weight: 600 },
     ];
@@ -653,12 +653,11 @@
   };
 
   // ---------- STORY MOTION: type and pictures bend a little as they move ----------
-  // Four things, all transforms written straight onto small elements (site.css, "STORY MOTION"):
+  // Three things, all transforms written straight onto small elements (site.css, "STORY MOTION"):
   //  - stages: a big statement centre stage that plays its arrival once (below)
   //  - bands: two rows of huge words slide past in opposite directions
   //  - pictures arrive stretched and tilted, and lean with the speed of the scroll
-  //    (section headings stay still: plain type reads better)
-  //  - the home headline bends away as you scroll down from it
+  //    (headings, including the home headline, stay still: plain type reads better)
   // Nothing bends with Reduce motion on or on a slower computer (lite).
   const motionOn = () => !isStill() && !isLite();
   // where an element sits in the page, ignoring its own transform (so the bend never
@@ -676,9 +675,7 @@
   document.querySelectorAll(".stage .stage-type").forEach((t) => stageIO.observe(t));
   const bands = [...document.querySelectorAll(".band")].map((b) => ({ b, rows: [...b.querySelectorAll(".band-row")].map((el) => ({ el })) }));
   const pics = [...document.querySelectorAll("main .shot, main .site-view")].filter((el) => !el.closest(".svc-copy, .cases-pin")).map((el) => ({ el }));
-  const heroHead = document.querySelector(".hero .display");
-  const hero = heroHead ? { el: heroHead } : null;
-  const motionAll = () => [...bands.flatMap((g) => g.rows), ...pics, ...(hero ? [hero] : [])];
+  const motionAll = () => [...bands.flatMap((g) => g.rows), ...pics];
   let motionWas = null;
   const measureMotion = () => {
     const on = motionOn();
@@ -716,12 +713,6 @@
       set(o, a < .001 && !lean ? "" : `perspective(1400px) rotateX(${f2(a * 18)}deg) skewY(${f2(lean * .5)}deg) scale(${f2(1 - a * .05)},${f2(1 + a * .07)})`);
     });
 
-    // the home headline stretches tall and slants away as you leave the top of the page
-    if (hero && y < VH * 1.4) {
-      const k = ease(clamp(y / (VH * .9)));
-      // it grows upward from its baseline and drifts up, so it never runs into the words under it
-      set(hero, k < .001 ? "" : `translate3d(0,${f2(-k * VH * .14)}px,0) skewX(${f2(-k * 8)}deg) scale(${f2(1 + k * .04)},${f2(1 + k * .4)})`);
-    }
     return vel !== 0; // still easing: ask for another frame
   };
 
