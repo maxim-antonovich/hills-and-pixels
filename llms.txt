@@ -1,10 +1,10 @@
 # Hills & Pixels
 
-> Hills & Pixels is a one-person web design and graphic design studio in Halton Hills, Ontario, Canada, run by designer Maxim Antonovich. It makes custom websites, logos and brand materials for small businesses and creatives in Halton Hills, Georgetown, Acton, Milton and across Ontario.
+> Hills & Pixels is a one-person web design and graphic design studio in Halton Hills, Ontario, Canada, run by designer Maxim Antonovich. It makes custom websites, logos and brand materials for small businesses and creatives in Halton Hills, Georgetown, Acton, Milton, Oakville and across Ontario.
 
 - Owner: Maxim Antonovich
 - Location: Halton Hills, Ontario, Canada (meets online, or in person around Halton Hills)
-- Service area: Halton Hills, Georgetown, Acton, Milton, and online across Ontario
+- Service area: Halton Hills, Georgetown, Acton, Milton, Oakville, and online across Ontario
 - Email: maxim.antonovich@icloud.com
 - Phone: (226) 503-4286
 - Google Business Profile: https://maps.google.com/?cid=11748519116218661327
@@ -38,6 +38,7 @@
 - [Websites for contractors and trades](https://hillsandpixels.ca/websites-for-contractors)
 - [Starting a business in Halton Hills](https://hillsandpixels.ca/start-a-business-halton-hills): a checklist for getting found online, with free local help
 - [Web design in Milton](https://hillsandpixels.ca/web-design-milton)
+- [Web design in Oakville](https://hillsandpixels.ca/web-design-oakville)
 - [Web design in Georgetown](https://hillsandpixels.ca/web-design-georgetown)
 - [Web design in Acton](https://hillsandpixels.ca/web-design-acton)
 
