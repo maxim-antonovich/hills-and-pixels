@@ -774,15 +774,17 @@
     scActs.forEach((a) => {
       if (a.top - y > VH || a.top + a.h - y < 0) return;
       const p = clamp((y - a.top) / Math.max(1, a.h - VH));
-      const out = 1 - clamp((p - .88) / .1);
+      // no fade to black at the end: the act scrolls away with its quote still showing,
+      // and the next act's word is already on its way up underneath it
+      const enter = clamp((y - a.top + VH) / (VH * .5)); // the next word shows as soon as its act comes on screen
       // the word: grows, holds, then moves up and shrinks
       const grow = ease(clamp(p / .2)), move = easeIO(clamp((p - .26) / .16));
       const s = scLerp(scLerp(a.sStart, a.sBig, grow), a.sTop, move);
-      scSet(a.word, `translate(-50%,-50%) translate3d(0,${(move * a.tyTop).toFixed(1)}px,0) scale(${s.toFixed(4)})`, (clamp(p / .04) * out).toFixed(3));
+      scSet(a.word, `translate(-50%,-50%) translate3d(0,${(move * a.tyTop).toFixed(1)}px,0) scale(${s.toFixed(4)})`, enter.toFixed(3));
       // the columns rise in (fading in, since the strips that move down reach above
       // their column), dim behind the quote, then fade
       const rise = ease(clamp((p - .26) / .18));
-      scSet(a.cols, `translate3d(0,${((1 - rise) * VH * .8).toFixed(1)}px,0)`, (clamp((p - .26) / .08) * (1 - .84 * clamp((p - .64) / .1)) * out).toFixed(3));
+      scSet(a.cols, `translate3d(0,${((1 - rise) * VH * .8).toFixed(1)}px,0)`, (clamp((p - .26) / .08) * (1 - .84 * clamp((p - .74) / .1))).toFixed(3));
       // the strips slide the whole time they're showing
       const q = clamp((p - .26) / .74);
       a.strips.forEach((st) => {
@@ -790,8 +792,8 @@
         scSet(st, `translate3d(0,${ty.toFixed(1)}px,0)`, "");
       });
       // the quote
-      const qi = ease(clamp((p - .66) / .1));
-      scSet(a.quote, `translate3d(-50%,calc(-50% + ${((1 - qi) * 40).toFixed(1)}px),0)`, (qi * out).toFixed(3));
+      const qi = ease(clamp((p - .74) / .1));
+      scSet(a.quote, `translate3d(-50%,calc(-50% + ${((1 - qi) * 40).toFixed(1)}px),0)`, qi.toFixed(3));
     });
   };
 
