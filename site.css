@@ -1085,8 +1085,8 @@ kbd { font: 600 .82rem ui-monospace, Menlo, monospace; padding: 2px 7px; border-
    2. it moves to the top and shrinks, and three columns of pictures rise in, each
       starting at a different height. While you scroll, the middle one moves up and
       the outer two move down (data-dir="up|down" on each .sc-col)
-   3. a line on why it's worth having appears over the dimmed pictures, then everything fades and the
-      next act starts
+   3. a line on why it's worth having appears over the dimmed pictures, and the act scrolls
+      away with the next act's word already coming up behind it
    Without JavaScript, or with Reduce motion (.still), it's a plain section: the
    heading, three offset columns of pictures and the quote, nothing pinned.
    ===================================================================== */
